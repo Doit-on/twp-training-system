@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.58</title>
+  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.59</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun -->
@@ -22,7 +22,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Sarabun', 'sans-serif'],
+            sans: ["'TH Sarabun New'", "'TH Sarabun PSK'", "'THSarabunNew'", "'Sarabun'", 'sans-serif'],
           },
           colors: {
             twp: {
@@ -44,19 +44,47 @@
     }
   </script>
   <style>
+    /* TH Sarabun New & PSK Official Typography Standard (Starter Kit Core Pillar 7) */
+    @font-face {
+      font-family: 'TH Sarabun New';
+      src: local('TH Sarabun New'), local('THSarabunNew');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'TH Sarabun New';
+      src: local('TH Sarabun New Bold'), local('THSarabunNew-Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'TH Sarabun PSK';
+      src: local('TH Sarabun PSK'), local('THSarabunPSK');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'TH Sarabun PSK';
+      src: local('TH Sarabun PSK Bold'), local('THSarabunPSK-Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+
     :root {
       --twp-blue: #08539E;
       --twp-dark: #05315e;
     }
-    body { font-family: 'Sarabun', sans-serif; }
-    /* TH Sarabun 12pt Standard A4 Memo & Print Styles */
+    body {
+      font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* TH Sarabun Standard A4 Memo & Official Document Styles */
     .font-sarabun {
-      font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'Sarabun', 'Cordia New', sans-serif;
+      font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
     }
     .a4-memo-container {
-      font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'Sarabun', sans-serif;
-      font-size: 12pt;
-      line-height: 1.5;
+      font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
+      font-size: 14pt;
+      line-height: 1.4;
       color: #0f172a;
       box-sizing: border-box;
       text-align: justify;
@@ -313,10 +341,10 @@
       </div>
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
         <!-- Release Notes Button on Landing -->
-        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.58">
+        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.59">
           <i class="fa-solid fa-bullhorn text-amber-300 animate-pulse"></i>
           <span class="hidden sm:inline">อัปเดต</span>
-          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.58</span>
+          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.59</span>
         </button>
         <!-- Team Login Gate Button / User Badge -->
         <button id="landingLoginBtn" type="button" onclick="openSwitchProfileModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black px-3.5 py-1.5 rounded-xl shadow-md transition cursor-pointer flex items-center space-x-1.5">
@@ -359,7 +387,7 @@
       </div>
 
       <!-- Mandatory Login Gate Alert Card on Landing Page (if not logged in) -->
-      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.58) -->
+      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.59) -->
       <!-- Enterprise Sign-In Card (Standard Secure Authentication) -->
       <div id="landingLoginSection" class="max-w-xl mx-auto w-full bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 space-y-4 text-left relative z-20 animate-fadeIn">
         
@@ -506,7 +534,7 @@
     <!-- Bottom Footer on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-200 border-t border-white/10 relative z-10 gap-2">
       <div>&copy; 2026 Training Center TWP - บริษัท ไทยวัฒนาพานิช จำกัด. All rights reserved.</div>
-      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.58 (Live Apps Script Engine)</div>
+      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.59 (Live Apps Script Engine)</div>
     </div>
 
   </div>
@@ -531,7 +559,7 @@
           <div class="sidebar-brand-text truncate">
             <div class="flex items-center space-x-1.5">
               <span class="font-extrabold text-sm tracking-wide text-white">TWP</span>
-              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.58"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.58</span></span>
+              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.59"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.59</span></span>
             </div>
             <p class="text-[10px] text-blue-200 truncate">ระบบบริหารงานฝึกอบรม</p>
           </div>
@@ -802,7 +830,7 @@
       </button>
     </div>
 
-    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.58) -->
+    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.59) -->
     <div id="actionInboxBanner" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-[#08539E] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-700/60 transition-all mb-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div class="flex items-center space-x-3">
@@ -886,7 +914,7 @@
     <!-- ========================================== -->
     <section id="view-dashboard" class="space-y-6">
 
-      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.58) -->
+      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.59) -->
       <div id="adminTeamALiveMonitorCard" class="bg-white rounded-3xl border-2 border-emerald-400/80 shadow-md p-5 sm:p-6 space-y-4 animate-fadeIn">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1478,7 +1506,7 @@
         </button>
       </div>
 
-      <!-- Team A Submitted Requests Tracking Table (v1.22.58 - Top Priority View) -->
+      <!-- Team A Submitted Requests Tracking Table (v1.22.59 - Top Priority View) -->
       <div id="teamAMyRequestsCard" class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md p-5 space-y-4 max-w-4xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1553,7 +1581,7 @@
           </div>
         </div>
 
-        <!-- Orange Edit Notice Banner for Team A (v1.22.58) -->
+        <!-- Orange Edit Notice Banner for Team A (v1.22.59) -->
         <div id="teamAEditBanner" class="hidden mb-4 p-3.5 bg-amber-500/15 border border-amber-400/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-amber-900 animate-fadeIn">
           <div class="flex items-center space-x-2.5 text-xs">
             <i class="fa-solid fa-pen-to-square text-amber-600 text-sm"></i>
@@ -1959,8 +1987,8 @@
     <!-- ========================================== -->
     <section id="view-exec" class="hidden space-y-6">
 
-      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.58) -->
-      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.58) -->
+      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.59) -->
+      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.59) -->
       <div id="execRevisionQueueCard" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-amber-300/80 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
           <div class="flex items-center space-x-3">
@@ -2192,7 +2220,7 @@
 
       
       <!-- ============================================================================ -->
-      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.58)        -->
+      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.59)        -->
       <!-- ============================================================================ -->
       <div id="aiNoShowScreeningCard" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-indigo-500/30 space-y-5">
         
@@ -3217,7 +3245,7 @@
 
   
     <!-- ========================================================================= -->
-    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.58)           -->
+    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.59)           -->
     <!-- ========================================================================= -->
         <section id="view-salesImpact" class="hidden space-y-6">
 
@@ -4077,10 +4105,10 @@
               <i class="fa-solid fa-code-compare text-amber-300"></i>
               <span class="text-xs font-bold uppercase tracking-wider">รายละเอียดการปรับปรุงเวอร์ชัน (Version Release Notes)</span>
             </div>
-            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.58 Live</span>
+            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.59 Live</span>
           </div>
           <p class="text-xs text-blue-100 leading-relaxed">
-            <strong>v1.22.58 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
+            <strong>v1.22.59 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
           </p>
           <div class="pt-1 flex items-center justify-between text-[11px] text-blue-200">
             <span>ฐานข้อมูล: Google Sheets + Local Offline Cache</span>
@@ -5081,7 +5109,7 @@
   <!-- MODAL: SWITCH OPERATOR PROFILE (เลือกโปรไฟล์) -->
   <!-- ========================================== -->
   <!-- ======================================================== -->
-  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.58) -->
+  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.59) -->
   <!-- ======================================================== -->
   <div id="switchProfileModal" class="hidden fixed inset-0 z-[9990] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 space-y-0">
@@ -5095,7 +5123,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Authentication Gate</span>
-              <span class="text-xs text-slate-300">v1.22.58</span>
+              <span class="text-xs text-slate-300">v1.22.59</span>
             </div>
             <h3 class="font-black text-white text-base sm:text-lg mt-0.5">เข้าสู่ระบบประจำทีม (Team Sign-In)</h3>
           </div>
@@ -5983,7 +6011,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
     // Landing Page Navigation & Authentication Gate
     
-    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.58) -------------------
+    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.59) -------------------
     
     
 
@@ -7135,7 +7163,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (epInput) epInput.value = AppState.gasEndpoint;
       }
 
-      // 1.1 Check Release Notes Popup (v1.22.58) and Mandatory Login Gate on System Enter
+      // 1.1 Check Release Notes Popup (v1.22.59) and Mandatory Login Gate on System Enter
       checkAndShowWhatsNewOnEnter();
       
       // 2. Fetch latest cloud updates asynchronously in background without blocking UI
@@ -7942,7 +7970,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- 6-Pillar Operation Readiness Checklist (v1.22.58) -->
+            <!-- 6-Pillar Operation Readiness Checklist (v1.22.59) -->
             <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-indigo-100 shadow-xs space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -7982,7 +8010,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.58) -->
+            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.59) -->
             <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/80 space-y-3">
               <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('incBox_${req.eventId}').classList.toggle('hidden')">
                 <div class="flex items-center space-x-2 text-xs font-bold text-amber-900">
@@ -10601,7 +10629,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         '</style></head><body>' +
         '<div class="header">' +
         '<div><h2 style="margin:0; color:#08539E; font-size:16pt;">บริษัท ไทยวัฒนาพานิช จำกัด (TWP)</h2><div style="font-size:11pt; color:#475569;">รายงานสรุปการกระทบยอดงบประมาณจัดอบรมกับยอดขายจริง ประจำปี 2569</div></div>' +
-        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.58<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
+        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.59<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
         '</div>' +
         '<div style="display:flex; justify-content:space-between; background:#f8fafc; padding:8px 12px; border-radius:6px; margin-bottom:10px; font-size:10pt;">' +
         '<div>โครงการทั้งหมด: <strong>' + projects.length + ' โครงการ</strong></div>' +
@@ -13928,7 +13956,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-file-contract mr-1 text-[#08539E]"></i>
-              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.58)
+              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.59)
             </div>
             <div>
               หน้า 1/1 • ${d.eventId}
@@ -14107,7 +14135,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:14px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-shield-halved" style="color:#08539E; margin-right:4px;"></i>
-              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.58)
+              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.59)
             </div>
             <div>
               รหัสอ้างอิง: <span style="font-family:monospace; font-weight:700; color:#0f172a;">${d.eventId}</span> | หน้า 1/1
@@ -14280,7 +14308,7 @@ function renderA4EvalReportHtmlClient(d) {
           </table>
 
           <div style="margin-top:14px; padding-top:4px; border-top:1px solid #e2e8f0; font-size:8.5pt; color:#94a3b8; text-align:center;">
-            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.58) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
+            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.59) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
           </div>
         </div>
       `;
@@ -14570,7 +14598,7 @@ function renderA4EvalReportHtmlClient(d) {
       }
       if (opInput) opInput.value = currentProfile.name;
 
-      // Update Sidebar Profile (v1.17.0 / v1.22.58)
+      // Update Sidebar Profile (v1.17.0 / v1.22.59)
       const sideName = document.getElementById('sideUserName');
       const sideRole = document.getElementById('sideUserRole');
       const sideAvatar = document.getElementById('sideUserAvatar');
@@ -15296,7 +15324,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     
     
-    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.58) -------------------
+    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.59) -------------------
 
     function cleanThaiNameBackend(name) {
       if (!name) return '';
@@ -15339,7 +15367,7 @@ function renderA4EvalReportHtmlClient(d) {
 
 
     // =========================================================================
-    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.58)
+    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.59)
     // =========================================================================
 
     let currentSalesImpactEventId = 'EVT-20261116-5111';
@@ -15988,13 +16016,68 @@ function renderA4EvalReportHtmlClient(d) {
         csvRows.push(line.join(','));
       });
 
-      // Prepend UTF-8 BOM (\uFEFF)
+      const tag = filterQuadrant ? '_' + filterQuadrant : '_FULL';
+
+      // 1. If XLSX library is available, export native .xlsx with formatted columns & types
+      if (window.XLSX) {
+        const excelData = rows.map((r, idx) => ({
+          'ลำดับ': idx + 1,
+          'Quadrant': r.quadrant,
+          'กลุ่มกลยุทธ์': r.quadrantName,
+          'ชื่อโรงเรียน (ตามที่ลงทะเบียน)': r.schoolName,
+          'จังหวัด': r.province,
+          'สถานะลูกค้า': r.customerType,
+          'จำนวนครูที่ลงชื่อ (ท่าน)': r.totalRegistered,
+          'จำนวนที่มาจริง (ท่าน)': r.attendedCount,
+          'จำนวนที่ขาด (ท่าน)': r.noShowCount,
+          'สถานะการเข้าอบรม': r.attendanceStatus,
+          'ยอดซื้อประวัติในระบบ (บาท)': r.salesAmount,
+          'สินค้าเดิมที่เคยใช้': r.products,
+          'พนักงานขายประจำเขต': r.salesRep,
+          'รายชื่อคุณครู': r.teacherNames,
+          'เบอร์โทรศัพท์': r.phones,
+          'อีเมล': r.emails,
+          'ระดับความเสี่ยง/โอกาส': r.riskLevel,
+          'แผนปฏิบัติการฝ่ายขาย': r.actionDirective
+        }));
+
+        const ws = XLSX.utils.json_to_sheet(excelData);
+        ws['!cols'] = [
+          { wch: 6 },  // ลำดับ
+          { wch: 10 }, // Quadrant
+          { wch: 28 }, // กลุ่มกลยุทธ์
+          { wch: 35 }, // โรงเรียน
+          { wch: 18 }, // จังหวัด
+          { wch: 16 }, // สถานะลูกค้า
+          { wch: 14 }, // จำนวนครู
+          { wch: 14 }, // มาจริง
+          { wch: 14 }, // ขาด
+          { wch: 16 }, // สถานะการเข้าอบรม
+          { wch: 18 }, // ยอดซื้อ (บาท)
+          { wch: 25 }, // สินค้า
+          { wch: 20 }, // เซลล์
+          { wch: 35 }, // รายชื่อครู
+          { wch: 22 }, // เบอร์โทร
+          { wch: 25 }, // อีเมล
+          { wch: 24 }, // ระดับความเสี่ยง
+          { wch: 55 }  // แผนปฏิบัติการ
+        ];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Sales_Strategy');
+        XLSX.writeFile(wb, `TWP_Sales_Action_Plan_${eventId}${tag}.xlsx`);
+
+        if (typeof showAlert === 'function') {
+          showAlert(`ส่งออกไฟล์ Excel (.xlsx) ฟอนต์ TH Sarabun แผนปฏิบัติการฝ่ายขาย (${rows.length} โรงเรียน) สำเร็จแล้ว`, 'success');
+        }
+        return;
+      }
+
+      // 2. Fallback: UTF-8 BOM CSV Export (Standard Pillar 3)
       const csvContent = '\uFEFF' + csvRows.join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.setAttribute('href', url);
-      const tag = filterQuadrant ? '_' + filterQuadrant : '_FULL';
       link.setAttribute('download', `TWP_Sales_Action_Plan_${eventId}${tag}.csv`);
       document.body.appendChild(link);
       link.click();
@@ -16328,7 +16411,7 @@ function renderA4EvalReportHtmlClient(d) {
 
 
     // ========================================================
-    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.58)
+    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.59)
     // ========================================================
     let currentRegEventId = null;
     
@@ -16928,7 +17011,7 @@ function renderA4EvalReportHtmlClient(d) {
     }
     
     // ============================================================================
-    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.58)
+    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.59)
     // ============================================================================
     function toggleSchoolReliabilityList() {
       const container = document.getElementById('containerSchoolReliabilityList');
@@ -18096,14 +18179,14 @@ function updateRegKpis() {
       } else {
         actionRowsHtml = actionList.map((item, idx) => `
           <tr style="${idx % 2 === 1 ? 'background-color: #f8fafc;' : ''}">
-            <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-family: monospace;">${idx + 1}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; font-variant-numeric: tabular-nums;">${idx + 1}</td>
             <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; ${item.quadrantColor}; font-size: 9.5pt;">${item.quadrant}</td>
             <td style="border: 1px solid #cbd5e1; padding: 5px 6px; font-weight: 700; color: #0f172a;">
               ${item.schoolName}
               ${item.province ? '<span style="font-size: 9pt; color: #64748b; font-weight: normal; display: block;">จ.' + item.province + '</span>' : ''}
             </td>
             <td style="border: 1px solid #cbd5e1; padding: 5px 6px; font-size: 10pt; line-height: 1.4;">${item.attendeesText}</td>
-            <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 700; color: #0f172a; font-family: monospace;">${item.salesAmountText}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 700; color: #0f172a; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; font-variant-numeric: tabular-nums;">${item.salesAmountText}</td>
             <td style="border: 1px solid #cbd5e1; padding: 5px 6px; font-size: 10pt; color: #334155;">${item.salesRep}</td>
             <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-size: 10pt;">${item.deadline}</td>
           </tr>
@@ -18116,7 +18199,7 @@ function updateRegKpis() {
 
       // 5. Generate Full A4 Paper HTML
       const paperHtml = `
-        <div class="a4-memo-container" style="font-family: 'TH Sarabun New', Sarabun, Tahoma, sans-serif; font-size: 13.5pt; line-height: 1.4; color: #0f172a;">
+        <div class="a4-memo-container" style="font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif; font-size: 14pt; line-height: 1.4; color: #0f172a;">
           
           <!-- Official TWP Memo Header -->
           <div style="border-bottom: 2.5px solid #08539E; padding-bottom: 8px; margin-bottom: 14px;">
@@ -18130,7 +18213,7 @@ function updateRegKpis() {
                 <td style="width: 35%; border: none; padding: 0; text-align: right; vertical-align: top;">
                   <div style="display: inline-block; padding: 5px 12px; background-color: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 8px; text-align: right;">
                     <div style="font-size: 10.5pt; font-weight: 800; color: #15803d;">เอกสารสั่งการฝ่ายขาย (Executive Directive)</div>
-                    <div style="font-size: 10pt; font-family: monospace; color: #166534; font-weight: 700;">TWP-STRAT-${eventId}</div>
+                    <div style="font-size: 11pt; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; color: #166534; font-weight: 700;">TWP-STRAT-${eventId}</div>
                     <div style="font-size: 9.5pt; color: #475569;">วันที่จัดทำ: ${printDate}</div>
                   </div>
                 </td>
@@ -18189,7 +18272,7 @@ function updateRegKpis() {
                   </td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-weight: 800; color: #be123c;">${q2Schools.length} แห่ง</td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center;">${q2TeachersCount} ท่าน</td>
-                  <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 800; color: #be123c; font-family: monospace;">${q2SalesTotal.toLocaleString()} บ.</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 800; color: #be123c; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; font-variant-numeric: tabular-nums;">${q2SalesTotal.toLocaleString()} บ.</td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; font-size: 10pt; color: #881337;">
                     <strong>เฝ้าระวังสูงสุด:</strong> เซลล์เข้าพบใน 48 ชม. มอบคู่มือสรุปพิเศษ เช็คสภาพการใช้สื่อ และล็อกออเดอร์ปี 2569 ด่วน
                   </td>
@@ -18211,7 +18294,7 @@ function updateRegKpis() {
                   </td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-weight: 800; color: #1d4ed8;">${q1Schools.length} แห่ง</td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center;">${q1TeachersCount} ท่าน</td>
-                  <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 800; color: #1d4ed8; font-family: monospace;">${q1SalesTotal.toLocaleString()} บ.</td>
+                  <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: right; font-weight: 800; color: #1d4ed8; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; font-variant-numeric: tabular-nums;">${q1SalesTotal.toLocaleString()} บ.</td>
                   <td style="border: 1px solid #cbd5e1; padding: 5px 6px; font-size: 10pt; color: #1e40af;">
                     <strong>รักษาฐานลูกค้า:</strong> เชิญเป็น Model School นำเสนอแบบฝึกหัดเสริมและสื่อนวัตกรรมดิจิทัลเพื่อขยายมูลค่า
                   </td>
@@ -18233,7 +18316,7 @@ function updateRegKpis() {
                   <td style="border: 1px solid #94a3b8; padding: 5px 6px;">รวมทั้งหมดในโครงการ (100%)</td>
                   <td style="border: 1px solid #94a3b8; padding: 5px 6px; text-align: center;">${totalSchools} แห่ง</td>
                   <td style="border: 1px solid #94a3b8; padding: 5px 6px; text-align: center;">${totalAttendees} ท่าน</td>
-                  <td style="border: 1px solid #94a3b8; padding: 5px 6px; text-align: right; color: #08539E; font-family: monospace;">${totalPortfolioSales.toLocaleString()} บ.</td>
+                  <td style="border: 1px solid #94a3b8; padding: 5px 6px; text-align: right; color: #08539E; font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif; font-variant-numeric: tabular-nums;">${totalPortfolioSales.toLocaleString()} บ.</td>
                   <td style="border: 1px solid #94a3b8; padding: 5px 6px; font-size: 9.5pt; color: #475569;">ยอดกระทบจริง Reconcile ครบ 100% ไม่ปะปนนอกโครงการ</td>
                 </tr>
               </tfoot>
@@ -18330,24 +18413,58 @@ function updateRegKpis() {
           <title>${docTitle}</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
           <style>
+            @font-face {
+              font-family: 'TH Sarabun New';
+              src: local('TH Sarabun New'), local('THSarabunNew');
+              font-weight: 400;
+              font-style: normal;
+            }
+            @font-face {
+              font-family: 'TH Sarabun New';
+              src: local('TH Sarabun New Bold'), local('THSarabunNew-Bold');
+              font-weight: 700;
+              font-style: normal;
+            }
+            @font-face {
+              font-family: 'TH Sarabun PSK';
+              src: local('TH Sarabun PSK'), local('THSarabunPSK');
+              font-weight: 400;
+              font-style: normal;
+            }
+            @font-face {
+              font-family: 'TH Sarabun PSK';
+              src: local('TH Sarabun PSK Bold'), local('THSarabunPSK-Bold');
+              font-weight: 700;
+              font-style: normal;
+            }
             @page {
               size: A4 portrait;
               margin: 15mm 15mm 15mm 15mm;
             }
+            * {
+              box-sizing: border-box;
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
+            }
             body {
-              font-family: 'TH Sarabun New', 'TH Sarabun PSK', Sarabun, sans-serif;
-              font-size: 13.5pt;
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
+              font-size: 14pt;
               line-height: 1.35;
               color: #0f172a;
               background: #fff;
               margin: 0;
               padding: 0;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
             }
             table {
               border-collapse: collapse;
               width: 100%;
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
+            }
+            th, td {
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'THSarabunNew', 'Sarabun', sans-serif !important;
             }
             @media print {
               body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -18390,11 +18507,43 @@ function updateRegKpis() {
           </xml>
           <![endif]-->
           <style>
+            @font-face {
+              font-family: "TH Sarabun New";
+              panose-1: 2 11 6 4 2 2 2 2 2 4;
+              mso-font-charset: 0;
+              mso-generic-font-family: swiss;
+              mso-font-pitch: variable;
+              mso-font-signature: -1593835521 1073750107 0 0 65927 0;
+            }
+            @font-face {
+              font-family: "TH Sarabun PSK";
+              panose-1: 2 11 6 4 2 2 2 2 2 4;
+              mso-font-charset: 0;
+              mso-generic-font-family: swiss;
+              mso-font-pitch: variable;
+              mso-font-signature: -1593835521 1073750107 0 0 65927 0;
+            }
             @page Section1 { size:595.3pt 841.9pt; margin:36.0pt 42.5pt 36.0pt 42.5pt; mso-header-margin:35.4pt; mso-footer-margin:35.4pt; }
-            div.Section1 { page:Section1; font-family:'TH Sarabun New', 'TH Sarabun PSK', Sarabun, Tahoma, sans-serif; font-size:14pt; line-height:1.35; }
+            div.Section1 { page:Section1; }
+            * {
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'Sarabun', sans-serif !important;
+              mso-ascii-font-family: 'TH Sarabun New';
+              mso-fareast-font-family: 'TH Sarabun New';
+              mso-hansi-font-family: 'TH Sarabun New';
+              mso-bidi-font-family: 'TH Sarabun New';
+            }
+            body, p, div, span, table, td, th {
+              font-family: 'TH Sarabun New', 'TH Sarabun PSK', 'Sarabun', sans-serif !important;
+              font-size: 14pt;
+              line-height: 1.35;
+              mso-ascii-font-family: 'TH Sarabun New';
+              mso-fareast-font-family: 'TH Sarabun New';
+              mso-hansi-font-family: 'TH Sarabun New';
+              mso-bidi-font-family: 'TH Sarabun New';
+            }
             table { border-collapse:collapse; width:100%; margin-bottom:10px; }
-            th, td { border:1px solid #cbd5e1; padding:5px 6px; font-size:11pt; }
-            th { background-color:#f1f5f9; }
+            th, td { border:1px solid #cbd5e1; padding:5px 6px; font-size:12pt; mso-bidi-font-family: 'TH Sarabun New'; }
+            th { background-color:#f1f5f9; font-weight: bold; }
           </style>
         </head>
         <body>
@@ -18674,7 +18823,7 @@ function updateRegKpis() {
           <div>
             <div class="flex items-center space-x-2">
               <h3 class="font-bold text-slate-900 text-lg">ประวัติและการปรับปรุงระบบเวอร์ชัน (Release Notes)</h3>
-              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.58 Current</span>
+              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.59 Current</span>
             </div>
             <p class="text-xs text-slate-500">บันทึกประวัติการปรับปรุงสถาปัตยกรรมและฟังก์ชันการทำงานอย่างละเอียด</p>
           </div>
@@ -18687,11 +18836,11 @@ function updateRegKpis() {
       <!-- Release Timeline List -->
       <div class="space-y-4">
         
-        <!-- v1.22.58 (Current Major Release) -->
+        <!-- v1.22.59 (Current Major Release) -->
         <div class="p-5 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 border-2 border-emerald-400 rounded-3xl space-y-3 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.58</span>
+              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.59</span>
               <span class="font-bold text-slate-900 text-sm">Annual Principle Plans Cloud Sync & Top Team A Ledger</span>
             </div>
             <span class="text-[11px] text-emerald-700 font-bold font-mono">2026-11-16 &bull; Current Release</span>
@@ -18704,11 +18853,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.58 -->
+        <!-- v1.22.59 -->
         <div class="p-5 bg-gradient-to-br from-slate-50 via-white to-slate-100/70 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.58</span>
+              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.59</span>
               <span class="font-bold text-slate-900 text-sm">Landing Page Login Gate, Release Notes Popup & Attendee Individual Edit/Delete</span>
             </div>
             <span class="text-[11px] text-slate-500 font-bold font-mono">2026-11-14</span>
@@ -18722,11 +18871,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.58 (Major Milestone) -->
+        <!-- v1.22.59 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-blue-50 via-white to-indigo-50/70 border-2 border-blue-300 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.58</span>
+              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.59</span>
               <span class="font-bold text-slate-900 text-sm">แท่น QR กะทัดรัด (Compact Responsive), มาตรฐานคลังไฟล์ Google Drive & ยกระดับการปิด Modal</span>
             </div>
             <span class="text-[11px] text-blue-700 font-bold font-mono">2026-11-11 &bull; Latest Release</span>
@@ -18739,11 +18888,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.58 (Major Milestone) -->
+        <!-- v1.22.59 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/60 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.58</span>
+              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.59</span>
               <span class="font-bold text-slate-900 text-sm">ระบบประเมิน 2 ขั้นตอน (Evaluation-First), รวมศูนย์ QR Code & Smart Expense Engine</span>
             </div>
             <span class="text-[11px] text-slate-400 font-mono">2026-11-11</span>
@@ -18881,7 +19030,7 @@ function updateRegKpis() {
 
 
 
-<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.58) -->
+<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.59) -->
   <div id="auditRevisionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -18941,7 +19090,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: What's New Release Notes (v1.22.58) -->
+  <!-- Modal: What's New Release Notes (v1.22.59) -->
   <div id="whatsNewModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -18956,10 +19105,10 @@ function updateRegKpis() {
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Release Note</span>
               <span class="text-xs text-slate-300">อัปเดตระบบเวอร์ชัน 1.22.32</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.58</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.59</h2>
             <div class="bg-gradient-to-r from-amber-500/20 to-blue-500/20 border border-amber-400/40 rounded-2xl p-4 text-xs space-y-2 mb-3">
               <div class="flex items-center gap-2">
-                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.58</span>
+                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.59</span>
                 <span class="text-white font-bold">สตูดิโอดิจิทัลลายเซ็น E-Cer & คลังกลาง (Vault) สำหรับทีม B</span>
               </div>
               <ul class="list-disc list-inside text-slate-200 space-y-1 text-[11px] leading-relaxed">
@@ -18981,7 +19130,7 @@ function updateRegKpis() {
       <div class="p-6 overflow-y-auto custom-scrollbar space-y-3.5 text-xs">
         <div class="p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-2xl space-y-2 mb-3 shadow-xs">
           <div class="flex items-center space-x-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.58</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.59</span>
             <span class="font-bold text-slate-900 text-xs sm:text-sm">ซิงค์โครงการอนุมัติหลักการประจำปี (Annual Plans) ตรงจาก Google Sheets เข้าสู่ระบบแบบอัตโนมัติ</span>
           </div>
           <p class="text-slate-700 leading-relaxed font-medium">
@@ -18991,7 +19140,7 @@ function updateRegKpis() {
           </p>
         </div>
         <p class="text-slate-600 font-medium leading-relaxed">
-          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.58)</strong>:
+          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.59)</strong>:
         </p>
 
         <!-- Feature 1 -->
@@ -19086,7 +19235,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.58) -->
+  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.59) -->
   <div id="teamAccountsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -19222,7 +19371,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Edit Individual Attendee (v1.22.58) -->
+  <!-- Modal: Edit Individual Attendee (v1.22.59) -->
   <div id="editAttendeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -19282,7 +19431,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.58) -->
+  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.59) -->
   <div id="salesExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       
