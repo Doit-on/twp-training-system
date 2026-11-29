@@ -43,7 +43,7 @@
     }
   </style>
 
-  <!-- WEB AUDIO API CHIME & AUDIO UNLOCKER (v1.22.63) -->
+  <!-- WEB AUDIO API CHIME & AUDIO UNLOCKER (v1.22.64) -->
   <script>
     let audioCtx = null;
     function unlockAudio() {
@@ -101,7 +101,7 @@
         <button type="button" onclick="loadAttendees(true)" class="p-1 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-lg text-white text-xs transition" title="รีเฟรชข้อมูลล่าสุด">
           <i id="btnRefreshIcon" class="fa-solid fa-arrows-rotate"></i>
         </button>
-        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.63 (ล่าสุด)</span>
+        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.64 (ล่าสุด)</span>
       </div>
     </div>
   </header>
@@ -175,7 +175,7 @@
     </div>
 
     
-    <!-- MODE SELECTOR TABS (v1.22.63) -->
+    <!-- MODE SELECTOR TABS (v1.22.64) -->
     <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/80 rounded-2xl text-xs font-bold shadow-inner">
       <button type="button" onclick="switchRegMode('self_checkin')" id="btnTabSelfCheckin" class="py-2.5 px-1.5 rounded-xl transition flex items-center justify-center gap-1.5 bg-[#08539E] text-white shadow-sm cursor-pointer">
         <i class="fa-solid fa-bolt text-amber-300 text-xs"></i>
@@ -187,7 +187,7 @@
       </button>
       <button type="button" onclick="switchRegMode('rsvp')" id="btnTabRsvp" class="py-2.5 px-1.5 rounded-xl transition flex items-center justify-center gap-1.5 text-slate-700 hover:text-slate-900 cursor-pointer">
         <i class="fa-solid fa-calendar-check text-purple-600 text-xs"></i>
-        <span>ยืนยันสิทธิ์ 48ชม.</span>
+        <span>📝 ลงทะเบียนล่วงหน้า & RSVP</span>
       </button>
     </div>
 
@@ -268,6 +268,18 @@
         </div>
       </div>
 
+      <!-- Prompt: Register New Participant in Advance -->
+      <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2 text-purple-900 font-semibold">
+          <i class="fa-solid fa-user-plus text-purple-600"></i>
+          <span>ยังไม่มีชื่อในระบบ ต้องการลงทะเบียนล่วงหน้าใหม่?</span>
+        </div>
+        <button type="button" id="btnRsvpNewRegister" onclick="openWalkinModal()" class="btn-touch px-3 py-1.5 bg-purple-600 hover:bg-purple-700 active:bg-purple-800 text-white rounded-xl font-bold shadow-xs transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-pen-to-square text-amber-300"></i>
+          <span>+ กรอกลงทะเบียนล่วงหน้า</span>
+        </button>
+      </div>
+
       <!-- RSVP Attendee List -->
       <div id="rsvpAttendeesContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto custom-scrollbar pr-0.5">
         <!-- Rendered dynamically -->
@@ -276,54 +288,55 @@
 
 
     <!-- LIVE SEARCH & CHECK-IN CARD (MODE 2: SEARCH) -->
-    <div id="sectionSearch" class="hidden
-    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-4">
-      
-      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#08539E] flex items-center justify-center text-sm font-bold">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-          <div>
-            <h3 class="text-sm font-bold text-slate-800">ค้นหารายชื่อเพื่อเช็กชื่อเข้างาน</h3>
-            <div class="flex items-center justify-between">
-              <p class="text-[11px] text-slate-400">ค้นหาได้ทั้งชื่อภาษาไทย, English, โรงเรียน หรือเบอร์โทร</p>
-              <button type="button" onclick="resetAndDeduplicateRoster()" class="px-2 py-0.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-300/40 rounded-lg text-[10px] font-bold transition flex items-center gap-1 cursor-pointer" title="ล้างข้อมูลซ้ำซ้อนและซิงค์รายชื่อ 51 ท่านตามไฟล์จริง">
-                <i class="fa-solid fa-broom text-amber-600"></i>
-                <span>ซิงค์ 51 ท่าน (ล้างข้อมูลซ้ำ)</span>
-              </button>
+    <div id="sectionSearch" class="hidden">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-4">
+        
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#08539E] flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">ค้นหารายชื่อเพื่อเช็กชื่อเข้างาน</h3>
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] text-slate-400">ค้นหาได้ทั้งชื่อภาษาไทย, English, โรงเรียน หรือเบอร์โทร</p>
+                <button type="button" onclick="resetAndDeduplicateRoster()" class="px-2 py-0.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-300/40 rounded-lg text-[10px] font-bold transition flex items-center gap-1 cursor-pointer" title="ล้างข้อมูลซ้ำซ้อนและซิงค์รายชื่อ 51 ท่านตามไฟล์จริง">
+                  <i class="fa-solid fa-broom text-amber-600"></i>
+                  <span>ซิงค์ 51 ท่าน (ล้างข้อมูลซ้ำ)</span>
+                </button>
+              </div>
             </div>
           </div>
+          <span id="searchResultCount" class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">0 ท่าน</span>
         </div>
-        <span id="searchResultCount" class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">0 ท่าน</span>
-      </div>
 
-      <!-- Search Input Box -->
-      <div class="relative">
-        <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-        <input type="text" id="attendeeSearchInput" oninput="handleAttendeeSearch(this.value)" onkeyup="handleAttendeeSearch(this.value)" onchange="handleAttendeeSearch(this.value)" placeholder="พิมพ์ค้นหา: ชื่อ, นามสกุล, โรงเรียน, หรือเบอร์โทร..." class="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-100 transition font-medium">
-        <button type="button" onclick="clearSearchInput()" id="btnClearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
-          <i class="fa-solid fa-circle-xmark text-sm"></i>
-        </button>
-      </div>
-
-      <!-- Quick Action: Walk-in Registration Prompt -->
-      <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between text-xs">
-        <div class="flex items-center gap-2 text-amber-900 font-semibold">
-          <i class="fa-solid fa-user-plus text-amber-600 text-sm"></i>
-          <span>ค้นหาไม่พบ หรือมาลงทะเบียนหน้างาน?</span>
+        <!-- Search Input Box -->
+        <div class="relative">
+          <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="attendeeSearchInput" oninput="handleAttendeeSearch(this.value)" onkeyup="handleAttendeeSearch(this.value)" onchange="handleAttendeeSearch(this.value)" placeholder="พิมพ์ค้นหา: ชื่อ, นามสกุล, โรงเรียน, หรือเบอร์โทร..." class="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-500 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-100 transition font-medium">
+          <button type="button" onclick="clearSearchInput()" id="btnClearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+            <i class="fa-solid fa-circle-xmark text-sm"></i>
+          </button>
         </div>
-        <button type="button" onclick="openWalkinModal()" class="btn-touch px-3 py-1.5 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-xl font-bold shadow-xs transition flex items-center gap-1 cursor-pointer">
-          <i class="fa-solid fa-plus text-xs"></i>
-          <span>ลงทะเบียนใหม่ (Walk-in)</span>
-        </button>
-      </div>
 
-      <!-- Search Results / Attendee List Container -->
-      <div id="attendeesListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scrollbar pr-0.5">
-        <!-- Rendered dynamically -->
-      </div>
+        <!-- Quick Action: Walk-in / Pre-register Prompt -->
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 text-amber-900 font-semibold">
+            <i class="fa-solid fa-user-plus text-amber-600 text-sm"></i>
+            <span>ค้นหาไม่พบ หรือยังไม่ได้ลงทะเบียน?</span>
+          </div>
+          <button type="button" onclick="openWalkinModal()" class="btn-touch px-3 py-1.5 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-xl font-bold shadow-xs transition flex items-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-plus text-xs"></i>
+            <span>ลงทะเบียนใหม่ / Walk-in</span>
+          </button>
+        </div>
 
+        <!-- Search Results / Attendee List Container -->
+        <div id="attendeesListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scrollbar pr-0.5">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
     </div>
 
     <!-- POST CHECK-IN SUCCESS DIGITAL E-BADGE PASS BANNER -->
@@ -502,7 +515,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-3 text-center text-slate-400 text-xs">
     <p>สำนักพิมพ์ไทยวัฒนาพานิช จำกัด • Thai Watana Panich Publishing House</p>
-    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (TWP Enterprise Onsite Check-in v1.22.63)</p>
+    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (TWP Enterprise Onsite Check-in v1.22.64)</p>
   </footer>
 
   <!-- SCRIPT LOGIC -->
@@ -545,6 +558,50 @@
         loadAttendees(false);
       }, 30000);
     });
+
+    function switchRegMode(mode) {
+      const sSelf = document.getElementById('sectionSelfCheckin');
+      const sSearch = document.getElementById('sectionSearch');
+      const sRsvp = document.getElementById('sectionRsvp');
+
+      if (sSelf) sSelf.classList.add('hidden');
+      if (sSearch) sSearch.classList.add('hidden');
+      if (sRsvp) sRsvp.classList.add('hidden');
+
+      const btnSelf = document.getElementById('btnTabSelfCheckin');
+      const btnSearch = document.getElementById('btnTabSearch');
+      const btnRsvp = document.getElementById('btnTabRsvp');
+
+      [btnSelf, btnSearch, btnRsvp].forEach(btn => {
+        if (btn) {
+          btn.classList.remove('bg-[#08539E]', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-700', 'hover:text-slate-900');
+        }
+      });
+
+      if (mode === 'rsvp') {
+        if (sRsvp) sRsvp.classList.remove('hidden');
+        if (btnRsvp) {
+          btnRsvp.classList.remove('text-slate-700', 'hover:text-slate-900');
+          btnRsvp.classList.add('bg-[#08539E]', 'text-white', 'shadow-sm');
+        }
+        renderRsvpAttendees();
+      } else if (mode === 'search') {
+        if (sSearch) sSearch.classList.remove('hidden');
+        if (btnSearch) {
+          btnSearch.classList.remove('text-slate-700', 'hover:text-slate-900');
+          btnSearch.classList.add('bg-[#08539E]', 'text-white', 'shadow-sm');
+        }
+        renderAttendeesList();
+      } else {
+        // Default self_checkin
+        if (sSelf) sSelf.classList.remove('hidden');
+        if (btnSelf) {
+          btnSelf.classList.remove('text-slate-700', 'hover:text-slate-900');
+          btnSelf.classList.add('bg-[#08539E]', 'text-white', 'shadow-sm');
+        }
+      }
+    }
 
     function resolveEventMetadata() {
       // 1. URL params (Direct from Standee QR Code)
@@ -1411,7 +1468,7 @@
 </script>
 
 
-  <!-- Modal: Edit Individual Attendee (v1.22.63) -->
+  <!-- Modal: Edit Individual Attendee (v1.22.64) -->
   <div id="editAttendeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1466,7 +1523,7 @@
   </div>
 
 
-  <!-- MODAL: DIGITAL E-TICKET PASS & BADGE (v1.22.63) -->
+  <!-- MODAL: DIGITAL E-TICKET PASS & BADGE (v1.22.64) -->
   <div id="digitalPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-sm sm:max-w-md w-full p-6 space-y-4 shadow-2xl text-center border-4 border-[#08539E] outline outline-2 outline-[#C5A059] relative my-auto animate-fadeIn">
       
