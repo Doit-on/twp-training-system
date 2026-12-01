@@ -1281,19 +1281,16 @@
 
         </div>
 
-        <!-- Landing Page Active Uploaded Excel File Banner -->
-        <div id="landingExcelUploadedFileInfo" class="hidden bg-emerald-50/90 border border-emerald-300 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <i class="fa-solid fa-file-excel text-emerald-600 text-base"></i>
-            <div class="min-w-0">
-              <span id="landingExcelUploadedFileName" class="font-bold text-slate-800 truncate block">ไฟล์ที่โหลดล่าสุด</span>
-              <span id="landingExcelUploadedFileMeta" class="text-[10px] text-slate-500">ข้อมูลนำเข้าในระบบ</span>
+        <!-- Landing Page Active Uploaded Excel Files Banner (Shows ALL Files — Never Hidden!) -->
+        <div id="landingExcelUploadedFileInfo" class="hidden bg-emerald-50/90 border border-emerald-300 rounded-2xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-emerald-200">
+            <div class="flex items-center gap-2 min-w-0">
+              <i class="fa-solid fa-folder-open text-emerald-700 text-sm shrink-0"></i>
+              <span id="landingExcelUploadedFileName" class="font-black text-emerald-950 break-words">ไฟล์รายชื่อที่โหลดเข้าโครงการ</span>
             </div>
+            <span id="landingExcelUploadedFileMeta" class="text-[10px] font-bold text-emerald-800 shrink-0">0 ไฟล์</span>
           </div>
-          <button type="button" onclick="cancelAttendeeExcelImport()" class="px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer shrink-0">
-            <i class="fa-solid fa-xmark"></i>
-            <span>ยกเลิกไฟล์</span>
-          </button>
+          <div id="landingExcelUploadedFileList" class="space-y-1.5"></div>
         </div>
 
         <!-- Quick Launch Bar (Pre-Registration, Check-in, Standee, Import Excel) -->
@@ -2582,7 +2579,7 @@
               </span>
               <span id="regExcelUploadedFileMeta" class="text-[10px] font-bold text-emerald-700">0 ไฟล์</span>
             </div>
-            <div id="regExcelUploadedFileList" class="space-y-1.5 max-h-44 overflow-y-auto custom-scrollbar"></div>
+            <div id="regExcelUploadedFileList" class="space-y-2"></div>
           </div>
 
           <!-- Instructions & Template Download -->
@@ -5897,9 +5894,31 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         const rawPh = String(item.phone || '').trim();
         const digitsOnly = rawPh.replace(/\D/g, '');
         const resolvedPhone = (digitsOnly.length === 9 && !digitsOnly.startsWith('0')) ? ('0' + digitsOnly) : rawPh;
+
+        // Auto-extract Thai & English prefixes on EVERY attendee (even when loaded back from Google Sheets!)
+        let parsedTh = { prefix: item.prefixTh || item.prefix || '', nameTh: String(item.nameTh || '').trim() };
+        if (typeof cleanThaiPrefixAndName === 'function') {
+          parsedTh = cleanThaiPrefixAndName(item.nameTh || '', item.prefixTh || item.prefix || '');
+        }
+        let parsedEn = { prefixEn: item.prefixEn || '', nameEn: String(item.nameEn || item.fullNameEn || '').trim() };
+        if (typeof cleanEnglishPrefixAndName === 'function') {
+          parsedEn = cleanEnglishPrefixAndName(item.fullNameEn || item.nameEn || '', item.prefixEn || '');
+        }
+        const resolvedPrefixTh = parsedTh.prefix || '';
+        const resolvedPrefixEn = parsedEn.prefixEn || '';
+        const resolvedPrefix = resolvedPrefixTh || resolvedPrefixEn || '';
+        const resolvedNameTh = (parsedTh.nameTh && parsedTh.nameTh !== '-') ? parsedTh.nameTh : (parsedEn.nameEn || item.nameTh || '');
+        const resolvedFullNameEn = ((resolvedPrefixEn ? resolvedPrefixEn + ' ' : '') + (parsedEn.nameEn || '')).trim();
+
         filtered.push({
           ...item,
           eventId: item.eventId || eventId,
+          prefix: resolvedPrefix,
+          prefixTh: resolvedPrefixTh,
+          prefixEn: resolvedPrefixEn,
+          nameTh: resolvedNameTh,
+          nameEn: parsedEn.nameEn || item.nameEn || '',
+          fullNameEn: resolvedFullNameEn || item.fullNameEn || item.nameEn || '',
           school: resolvedSchool,
           schoolName: resolvedSchool,
           phone: resolvedPhone
@@ -8124,41 +8143,82 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.70 Strict Per-Event Multi-File)
     function getUploadedFilesForEvent(eventId) {
       if (!eventId) return [];
-      const fromCloud = (AppState.rosterFilesByEvent && Array.isArray(AppState.rosterFilesByEvent[eventId]))
-        ? AppState.rosterFilesByEvent[eventId]
-        : null;
-      if (fromCloud && fromCloud.length > 0) return fromCloud;
+      const targetUpper = String(eventId).trim().toUpperCase();
+      const merged = [];
+      const seenBatch = new Set();
+      const seenNameKey = new Set();
 
+      function pushUniqueFile(f) {
+        if (!f || !f.fileName) return;
+        const bId = String(f.batchId || '').trim();
+        const nKey = String(f.fileName || '').trim().toLowerCase() + '::' + (bId || 'no_batch');
+        if (bId && seenBatch.has(bId)) return;
+        if (!bId && seenNameKey.has(nKey)) return;
+        if (bId) seenBatch.add(bId);
+        seenNameKey.add(nKey);
+        merged.push(f);
+      }
+
+      // Source 1: Cloud Event_Roster_Files for THIS eventId
+      if (AppState.rosterFilesByEvent && Array.isArray(AppState.rosterFilesByEvent[eventId])) {
+        AppState.rosterFilesByEvent[eventId].forEach(pushUniqueFile);
+      }
+
+      // Source 2: Local persisted multi-file list for THIS eventId
       try {
         const storedList = localStorage.getItem('twp_roster_files_' + eventId);
         if (storedList) {
           const parsed = JSON.parse(storedList);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed)) parsed.forEach(pushUniqueFile);
         }
       } catch (e) { console.warn('roster files read warning:', e); }
 
-      // Backward compatibility: migrate legacy single-file twp_last_excel_<eventId> ONLY for THIS eventId
-      try {
-        const legacyRaw = localStorage.getItem('twp_last_excel_' + eventId);
-        if (legacyRaw) {
-          const legacy = JSON.parse(legacyRaw);
-          if (legacy && legacy.fileName && (!legacy.eventId || legacy.eventId === eventId)) {
-            return [{
-              batchId: legacy.batchId || ('LEGACY-' + eventId),
-              eventId: eventId,
-              fileName: legacy.fileName,
-              fileSize: legacy.fileSize || '',
-              rowCount: legacy.count || 0,
-              importMode: 'REPLACE',
-              uploadedBy: legacy.uploadedBy || 'เจ้าหน้าที่',
-              uploadedAt: legacy.time || '',
-              status: 'ACTIVE'
-            }];
-          }
+      // Source 3: Derive directly from attendee rows' sourceFile/batchId tags (ensures NO file is ever hidden!)
+      const attOfEvent = (currentRegAttendees || []).filter(a => a && String(a.eventId || '').trim().toUpperCase() === targetUpper && a.sourceFile);
+      const derivedMap = new Map();
+      attOfEvent.forEach(a => {
+        const key = String(a.batchId || a.sourceFile).trim();
+        if (!derivedMap.has(key)) {
+          derivedMap.set(key, {
+            batchId: a.batchId || ('SRC-' + key),
+            eventId: eventId,
+            fileName: a.sourceFile,
+            fileSize: '',
+            rowCount: 0,
+            importMode: 'APPEND',
+            uploadedBy: '',
+            uploadedAt: a.timestamp || '',
+            status: 'ACTIVE'
+          });
         }
-      } catch (e) { console.warn('legacy excel meta warning:', e); }
+        derivedMap.get(key).rowCount++;
+      });
+      derivedMap.forEach(pushUniqueFile);
 
-      return [];
+      // Source 4: Backward compatibility legacy single-file metadata ONLY if no other files exist
+      if (merged.length === 0) {
+        try {
+          const legacyRaw = localStorage.getItem('twp_last_excel_' + eventId);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            if (legacy && legacy.fileName && (!legacy.eventId || legacy.eventId === eventId)) {
+              pushUniqueFile({
+                batchId: legacy.batchId || ('LEGACY-' + eventId),
+                eventId: eventId,
+                fileName: legacy.fileName,
+                fileSize: legacy.fileSize || '',
+                rowCount: legacy.count || 0,
+                importMode: 'REPLACE',
+                uploadedBy: legacy.uploadedBy || 'เจ้าหน้าที่',
+                uploadedAt: legacy.time || '',
+                status: 'ACTIVE'
+              });
+            }
+          }
+        } catch (e) { console.warn('legacy excel meta warning:', e); }
+      }
+
+      return merged;
     }
 
     function updateRegImportTargetBanner(eventId) {
@@ -8170,7 +8230,39 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       }
       const req = (AppState.requests || []).find(r => String(r.eventId || '').trim().toUpperCase() === String(eventId).trim().toUpperCase());
       const label = req ? (req.eventId + ' • ' + (req.schoolName || '-') + ' (' + (req.province || '-') + ')') : eventId;
-      banner.innerHTML = '<i class="fa-solid fa-bullseye text-blue-600 shrink-0"></i><span class="truncate">กำลังนำเข้าให้โครงการ: <strong>' + label + '</strong></span>';
+      banner.innerHTML = '<i class="fa-solid fa-bullseye text-blue-600 shrink-0"></i><span class="break-words">กำลังนำเข้าให้โครงการ: <strong>' + label + '</strong></span>';
+    }
+
+    function buildUploadedFileItemsHtml(files, compact) {
+      return files.map((f, idx) => {
+        const modeBadge = f.importMode === 'APPEND'
+          ? '<span class="text-[9px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded">ไฟล์เพิ่มเติม</span>'
+          : '<span class="text-[9px] bg-emerald-200 text-emerald-900 font-bold px-1.5 py-0.2 rounded">ไฟล์หลัก</span>';
+        const timeLabel = f.uploadedAt && String(f.uploadedAt).includes('T')
+          ? new Date(f.uploadedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
+          : (f.uploadedAt || '');
+        const safeBatch = String(f.batchId || '').replace(/'/g, '');
+        return '<div class="bg-white border border-emerald-200 rounded-xl ' + (compact ? 'p-2' : 'p-2.5') + ' flex items-start justify-between gap-2 shadow-2xs">' +
+          '<div class="flex items-start gap-2 min-w-0 flex-1">' +
+            '<div class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-black shrink-0 mt-0.5">' + (idx + 1) + '</div>' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="text-xs font-bold text-slate-900 break-words">' + f.fileName + '</span>' +
+                modeBadge +
+              '</div>' +
+              '<div class="text-[10px] text-slate-500 mt-0.5">' +
+                (f.fileSize ? ('ขนาด ' + f.fileSize + ' • ') : '') +
+                'นำเข้า ' + (f.rowCount || 0) + ' ท่าน' +
+                (timeLabel ? (' • ' + timeLabel) : '') +
+                (f.uploadedBy ? (' • โดย ' + f.uploadedBy) : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" onclick="cancelAttendeeExcelImport(\'' + safeBatch + '\')" class="px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer shrink-0" title="ยกเลิกเฉพาะไฟล์นี้">' +
+            '<i class="fa-solid fa-trash-can text-[10px]"></i><span>ยกเลิก</span>' +
+          '</button>' +
+        '</div>';
+      }).join('');
     }
 
     function renderUploadedExcelFileInfo(eventId) {
@@ -8197,6 +8289,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       const landingCard = document.getElementById('landingExcelUploadedFileInfo');
       const landingNameEl = document.getElementById('landingExcelUploadedFileName');
       const landingMetaEl = document.getElementById('landingExcelUploadedFileMeta');
+      const landingListEl = document.getElementById('landingExcelUploadedFileList');
 
       const directCancelBtn = document.getElementById('btnDirectCancelExcel');
       if (directCancelBtn) {
@@ -8205,42 +8298,18 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       }
 
       if (files.length > 0) {
-        const totalRowsFromFiles = files.reduce((s, f) => s + (Number(f.rowCount) || 0), 0);
+        const itemsHtmlFull = buildUploadedFileItemsHtml(files, false);
+        const itemsHtmlCompact = buildUploadedFileItemsHtml(files, true);
+
         if (card) card.classList.remove('hidden');
-        if (nameEl) nameEl.innerText = 'ไฟล์รายชื่อของโครงการ ' + eid + ' (' + files.length + ' ไฟล์)';
+        if (nameEl) nameEl.innerText = 'รายการไฟล์ที่นำเข้าในโครงการ ' + eid + ' (ทั้งหมด ' + files.length + ' ไฟล์ — แสดงครบทุกไฟล์)';
         if (metaEl) metaEl.innerText = 'รวม ' + eventAttendees.length + ' ท่านในระบบ';
+        if (listEl) listEl.innerHTML = itemsHtmlFull;
 
-        if (listEl) {
-          listEl.innerHTML = files.map((f, idx) => {
-            const modeBadge = f.importMode === 'APPEND'
-              ? '<span class="text-[9px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded">เพิ่มต่อท้าย</span>'
-              : '<span class="text-[9px] bg-emerald-200 text-emerald-900 font-bold px-1.5 py-0.2 rounded">ไฟล์หลัก</span>';
-            const timeLabel = f.uploadedAt && f.uploadedAt.includes('T')
-              ? new Date(f.uploadedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
-              : (f.uploadedAt || '');
-            return '<div class="bg-white border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">' +
-              '<div class="flex items-center gap-2 min-w-0">' +
-                '<div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">' + (idx + 1) + '</div>' +
-                '<div class="min-w-0">' +
-                  '<div class="flex items-center gap-1.5 flex-wrap">' +
-                    '<span class="text-xs font-bold text-slate-800 truncate max-w-[200px]" title="' + f.fileName + '">' + f.fileName + '</span>' +
-                    modeBadge +
-                  '</div>' +
-                  '<div class="text-[10px] text-slate-500">' + (f.fileSize ? ('ขนาด ' + f.fileSize + ' • ') : '') + 'นำเข้า ' + (f.rowCount || 0) + ' ท่าน' + (timeLabel ? (' • ' + timeLabel) : '') + (f.uploadedBy ? (' • โดย ' + f.uploadedBy) : '') + '</div>' +
-                '</div>' +
-              '</div>' +
-              '<button type="button" onclick="cancelAttendeeExcelImport(\'' + f.batchId + '\')" class="px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer shrink-0" title="ยกเลิกเฉพาะไฟล์นี้">' +
-                '<i class="fa-solid fa-trash-can text-[10px]"></i><span>ยกเลิก</span>' +
-              '</button>' +
-            '</div>';
-          }).join('');
-        }
-
-        if (landingCard && landingNameEl && landingMetaEl) {
-          landingNameEl.innerText = files[0].fileName + (files.length > 1 ? (' (+อีก ' + (files.length - 1) + ' ไฟล์)') : '');
-          landingMetaEl.innerText = 'โครงการ ' + eid + ' • ' + files.length + ' ไฟล์ • ' + (eventAttendees.length || totalRowsFromFiles) + ' ท่าน';
-          landingCard.classList.remove('hidden');
-        }
+        if (landingCard) landingCard.classList.remove('hidden');
+        if (landingNameEl) landingNameEl.innerText = 'ไฟล์รายชื่อของโครงการ ' + eid + ' (' + files.length + ' ไฟล์)';
+        if (landingMetaEl) landingMetaEl.innerText = 'รวม ' + eventAttendees.length + ' ท่าน';
+        if (landingListEl) landingListEl.innerHTML = itemsHtmlCompact;
       } else if (hasAttendees) {
         if (card) card.classList.remove('hidden');
         if (nameEl) nameEl.innerText = 'รายชื่อผู้เข้าอบรมในโครงการ ' + eid;
@@ -8248,15 +8317,15 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (listEl) {
           listEl.innerHTML = '<div class="bg-white border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600">พบรายชื่อในระบบ ' + eventAttendees.length + ' ท่าน (สามารถเลือกไฟล์ Excel เพื่อเพิ่มต่อท้ายหรือแทนที่ได้ทันที)</div>';
         }
-        if (landingCard && landingNameEl && landingMetaEl) {
-          landingNameEl.innerText = 'รายชื่อโครงการ ' + eid;
-          landingMetaEl.innerText = 'ในระบบ ' + eventAttendees.length + ' ท่าน';
-          landingCard.classList.remove('hidden');
-        }
+        if (landingCard) landingCard.classList.remove('hidden');
+        if (landingNameEl) landingNameEl.innerText = 'รายชื่อโครงการ ' + eid;
+        if (landingMetaEl) landingMetaEl.innerText = eventAttendees.length + ' ท่าน';
+        if (landingListEl) landingListEl.innerHTML = '<div class="bg-white border border-slate-200 rounded-xl p-2 text-[11px] text-slate-600">มีรายชื่อพร้อมเช็กชื่อ ' + eventAttendees.length + ' ท่าน</div>';
       } else {
         if (card) card.classList.add('hidden');
         if (listEl) listEl.innerHTML = '';
         if (landingCard) landingCard.classList.add('hidden');
+        if (landingListEl) landingListEl.innerHTML = '';
       }
     }
 
@@ -19178,7 +19247,7 @@ function openLandingRsvpModal() {
     function isThaiPrefixValue(val) {
       const s = String(val || '').trim();
       if (!s || s.length > 22) return false;
-      return /^(นางสาว|น\.ส\.|นาง|นาย|ดร\.|อาจารย์|อ\.|ผศ\.|รศ\.|ศ\.|ครู|ว่าที่|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|พระ)/i.test(s) && !s.includes(' ');
+      return /^(นางสาว|น\.ส\.|นาง|นาย|ดร\.|อาจารย์|อ\.|ผศ\.ดร\.|รศ\.ดร\.|ศ\.ดร\.|ผศ\.|รศ\.|ศ\.|ครู|ว่าที่\s*ร\.ต\.|ว่าที่ร้อยตรี|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|พระครู|พระมหา|พระ)$/i.test(s);
     }
 
     function isEnglishPrefixValue(val) {
@@ -20140,6 +20209,7 @@ function updateRegKpis() {
               ${isWalkInAttendee(a)
                 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Walk-in</span>'
                 : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">ล่วงหน้า</span>'}
+              ${a.sourceFile ? `<div class="text-[9px] text-emerald-700 font-medium mt-0.5 max-w-[120px] truncate mx-auto" title="นำเข้าจากไฟล์: ${a.sourceFile}">📄 ${a.sourceFile}</div>` : ''}
             </td>
             <td class="py-3 px-3 text-center">
               ${isChecked
