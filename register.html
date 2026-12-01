@@ -754,14 +754,29 @@
         return cleanList;
       }
 
-      // General deduplication for other events
+      // General deduplication for other events (sync school <-> schoolName & 9-digit phone)
       const map = new Map();
       rawList.forEach(a => {
-        const k = (a.phone || a.email || a.nameTh || a.regId || '').toLowerCase().trim();
+        if (!a) return;
+        const resolvedSchool = String(a.school || a.schoolName || '').trim();
+        const rawPh = String(a.phone || '').trim();
+        const phDigits = rawPh.replace(/\D/g, '');
+        const resolvedPhone = (phDigits.length === 9 && !phDigits.startsWith('0')) ? ('0' + phDigits) : rawPh;
+        const normalized = {
+          ...a,
+          school: resolvedSchool,
+          schoolName: resolvedSchool,
+          phone: resolvedPhone
+        };
+        const k = (resolvedPhone || a.email || a.nameTh || a.regId || '').toLowerCase().trim();
         if (!map.has(k)) {
-          map.set(k, a);
+          map.set(k, normalized);
         } else {
           const exist = map.get(k);
+          if (!exist.school && resolvedSchool) {
+            exist.school = resolvedSchool;
+            exist.schoolName = resolvedSchool;
+          }
           if (a.checkinStatus === 'CHECKED_IN') {
             exist.checkinStatus = 'CHECKED_IN';
             exist.checkinTime = a.checkinTime || exist.checkinTime;
@@ -1064,8 +1079,9 @@
 
               <div class="text-[11px] text-slate-500 pl-7 truncate mt-0.5 flex items-center gap-2">
                 ${(() => {
-                  const s = (att.school && !att.school.includes('สังกัด สพม') && !att.school.includes('สังกัด สพฐ'))
-                    ? att.school
+                  const rawAttSchool = String(att.school || att.schoolName || '').trim();
+                  const s = (rawAttSchool && !rawAttSchool.includes('สังกัด สพม') && !rawAttSchool.includes('สังกัด สพฐ'))
+                    ? rawAttSchool
                     : ((currentEvent.schoolName && !currentEvent.schoolName.includes('สังกัด สพม') && !currentEvent.schoolName.includes('สังกัด สพฐ')) ? currentEvent.schoolName : '');
                   return s ? `<span><i class="fa-solid fa-school text-slate-400 mr-1"></i>${s}${att.province ? ` (จ.${att.province})` : ''}</span>` : '';
                 })()}
@@ -1137,7 +1153,7 @@
       pendingConfirmAttendee = att;
       document.getElementById('confirmNameTh').innerText = att.nameTh || '-';
       document.getElementById('confirmNameEn').innerText = att.nameEn || '(ไม่มีข้อมูลภาษาอังกฤษ)';
-      document.getElementById('confirmSchool').innerText = (att.school || currentEvent.schoolName) + (att.province ? ' (จ.' + att.province + ')' : '');
+      document.getElementById('confirmSchool').innerText = (att.school || att.schoolName || currentEvent.schoolName) + (att.province ? ' (จ.' + att.province + ')' : '');
       document.getElementById('confirmEmail').innerText = att.email ? '✉️ ' + att.email : '';
       document.getElementById('confirmPhone').innerText = att.phone ? '📞 ' + att.phone : '';
       document.getElementById('chkConfirmIdentity').checked = true;
@@ -1269,13 +1285,13 @@
       lastCheckedInAttendee = att;
       document.getElementById('successAttendeeNameTh').innerText = att.nameTh;
       document.getElementById('successAttendeeNameEn').innerText = att.nameEn || '';
-      document.getElementById('successAttendeeSchool').innerText = att.school || currentEvent.schoolName;
+      document.getElementById('successAttendeeSchool').innerText = att.school || att.schoolName || currentEvent.schoolName;
       document.getElementById('successCheckinTime').innerText = 'เวลาเช็กชื่อ: ' + (att.checkinTime || '');
 
       // Seamlessly wire attendee Thai/English name and school directly into Survey & e-Certificate link!
       const btnSurvey = document.getElementById('btnGoToSurvey');
       if (btnSurvey) {
-        btnSurvey.href = `survey.html?evt=${encodeURIComponent(currentEvent.eventId)}&topic=${encodeURIComponent(currentEvent.courseTopic)}&school=${encodeURIComponent(att.school || currentEvent.schoolName)}&speaker=${encodeURIComponent(currentEvent.speakerName)}&date=${encodeURIComponent(currentEvent.eventDate)}&nameTh=${encodeURIComponent(att.nameTh || '')}&nameEn=${encodeURIComponent(att.nameEn || '')}&name=${encodeURIComponent(att.nameTh || '')}&regId=${encodeURIComponent(att.regId || '')}&email=${encodeURIComponent(att.email || '')}&phone=${encodeURIComponent(att.phone || '')}`;
+        btnSurvey.href = `survey.html?evt=${encodeURIComponent(currentEvent.eventId)}&topic=${encodeURIComponent(currentEvent.courseTopic)}&school=${encodeURIComponent(att.school || att.schoolName || currentEvent.schoolName)}&speaker=${encodeURIComponent(currentEvent.speakerName)}&date=${encodeURIComponent(currentEvent.eventDate)}&nameTh=${encodeURIComponent(att.nameTh || '')}&nameEn=${encodeURIComponent(att.nameEn || '')}&name=${encodeURIComponent(att.nameTh || '')}&regId=${encodeURIComponent(att.regId || '')}&email=${encodeURIComponent(att.email || '')}&phone=${encodeURIComponent(att.phone || '')}`;
       }
 
       const card = document.getElementById('checkinSuccessCard');
@@ -1382,7 +1398,7 @@
       document.getElementById('editAttRegId').value = regId;
       document.getElementById('editAttNameTh').value = att.nameTh || '';
       document.getElementById('editAttNameEn').value = att.nameEn || '';
-      document.getElementById('editAttSchool').value = att.school || '';
+      document.getElementById('editAttSchool').value = att.school || att.schoolName || '';
       document.getElementById('editAttEmail').value = att.email || '';
       document.getElementById('editAttPhone').value = att.phone || '';
 

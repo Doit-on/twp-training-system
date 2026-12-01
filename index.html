@@ -5893,9 +5893,16 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (kName) seenNames.add(kName);
         if (kPhone && kPhone.length >= 9) seenPhones.add(kPhone);
 
+        const resolvedSchool = String(item.school || item.schoolName || '').trim();
+        const rawPh = String(item.phone || '').trim();
+        const digitsOnly = rawPh.replace(/\D/g, '');
+        const resolvedPhone = (digitsOnly.length === 9 && !digitsOnly.startsWith('0')) ? ('0' + digitsOnly) : rawPh;
         filtered.push({
           ...item,
-          eventId: item.eventId || eventId
+          eventId: item.eventId || eventId,
+          school: resolvedSchool,
+          schoolName: resolvedSchool,
+          phone: resolvedPhone
         });
       });
 
@@ -19132,16 +19139,23 @@ function openLandingRsvpModal() {
         ? (cleanedEn.nameEn || '-')
         : cleanedTh.nameTh;
 
+      const cleanEnName = String(cleanedEn.nameEn || '').replace(/^[\u0E00-\u0E7F\s.]+/, '').trim();
+      const rawPhoneStr = String(phone || '').trim();
+      const phoneDigits = rawPhoneStr.replace(/\D/g, '');
+      const normalizedPhone = (phoneDigits.length === 9 && !phoneDigits.startsWith('0')) ? ('0' + phoneDigits) : rawPhoneStr;
+      const finalFullNameEn = (cleanedEn.prefixEn ? cleanedEn.prefixEn + ' ' : '') + cleanEnName;
+
       return {
         prefix: cleanedTh.prefix,
         nameTh: finalNameTh,
         prefixEn: cleanedEn.prefixEn,
-        nameEn: cleanedEn.nameEn,
-        fullNameEn: (cleanedEn.prefixEn ? cleanedEn.prefixEn + ' ' : '') + cleanedEn.nameEn,
+        nameEn: cleanEnName,
+        fullNameEn: finalFullNameEn.trim(),
         school: cleanSchool,
+        schoolName: cleanSchool,
         province: String(province || '').trim(),
         email: String(email || '').trim(),
-        phone: String(phone || '').trim()
+        phone: normalizedPhone
       };
     }
 
@@ -19254,6 +19268,12 @@ function openLandingRsvpModal() {
           // Sync to Google Sheets with real confirmation (never silently swallow failure!)
           if (AppState.gasEndpoint) {
             updateOnsiteSyncBadge('กำลังบันทึกรายชื่อ "' + file.name + '" เข้าโครงการ ' + eventId + ' บน Google Sheets...', 'syncing');
+            const cloudPayloadParticipants = parsedAttendees.map(a => ({
+              ...a,
+              nameTh: (a.prefix && a.nameTh && !String(a.nameTh).startsWith(a.prefix)) ? (a.prefix + a.nameTh) : a.nameTh,
+              nameEn: a.fullNameEn || ((a.prefixEn ? a.prefixEn + ' ' : '') + (a.nameEn || '')).trim(),
+              schoolName: a.schoolName || a.school || ''
+            }));
             postToBackend('IMPORT_REGISTRATIONS', {
               eventId: eventId,
               mode: importMode,
@@ -19261,8 +19281,8 @@ function openLandingRsvpModal() {
               fileSize: fileSizeStr,
               batchId: batchId,
               operatorName: AppState.operatorName || 'เจ้าหน้าที่',
-              participants: parsedAttendees,
-              attendees: parsedAttendees
+              participants: cloudPayloadParticipants,
+              attendees: cloudPayloadParticipants
             }).then(res => {
               if (res && res.status === 'SUCCESS' && res.data) {
                 if (Array.isArray(res.data.uploadedFiles)) {
@@ -19614,7 +19634,8 @@ function updateRegKpis() {
 
       tbody.innerHTML = list.map((a, idx) => {
         const isChecked = (a.checkinStatus === 'CHECKED_IN');
-        const cleanSchool = (a.school && !a.school.includes('สังกัด สพม') && !a.school.includes('สังกัด สพฐ')) ? a.school : '-';
+        const rawSchoolVal = String(a.school || a.schoolName || '').trim();
+        const cleanSchool = (rawSchoolVal && !rawSchoolVal.includes('สังกัด สพม') && !rawSchoolVal.includes('สังกัด สพฐ')) ? rawSchoolVal : '-';
         
         // Auto-heal prefix detection
         let displayPrefix = a.prefix || a.prefixTh || a.prefixEn || '';
@@ -19641,8 +19662,12 @@ function updateRegKpis() {
         }
         if (!displayPrefix) displayPrefix = '-';
 
-        // Auto-heal missing Thai name for foreign teachers or missing fields
+        // Auto-heal missing Thai name & avoid duplicating prefix already shown in prefix badge
         let displayNameTh = a.nameTh && a.nameTh.trim() !== '-' ? a.nameTh.trim() : '';
+        if (displayNameTh && displayPrefix && displayPrefix !== '-') {
+          const stripped = cleanThaiPrefixAndName(displayNameTh, '');
+          if (stripped.prefix && stripped.nameTh) displayNameTh = stripped.nameTh;
+        }
         if (!displayNameTh && (a.nameEn || a.fullNameEn)) {
           displayNameTh = a.nameEn || a.fullNameEn;
         }
@@ -19809,7 +19834,7 @@ function updateRegKpis() {
         'คำนำหน้า': a.prefix || '',
         'ชื่อ-สกุล (ไทย)': a.nameTh,
         'Full Name (EN)': (a.prefixEn ? a.prefixEn + ' ' : '') + (a.nameEn || ''),
-        'โรงเรียน/หน่วยงาน': a.school,
+        'โรงเรียน/หน่วยงาน': a.school || a.schoolName || '',
         'อีเมล': a.email,
         'เบอร์โทร': a.phone,
         'ประเภท': isWalkInAttendee(a) ? 'Walk-in' : 'ล่วงหน้า',
