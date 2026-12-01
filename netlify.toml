@@ -1,0 +1,45 @@
+# ============================================================================
+# Netlify Deployment Configuration - Training Center TWP (EMS Enterprise)
+# Standard: Zero-Mistake Single Source of Truth (Root /) + No-Cache HTML
+# ============================================================================
+
+[build]
+  # ใช้โฟลเดอร์หลัก (Root /) เป็นจุดเดียวกับ GitHub Pages
+  publish = "."
+  # ระบบเป็น Pure Static Web App ไม่ต้องรัน Build Command
+  command = ""
+
+# 1. ป้องกันเบราว์เซอร์และ CDN จำแคชหน้า HTML เก่า (อัปเดตปุ๊บ เห็นเวอร์ชันใหม่ทันที)
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Pragma = "no-cache"
+    Expires = "0"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Pragma = "no-cache"
+    Expires = "0"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/VERSION"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+# 2. แคชไฟล์รูปภาพและไฟล์ข้อมูลอย่างเหมาะสมเพื่อให้โหลดเร็วและยังตรวจสอบเวอร์ชันใหม่ได้
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
