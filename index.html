@@ -18738,7 +18738,7 @@ function openLandingRsvpModal() {
             });
 
             if (eventCloudRecords.length > 0) {
-              currentRegAttendees = normalizeAndDeduplicateAttendees(eventCloudRecords, requestedEventId);
+              currentRegAttendees = applyAttendeeExtrasCache(requestedEventId, normalizeAndDeduplicateAttendees(eventCloudRecords, requestedEventId));
             } else if (is5111) {
               currentRegAttendees = normalizeAndDeduplicateAttendees(currentRegAttendees, requestedEventId);
             } else {
@@ -19016,10 +19016,10 @@ function openLandingRsvpModal() {
 
     function cleanEnglishPrefixAndName(rawName, rawPrefix) {
       let prefix = String(rawPrefix || '').trim();
-      let name = String(rawName || '').trim();
+      let name = String(rawName || '').replace(/^[\u0E00-\u0E7F\u200B]+/, '').trim();
 
       const standardEnPrefixes = [
-        'Mr.', 'Mr ', 'Mrs.', 'Mrs ', 'Ms.', 'Ms ', 'Miss.', 'Miss ', 'Dr.', 'Dr ', 'Prof.', 'Prof '
+        'Prof.', 'Prof ', 'Miss.', 'Miss ', 'Mrs.', 'Mrs ', 'Ms.', 'Ms ', 'Mr.', 'Mr ', 'Dr.', 'Dr '
       ];
 
       if (!prefix) {
@@ -19031,11 +19031,21 @@ function openLandingRsvpModal() {
           }
         }
       } else {
-        if (name.toLowerCase().startsWith(prefix.toLowerCase())) {
+        if (name.toLowerCase().startsWith(prefix.toLowerCase() + ' ')) {
+          name = name.slice(prefix.length + 1).trim();
+        } else if (prefix.endsWith('.') && name.toLowerCase().startsWith(prefix.toLowerCase())) {
           name = name.slice(prefix.length).trim();
+        }
+        // Strip duplicate embedded English prefix if name also started with one
+        for (const p of standardEnPrefixes) {
+          if (name.toLowerCase().startsWith(p.toLowerCase())) {
+            name = name.slice(p.length).trim();
+            break;
+          }
         }
       }
 
+      name = name.replace(/^[\u0E00-\u0E7F\u200B.\s]+/, '').trim();
       return { prefixEn: prefix, nameEn: name };
     }
 
@@ -19159,6 +19169,430 @@ function openLandingRsvpModal() {
       };
     }
 
+    // ============================================================================
+    // UNIVERSAL MULTI-FORMAT ATTENDEE EXCEL PARSER (v1.22.70)
+    // Supports: Google Form Exports, Duplicate Headers (คำนำหน้าชื่อ x2),
+    // Merged Registration Sheets (3-row Title Banner + Merged Prefix/Name),
+    // Leading Blank Column A, & Cross-Sheet Smart Enrichment!
+    // ============================================================================
+    function isThaiPrefixValue(val) {
+      const s = String(val || '').trim();
+      if (!s || s.length > 22) return false;
+      return /^(นางสาว|น\.ส\.|นาง|นาย|ดร\.|อาจารย์|อ\.|ผศ\.|รศ\.|ศ\.|ครู|ว่าที่|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|พระ)/i.test(s) && !s.includes(' ');
+    }
+
+    function isEnglishPrefixValue(val) {
+      const s = String(val || '').trim().toLowerCase();
+      return ['mr', 'mr.', 'mrs', 'mrs.', 'ms', 'ms.', 'miss', 'miss.', 'dr', 'dr.', 'prof', 'prof.', 'aj.', 'teacher'].includes(s);
+    }
+
+    function normalizeThaiMobilePhone(val) {
+      const raw = String(val !== undefined && val !== null ? val : '').trim();
+      if (!raw) return '';
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length === 9 && !digits.startsWith('0')) return '0' + digits;
+      return raw;
+    }
+
+    function parseUniversalAttendeeMatrix(matrix) {
+      if (!Array.isArray(matrix) || matrix.length < 2) return [];
+
+      // Step 1: Auto-detect real header row (scans rows 0..15 to skip title banners like "ใบลงทะเบียน")
+      let headerRowIdx = -1;
+      let bestScore = 0;
+      const scanLimit = Math.min(15, matrix.length);
+      for (let r = 0; r < scanLimit; r++) {
+        const row = matrix[r] || [];
+        let score = 0;
+        for (let c = 0; c < row.length; c++) {
+          const cell = String(row[c] || '').replace(/[\r\n\t]+/g, ' ').trim().toLowerCase();
+          if (!cell) continue;
+          if (cell.includes('โรงเรียน') || cell.includes('school') || cell.includes('สถานศึกษา')) score += 3;
+          else if (cell.includes('คำนำหน้า')) score += 3;
+          else if (cell.includes('name') && (cell.includes('surname') || cell.includes('surename'))) score += 3;
+          else if (cell.includes('ชื่อ') && (cell.includes('สกุล') || cell.includes('ไทย'))) score += 3;
+          else if (cell.includes('โทร') || cell.includes('phone') || cell.includes('telephon') || cell.includes('tel')) score += 2;
+          else if (cell.includes('อีเมล') || cell.includes('email')) score += 2;
+          else if (cell === 'จังหวัด' || cell.includes('province')) score += 1;
+          else if (cell === 'no.' || cell === 'ที่' || cell === 'ลำดับ') score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          headerRowIdx = r;
+        }
+      }
+      if (headerRowIdx === -1 || bestScore < 4) return [];
+
+      const headerRow = (matrix[headerRowIdx] || []).map(h => String(h || '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim());
+      const dataRows = matrix.slice(headerRowIdx + 1);
+      const maxCols = Math.max(headerRow.length, ...dataRows.slice(0, 20).map(r => (r || []).length));
+
+      // Helper to inspect sample values of a column (handles duplicate headers & merged cells!)
+      function inspectColSamples(colIdx) {
+        let thPref = 0, enPref = 0, emailHits = 0, nonEmpty = 0;
+        for (let i = 0; i < Math.min(25, dataRows.length); i++) {
+          const v = String((dataRows[i] && dataRows[i][colIdx]) !== undefined ? dataRows[i][colIdx] : '').trim();
+          if (!v || v === '-') continue;
+          nonEmpty++;
+          if (isThaiPrefixValue(v)) thPref++;
+          if (isEnglishPrefixValue(v)) enPref++;
+          if (v.includes('@')) emailHits++;
+        }
+        return { thPref, enPref, emailHits, nonEmpty };
+      }
+
+      // Step 2: Smart column mapping
+      const cols = {
+        prefixTh: -1,
+        nameTh: -1,
+        prefixEn: -1,
+        nameEn: -1,
+        school: -1,
+        district: -1,
+        province: -1,
+        email: -1,
+        phone: -1,
+        gradeLevel: -1,
+        twpBooks: -1,
+        otherBooks: -1,
+        channel: -1,
+        dietaryNeeds: -1,
+        remarks: -1
+      };
+
+      for (let c = 0; c < maxCols; c++) {
+        const h = headerRow[c] || '';
+        const hLow = h.toLowerCase();
+        if (!hLow) continue;
+
+        // Prefix columns (handles BOTH explicit Thai/EN headers AND duplicate "คำนำหน้าชื่อ" headers!)
+        if (hLow.includes('คำนำหน้า')) {
+          if (hLow.includes('อังกฤษ') || hLow.includes('en') || hLow.includes('certificate')) {
+            if (cols.prefixEn === -1) cols.prefixEn = c;
+          } else if (hLow.includes('ไทย')) {
+            if (cols.prefixTh === -1) cols.prefixTh = c;
+          } else {
+            const sample = inspectColSamples(c);
+            if (sample.enPref > sample.thPref && cols.prefixEn === -1) {
+              cols.prefixEn = c;
+            } else if (cols.prefixTh === -1) {
+              cols.prefixTh = c;
+            } else if (cols.prefixEn === -1) {
+              cols.prefixEn = c;
+            }
+          }
+          continue;
+        }
+
+        // Thai Name (detects Merged Prefix+Name columns like "ใบลงทะเบียน"!)
+        if (cols.nameTh === -1 && (
+          (hLow.includes('ชื่อ') && (hLow.includes('สกุล') || hLow.includes('ไทย'))) ||
+          hLow === 'name_th' || hLow === 'nameth' || hLow === 'ชื่อ'
+        ) && !hLow.includes('อังกฤษ') && !hLow.includes('โรงเรียน') && !hLow.includes('en')) {
+          const sample = inspectColSamples(c);
+          const nextHeaderEmpty = (c + 1 < maxCols) && !(headerRow[c + 1] || '').trim();
+          if (nextHeaderEmpty && sample.nonEmpty > 0 && sample.thPref >= Math.ceil(sample.nonEmpty * 0.5)) {
+            if (cols.prefixTh === -1) cols.prefixTh = c;
+            cols.nameTh = c + 1;
+          } else {
+            cols.nameTh = c;
+          }
+          continue;
+        }
+
+        // English Name (detects Merged Prefix+Name columns like "Name - Surname" + empty next col!)
+        if (cols.nameEn === -1 && (
+          (hLow.includes('name') && (hLow.includes('surname') || hLow.includes('surename'))) ||
+          (hLow.includes('ชื่อ') && hLow.includes('อังกฤษ')) ||
+          hLow === 'name_en' || hLow === 'nameen' || hLow === 'english name' || hLow === 'full name (en)'
+        )) {
+          const sample = inspectColSamples(c);
+          const nextHeaderEmpty = (c + 1 < maxCols) && !(headerRow[c + 1] || '').trim();
+          if (nextHeaderEmpty && sample.nonEmpty > 0 && sample.enPref >= Math.ceil(sample.nonEmpty * 0.5)) {
+            if (cols.prefixEn === -1) cols.prefixEn = c;
+            cols.nameEn = c + 1;
+          } else {
+            cols.nameEn = c;
+          }
+          continue;
+        }
+
+        // School Name
+        if (cols.school === -1 && (
+          hLow.includes('โรงเรียน') || hLow.includes('school') || hLow.includes('สถานศึกษา') || hLow.includes('หน่วยงาน')
+        ) && !hLow.includes('จังหวัด') && !hLow.includes('province') && !hLow.includes('อำเภอ') && !hLow.includes('เขต') && !hLow.includes('district') && !hLow.includes('ทราบข้อมูล')) {
+          cols.school = c;
+          continue;
+        }
+
+        // District
+        if (cols.district === -1 && (hLow.includes('อำเภอ') || hLow.includes('เขต') || hLow.includes('district'))) {
+          cols.district = c;
+          continue;
+        }
+
+        // Province
+        if (cols.province === -1 && (hLow.includes('จังหวัด') || hLow.includes('province'))) {
+          cols.province = c;
+          continue;
+        }
+
+        // Email
+        if (cols.email === -1 && (hLow.includes('อีเมล') || hLow.includes('email') || hLow.includes('เมล'))) {
+          cols.email = c;
+          continue;
+        }
+
+        // Phone
+        if (cols.phone === -1 && (hLow.includes('โทร') || hLow.includes('phone') || hLow.includes('telephon') || hLow.includes('tel') || hLow.includes('mobile'))) {
+          cols.phone = c;
+          continue;
+        }
+
+        // Rich metadata columns (Grade, TWP Books, Competitor Books, Channel, Dietary, Remarks)
+        if (cols.gradeLevel === -1 && (hLow.includes('ระดับชั้น') || hLow.includes('grade'))) {
+          cols.gradeLevel = c;
+        } else if (cols.otherBooks === -1 && (hLow.includes('หากไม่ใช้') || hLow.includes('ไม่ใช้หนังสือ'))) {
+          cols.otherBooks = c;
+        } else if (cols.twpBooks === -1 && (hLow.includes('ใช้หนังสือ') || hLow.includes('textbook'))) {
+          cols.twpBooks = c;
+        } else if (cols.channel === -1 && (hLow.includes('ทราบข้อมูล') || hLow.includes('channel'))) {
+          cols.channel = c;
+        } else if (cols.dietaryNeeds === -1 && (hLow.includes('อาหาร') || hLow.includes('dietary'))) {
+          cols.dietaryNeeds = c;
+        } else if (cols.remarks === -1 && (hLow.includes('หมายเหตุ') || hLow.includes('remark') || hLow.includes('note'))) {
+          cols.remarks = c;
+        }
+      }
+
+      // Step 3: Parse every data row into rich attendee objects
+      const results = [];
+      for (let i = 0; i < dataRows.length; i++) {
+        const row = dataRows[i] || [];
+        const getVal = idx => (idx >= 0 && row[idx] !== undefined && row[idx] !== null) ? String(row[idx]).replace(/[\u200B]+/g, '').trim() : '';
+
+        const rawPrefixTh = getVal(cols.prefixTh);
+        const rawNameTh = getVal(cols.nameTh);
+        const rawPrefixEn = getVal(cols.prefixEn);
+        const rawNameEn = getVal(cols.nameEn);
+        let rawSchool = getVal(cols.school);
+        if (rawSchool.includes('สังกัด สพม') || rawSchool.includes('สังกัด สพฐ')) rawSchool = '';
+
+        const district = getVal(cols.district);
+        const province = getVal(cols.province);
+        let email = getVal(cols.email);
+        const phone = normalizeThaiMobilePhone(getVal(cols.phone));
+
+        // Skip completely blank or sequence-number-only rows (e.g. "15,,,,,,,,")
+        if ((!rawNameTh || rawNameTh === '-') && (!rawNameEn || rawNameEn === '-') && !email && !phone) {
+          continue;
+        }
+
+        // Email fallback if email column header wasn't matched
+        if (!email) {
+          for (let c = 0; c < row.length; c++) {
+            const v = String(row[c] || '').trim();
+            if (v.includes('@') && v.includes('.')) { email = v; break; }
+          }
+        }
+
+        const cleanedTh = cleanThaiPrefixAndName(rawNameTh, rawPrefixTh);
+        const cleanedEn = cleanEnglishPrefixAndName(rawNameEn, rawPrefixEn);
+
+        const finalPrefixTh = cleanedTh.prefix || '';
+        const finalPrefixEn = cleanedEn.prefixEn || '';
+        const finalNameTh = (cleanedTh.nameTh && cleanedTh.nameTh !== '-') ? cleanedTh.nameTh : (cleanedEn.nameEn || '');
+        const finalNameEn = cleanedEn.nameEn || '';
+        const finalFullNameEn = (finalPrefixEn ? (finalPrefixEn + ' ') : '') + finalNameEn;
+
+        if (!finalNameTh && !finalNameEn) continue;
+
+        results.push({
+          prefix: finalPrefixTh || finalPrefixEn,
+          prefixTh: finalPrefixTh,
+          prefixEn: finalPrefixEn,
+          nameTh: finalNameTh || finalNameEn,
+          nameEn: finalNameEn,
+          fullNameEn: finalFullNameEn.trim(),
+          school: rawSchool,
+          schoolName: rawSchool,
+          district: district,
+          province: province,
+          email: email,
+          phone: phone,
+          gradeLevel: getVal(cols.gradeLevel),
+          twpBooks: getVal(cols.twpBooks),
+          otherBooks: getVal(cols.otherBooks),
+          channel: getVal(cols.channel),
+          dietaryNeeds: getVal(cols.dietaryNeeds),
+          remarks: getVal(cols.remarks)
+        });
+      }
+
+      return results;
+    }
+
+    function parseUniversalAttendeeWorkbook(workbook) {
+      if (!workbook || !Array.isArray(workbook.SheetNames) || workbook.SheetNames.length === 0) {
+        return { attendees: [], primarySheet: '', enrichedFromSheets: 0 };
+      }
+
+      const parsedSheets = [];
+      workbook.SheetNames.forEach(sName => {
+        const ws = workbook.Sheets[sName];
+        if (!ws) return;
+        const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        const rows = parseUniversalAttendeeMatrix(matrix);
+        if (rows.length > 0) {
+          const emailCount = rows.filter(r => r.email).length;
+          const schoolCount = rows.filter(r => r.school).length;
+          const prefCount = rows.filter(r => r.prefixTh || r.prefixEn).length;
+          const richScore = rows.length + (emailCount * 2) + schoolCount + prefCount;
+          parsedSheets.push({ name: sName, rows, emailCount, schoolCount, prefCount, richScore });
+        }
+      });
+
+      if (parsedSheets.length === 0) {
+        return { attendees: [], primarySheet: '', enrichedFromSheets: 0 };
+      }
+
+      // Use the first valid sheet as primary order, then enrich missing fields from any other sheets in the same file
+      const primary = parsedSheets[0];
+      const enrichByPhone = new Map();
+      const enrichByName = new Map();
+
+      parsedSheets.slice(1).forEach(sh => {
+        sh.rows.forEach(r => {
+          const pk = safePhoneClean(r.phone);
+          const nk = safeThaiNameClean(r.nameTh || r.nameEn);
+          if (pk && pk.length >= 9 && !enrichByPhone.has(pk)) enrichByPhone.set(pk, r);
+          if (nk && !enrichByName.has(nk)) enrichByName.set(nk, r);
+        });
+      });
+
+      // Deduplicate within primary sheet (keep richest fields when same person submitted twice!)
+      const dedupList = [];
+      const idxByPhone = new Map();
+      const idxByName = new Map();
+
+      function mergeAttendeeFields(base, extra) {
+        if (!extra) return base;
+        return {
+          ...base,
+          prefix: base.prefix || extra.prefix || '',
+          prefixTh: base.prefixTh || extra.prefixTh || '',
+          prefixEn: base.prefixEn || extra.prefixEn || '',
+          nameTh: (base.nameTh && base.nameTh !== '-') ? base.nameTh : (extra.nameTh || base.nameTh),
+          nameEn: base.nameEn || extra.nameEn || '',
+          fullNameEn: base.fullNameEn || extra.fullNameEn || '',
+          school: base.school || extra.school || '',
+          schoolName: base.schoolName || extra.schoolName || base.school || extra.school || '',
+          district: base.district || extra.district || '',
+          province: base.province || extra.province || '',
+          email: base.email || extra.email || '',
+          phone: base.phone || extra.phone || '',
+          gradeLevel: base.gradeLevel || extra.gradeLevel || '',
+          twpBooks: base.twpBooks || extra.twpBooks || '',
+          otherBooks: base.otherBooks || extra.otherBooks || '',
+          channel: base.channel || extra.channel || '',
+          dietaryNeeds: base.dietaryNeeds || extra.dietaryNeeds || '',
+          remarks: base.remarks || extra.remarks || ''
+        };
+      }
+
+      primary.rows.forEach(r => {
+        const pk = safePhoneClean(r.phone);
+        const nk = safeThaiNameClean(r.nameTh || r.nameEn);
+        const crossMatch = (pk && enrichByPhone.get(pk)) || (nk && enrichByName.get(nk)) || null;
+        let enriched = mergeAttendeeFields(r, crossMatch);
+
+        // Normalize fullNameEn after enrichment
+        if (!enriched.fullNameEn || (enriched.prefixEn && !enriched.fullNameEn.toLowerCase().startsWith(enriched.prefixEn.toLowerCase()))) {
+          enriched.fullNameEn = ((enriched.prefixEn ? enriched.prefixEn + ' ' : '') + (enriched.nameEn || '')).trim();
+        }
+        if (!enriched.prefix) {
+          enriched.prefix = enriched.prefixTh || enriched.prefixEn || '';
+        }
+
+        const existingIdx = (pk && pk.length >= 9 && idxByPhone.has(pk))
+          ? idxByPhone.get(pk)
+          : ((nk && idxByName.has(nk)) ? idxByName.get(nk) : -1);
+
+        if (existingIdx >= 0) {
+          dedupList[existingIdx] = mergeAttendeeFields(dedupList[existingIdx], enriched);
+        } else {
+          const newIdx = dedupList.length;
+          dedupList.push(enriched);
+          if (pk && pk.length >= 9) idxByPhone.set(pk, newIdx);
+          if (nk) idxByName.set(nk, newIdx);
+        }
+      });
+
+      return {
+        attendees: dedupList,
+        primarySheet: primary.name,
+        enrichedFromSheets: Math.max(0, parsedSheets.length - 1)
+      };
+    }
+
+    function saveAttendeeExtrasCache(eventId, list) {
+      if (!eventId || !Array.isArray(list)) return;
+      const map = {};
+      list.forEach(a => {
+        const key = safePhoneClean(a.phone) || safeThaiNameClean(a.nameTh || a.nameEn);
+        if (!key) return;
+        map[key] = {
+          prefix: a.prefix || '',
+          prefixTh: a.prefixTh || '',
+          prefixEn: a.prefixEn || '',
+          fullNameEn: a.fullNameEn || '',
+          district: a.district || '',
+          province: a.province || '',
+          gradeLevel: a.gradeLevel || '',
+          twpBooks: a.twpBooks || '',
+          otherBooks: a.otherBooks || '',
+          channel: a.channel || '',
+          dietaryNeeds: a.dietaryNeeds || '',
+          remarks: a.remarks || ''
+        };
+      });
+      try {
+        localStorage.setItem('twp_attendee_extras_' + eventId, JSON.stringify(map));
+      } catch (e) { console.warn('attendee extras cache save warning:', e); }
+    }
+
+    function applyAttendeeExtrasCache(eventId, list) {
+      if (!eventId || !Array.isArray(list)) return list || [];
+      let map = null;
+      try {
+        const raw = localStorage.getItem('twp_attendee_extras_' + eventId);
+        if (raw) map = JSON.parse(raw);
+      } catch (e) { console.warn('attendee extras cache read warning:', e); }
+      if (!map) return list;
+
+      return list.map(a => {
+        const key = safePhoneClean(a.phone) || safeThaiNameClean(a.nameTh || a.nameEn);
+        const ex = key ? map[key] : null;
+        if (!ex) return a;
+        return {
+          ...ex,
+          ...a,
+          prefix: a.prefix || ex.prefix || '',
+          prefixTh: a.prefixTh || ex.prefixTh || '',
+          prefixEn: a.prefixEn || ex.prefixEn || '',
+          fullNameEn: a.fullNameEn || ex.fullNameEn || '',
+          district: a.district || ex.district || '',
+          province: a.province || ex.province || '',
+          gradeLevel: a.gradeLevel || ex.gradeLevel || '',
+          twpBooks: a.twpBooks || ex.twpBooks || '',
+          otherBooks: a.otherBooks || ex.otherBooks || '',
+          channel: a.channel || ex.channel || '',
+          dietaryNeeds: a.dietaryNeeds || ex.dietaryNeeds || '',
+          remarks: a.remarks || ex.remarks || ''
+        };
+      });
+    }
+
     function handleAttendeeExcelImport(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -19182,39 +19616,41 @@ function openLandingRsvpModal() {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheetName = workbook.SheetNames[0];
-          const worksheet = workbook.Sheets[firstSheetName];
-          const rawRows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+          const parsedResult = parseUniversalAttendeeWorkbook(workbook);
 
-          if (!rawRows || rawRows.length === 0) {
-            showAlert('ไม่พบข้อมูลรายชื่อในไฟล์ Excel กรุณาตรวจสอบไฟล์อีกครั้ง', 'error');
+          if (!parsedResult.attendees || parsedResult.attendees.length === 0) {
+            showAlert('ไม่พบข้อมูลรายชื่อในไฟล์ Excel กรุณาตรวจสอบหัวตารางชื่อ/โรงเรียนอีกครั้ง', 'error');
             return;
           }
 
           const tsPrefix = Date.now().toString().slice(-6);
-          const parsedAttendees = rawRows.map((r, idx) => {
-            const extracted = extractAttendeeFromRow(r);
-            return {
-              regId: 'REG-' + tsPrefix + '-' + (idx + 1),
-              eventId: eventId,
-              prefix: extracted.prefix || extracted.prefixTh || extracted.prefixEn || '',
-              prefixTh: extracted.prefix || extracted.prefixTh || '',
-              prefixEn: extracted.prefixEn || '',
-              nameTh: extracted.nameTh,
-              nameEn: extracted.nameEn,
-              fullNameEn: extracted.fullNameEn || ((extracted.prefixEn ? extracted.prefixEn + ' ' : '') + extracted.nameEn),
-              school: extracted.school,
-              schoolName: extracted.school,
-              province: extracted.province,
-              email: extracted.email,
-              phone: extracted.phone,
-              checkinStatus: 'PENDING',
-              checkinTime: '',
-              regType: 'PRE',
-              sourceFile: file.name,
-              batchId: batchId
-            };
-          }).filter(a => a.nameTh && a.nameTh !== '-');
+          const parsedAttendees = parsedResult.attendees.map((extracted, idx) => ({
+            regId: 'REG-' + tsPrefix + '-' + (idx + 1),
+            eventId: eventId,
+            prefix: extracted.prefix || extracted.prefixTh || extracted.prefixEn || '',
+            prefixTh: extracted.prefixTh || '',
+            prefixEn: extracted.prefixEn || '',
+            nameTh: extracted.nameTh,
+            nameEn: extracted.nameEn,
+            fullNameEn: extracted.fullNameEn || ((extracted.prefixEn ? extracted.prefixEn + ' ' : '') + (extracted.nameEn || '')).trim(),
+            school: extracted.school,
+            schoolName: extracted.schoolName || extracted.school,
+            district: extracted.district || '',
+            province: extracted.province || '',
+            email: extracted.email || '',
+            phone: extracted.phone || '',
+            gradeLevel: extracted.gradeLevel || '',
+            twpBooks: extracted.twpBooks || '',
+            otherBooks: extracted.otherBooks || '',
+            channel: extracted.channel || '',
+            dietaryNeeds: extracted.dietaryNeeds || '',
+            remarks: extracted.remarks || '',
+            checkinStatus: 'PENDING',
+            checkinTime: '',
+            regType: 'PRE',
+            sourceFile: file.name,
+            batchId: batchId
+          })).filter(a => a.nameTh && a.nameTh !== '-');
 
           if (parsedAttendees.length === 0) {
             showAlert('ไม่พบแถวที่มีชื่อ-นามสกุลในไฟล์ กรุณาตรวจสอบว่ามีคอลัมน์ชื่อ-นามสกุล', 'warning');
@@ -19232,8 +19668,9 @@ function openLandingRsvpModal() {
           }
 
           localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(currentRegAttendees));
+          saveAttendeeExtrasCache(eventId, currentRegAttendees);
 
-          // Update per-event multi-file metadata immediately (optimistic UI)
+          // Update per-event multi-file metadata immediately
           const prevFiles = importMode === 'APPEND' ? getUploadedFilesForEvent(eventId) : [];
           const newFileEntry = {
             batchId: batchId,
@@ -19265,12 +19702,12 @@ function openLandingRsvpModal() {
           filterAttendeeTable();
           updateLandingRegCard();
 
-          // Sync to Google Sheets with real confirmation (never silently swallow failure!)
+          // Sync to Google Sheets preserving BOTH Thai & English prefixes inside Name_TH / Name_EN!
           if (AppState.gasEndpoint) {
             updateOnsiteSyncBadge('กำลังบันทึกรายชื่อ "' + file.name + '" เข้าโครงการ ' + eventId + ' บน Google Sheets...', 'syncing');
             const cloudPayloadParticipants = parsedAttendees.map(a => ({
               ...a,
-              nameTh: (a.prefix && a.nameTh && !String(a.nameTh).startsWith(a.prefix)) ? (a.prefix + a.nameTh) : a.nameTh,
+              nameTh: (a.prefixTh && a.nameTh && !String(a.nameTh).startsWith(a.prefixTh)) ? (a.prefixTh + a.nameTh) : a.nameTh,
               nameEn: a.fullNameEn || ((a.prefixEn ? a.prefixEn + ' ' : '') + (a.nameEn || '')).trim(),
               schoolName: a.schoolName || a.school || ''
             }));
@@ -19291,16 +19728,17 @@ function openLandingRsvpModal() {
                   renderUploadedExcelFileInfo(eventId);
                 }
                 const skipMsg = res.data.skippedDuplicateCount > 0 ? (' (ตัดชื่อซ้ำ ' + res.data.skippedDuplicateCount + ' ท่าน)') : '';
+                const enrichMsg = parsedResult.enrichedFromSheets > 0 ? (' • เติมข้อมูลข้ามชีตอัตโนมัติ') : '';
                 const revMsg = res.syncRev ? (' • Rev #' + res.syncRev) : '';
                 updateOnsiteSyncBadge('✓ บันทึก "' + file.name + '" ลง Google Sheets แล้ว (' + (res.data.totalEventCount || currentRegAttendees.length) + ' คน' + revMsg + ')', 'synced');
-                showAlert('✅ นำเข้า "' + file.name + '" เข้าโครงการ ' + eventId + ' สำเร็จ ' + (res.data.importedCount || parsedAttendees.length) + ' ท่าน' + skipMsg + ' (ยืนยันลง Google Sheets แล้ว)', 'success');
+                showAlert('✅ นำเข้า "' + file.name + '" เข้าโครงการ ' + eventId + ' สำเร็จ ' + (res.data.importedCount || parsedAttendees.length) + ' ท่าน' + skipMsg + enrichMsg, 'success');
               } else {
                 throw new Error((res && res.message) || 'Google Sheets ปฏิเสธการบันทึก');
               }
             }).catch(err => {
               console.error('IMPORT_REGISTRATIONS cloud error:', err);
               updateOnsiteSyncBadge('⚠️ บันทึกในเครื่องแล้ว แต่ส่งคลาวด์ไม่สำเร็จ (เก็บลงคิวส่งซ้ำ)', 'warning');
-              showAlert('⚠️ นำเข้าในเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ: ' + err.message + ' (ระบบเก็บเข้าคิวส่งซ้ำอัตโนมัติ)', 'warning');
+              showAlert('⚠️ นำเข้าในเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ: ' + err.message, 'warning');
             });
           } else {
             showAlert('นำเข้ารายชื่อจาก "' + file.name + '" สำเร็จ ' + parsedAttendees.length + ' ท่าน (โหมดออฟไลน์)', 'success');
@@ -19676,8 +20114,9 @@ function updateRegKpis() {
         // Auto-heal English name display
         let displayNameEn = a.fullNameEn || a.nameEn || '';
         if (!displayNameEn && a.nameTh) displayNameEn = a.nameTh;
-        if (displayNameEn && displayPrefix !== '-' && !displayNameEn.toLowerCase().startsWith(displayPrefix.toLowerCase()) && ['mr.', 'ms.', 'mrs.', 'miss.'].includes(displayPrefix.toLowerCase())) {
-          displayNameEn = displayPrefix + ' ' + displayNameEn;
+        const effectiveEnPref = a.prefixEn || (['mr.','mr','ms.','ms','mrs.','mrs','miss.','miss','dr.','dr','prof.','prof'].includes(displayPrefix.toLowerCase()) ? displayPrefix : '');
+        if (displayNameEn && effectiveEnPref && !displayNameEn.toLowerCase().startsWith(effectiveEnPref.toLowerCase() + ' ') && !displayNameEn.toLowerCase().startsWith(effectiveEnPref.toLowerCase() + '.')) {
+          displayNameEn = effectiveEnPref + ' ' + displayNameEn;
         }
         if (!displayNameEn) displayNameEn = '-';
 
@@ -19689,7 +20128,10 @@ function updateRegKpis() {
             </td>
             <td class="py-3 px-3 font-bold text-slate-900">${displayNameTh}</td>
             <td class="py-3 px-3 text-slate-600 italic font-serif">${displayNameEn}</td>
-            <td class="py-3 px-3 text-slate-700 truncate max-w-[180px]">${cleanSchool}</td>
+            <td class="py-3 px-3 text-slate-700 max-w-[210px]">
+              <div class="truncate font-medium" title="${cleanSchool}">${cleanSchool}</div>
+              ${(a.province || (a.dietaryNeeds && !String(a.dietaryNeeds).includes('ไม่มี') && a.dietaryNeeds !== '-')) ? `<div class="text-[10px] text-slate-400 flex items-center gap-1 flex-wrap mt-0.5">${a.province ? `<span>${a.province}</span>` : ''}${(a.dietaryNeeds && !String(a.dietaryNeeds).includes('ไม่มี') && a.dietaryNeeds !== '-') ? `<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold">🍽️ ${a.dietaryNeeds}</span>` : ''}</div>` : ''}
+            </td>
             <td class="py-3 px-3 text-slate-600 font-mono text-[11px]">
               <div>${a.email || '-'}</div>
               <div class="text-slate-400">${a.phone || '-'}</div>
@@ -19831,12 +20273,20 @@ function updateRegKpis() {
       }
       const exportData = currentRegAttendees.map((a, idx) => ({
         'ลำดับ': idx + 1,
-        'คำนำหน้า': a.prefix || '',
-        'ชื่อ-สกุล (ไทย)': a.nameTh,
-        'Full Name (EN)': (a.prefixEn ? a.prefixEn + ' ' : '') + (a.nameEn || ''),
+        'คำนำหน้า (ไทย)': a.prefixTh || a.prefix || '',
+        'ชื่อ-สกุล (ไทย)': a.nameTh || '',
+        'คำนำหน้า (EN)': a.prefixEn || '',
+        'Full Name (EN)': a.fullNameEn || ((a.prefixEn ? a.prefixEn + ' ' : '') + (a.nameEn || '')).trim(),
         'โรงเรียน/หน่วยงาน': a.school || a.schoolName || '',
-        'อีเมล': a.email,
-        'เบอร์โทร': a.phone,
+        'อำเภอ/เขต': a.district || '',
+        'จังหวัด': a.province || '',
+        'อีเมล': a.email || '',
+        'เบอร์โทร': a.phone || '',
+        'ระดับชั้นที่สอน': a.gradeLevel || '',
+        'หนังสือ ทวพ.': a.twpBooks || '',
+        'หนังสือค่ายอื่น': a.otherBooks || '',
+        'อาหารพิเศษ': a.dietaryNeeds || '',
+        'หมายเหตุ': a.remarks || '',
         'ประเภท': isWalkInAttendee(a) ? 'Walk-in' : 'ล่วงหน้า',
         'สถานะเช็กชื่อ': a.checkinStatus === 'CHECKED_IN' ? 'เช็กชื่อแล้ว' : 'ยังไม่มา',
         'เวลาเช็กชื่อ': a.checkinTime || ''
