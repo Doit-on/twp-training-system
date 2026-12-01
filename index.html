@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.69</title>
+  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.70</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun -->
@@ -373,6 +373,21 @@
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
+  <!-- Global Version Guard Banner (v1.22.70) -->
+  <div id="twpVersionGuardBanner" class="hidden fixed top-0 inset-x-0 z-[10000] bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white px-4 py-2.5 shadow-xl border-b border-white/25">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold">
+        <i class="fa-solid fa-rotate animate-spin text-amber-100"></i>
+        <span id="twpVersionGuardText">ตรวจพบระบบเวอร์ชันใหม่ กรุณากดอัปเดตเพื่อให้ฐานข้อมูลตรงกันทุกเครื่อง</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="reloadToLatestAppVersion()" class="px-3.5 py-1.5 bg-white text-rose-700 hover:bg-amber-50 rounded-xl font-black text-xs shadow-md transition cursor-pointer flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt"></i><span>อัปเดตเวอร์ชันใหม่ทันที</span>
+        </button>
+        <button type="button" onclick="document.getElementById('twpVersionGuardBanner').classList.add('hidden')" class="px-2 py-1 text-white/80 hover:text-white text-xs cursor-pointer" title="ซ่อนชั่วคราว"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================== -->
   <!-- LANDING PAGE VIEW (HERO ENTRANCE)          -->
@@ -399,10 +414,10 @@
       </div>
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
         <!-- Release Notes Button on Landing -->
-        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.69">
+        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.70">
           <i class="fa-solid fa-bullhorn text-amber-300 animate-pulse"></i>
           <span class="hidden sm:inline">อัปเดต</span>
-          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.69</span>
+          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.70</span>
         </button>
         <!-- Team Login Gate Button / User Badge -->
         <button id="landingLoginBtn" type="button" onclick="openSwitchProfileModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black px-3.5 py-1.5 rounded-xl shadow-md transition cursor-pointer flex items-center space-x-1.5">
@@ -445,7 +460,7 @@
       </div>
 
       <!-- Mandatory Login Gate Alert Card on Landing Page (if not logged in) -->
-      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.69) -->
+      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.70) -->
       <!-- Enterprise Sign-In Card (Standard Secure Authentication) -->
       <div id="landingLoginSection" class="max-w-xl mx-auto w-full bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 space-y-4 text-left relative z-20 animate-fadeIn">
         
@@ -592,7 +607,7 @@
     <!-- Bottom Footer on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-200 border-t border-white/10 relative z-10 gap-2">
       <div>&copy; 2026 Training Center TWP - บริษัท ไทยวัฒนาพานิช จำกัด. All rights reserved.</div>
-      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.69 (Live Apps Script Engine)</div>
+      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.70 (Live Apps Script Engine)</div>
     </div>
 
   </div>
@@ -617,7 +632,7 @@
           <div class="sidebar-brand-text truncate">
             <div class="flex items-center space-x-1.5">
               <span class="font-extrabold text-sm tracking-wide text-white">TWP</span>
-              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.69"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.69</span></span>
+              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.70"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.70</span></span>
             </div>
             <p class="text-[10px] text-blue-200 truncate">ระบบบริหารงานฝึกอบรม</p>
           </div>
@@ -888,7 +903,7 @@
       </button>
     </div>
 
-    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.69) -->
+    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.70) -->
     <div id="actionInboxBanner" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-[#08539E] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-700/60 transition-all mb-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div class="flex items-center space-x-3">
@@ -972,7 +987,7 @@
     <!-- ========================================== -->
     <section id="view-dashboard" class="space-y-6">
 
-      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.69) -->
+      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.70) -->
       <div id="adminTeamALiveMonitorCard" class="bg-white rounded-3xl border-2 border-emerald-400/80 shadow-md p-5 sm:p-6 space-y-4 animate-fadeIn">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1568,7 +1583,7 @@
         </button>
       </div>
 
-      <!-- Team A Submitted Requests Tracking Table (v1.22.69 - Top Priority View) -->
+      <!-- Team A Submitted Requests Tracking Table (v1.22.70 - Top Priority View) -->
       <div id="teamAMyRequestsCard" class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md p-5 space-y-4 max-w-4xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1643,7 +1658,7 @@
           </div>
         </div>
 
-        <!-- Orange Edit Notice Banner for Team A (v1.22.69) -->
+        <!-- Orange Edit Notice Banner for Team A (v1.22.70) -->
         <div id="teamAEditBanner" class="hidden mb-4 p-3.5 bg-amber-500/15 border border-amber-400/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-amber-900 animate-fadeIn">
           <div class="flex items-center space-x-2.5 text-xs">
             <i class="fa-solid fa-pen-to-square text-amber-600 text-sm"></i>
@@ -2049,8 +2064,8 @@
     <!-- ========================================== -->
     <section id="view-exec" class="hidden space-y-6">
 
-      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.69) -->
-      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.69) -->
+      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.70) -->
+      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.70) -->
       <div id="execRevisionQueueCard" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-amber-300/80 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
           <div class="flex items-center space-x-3">
@@ -2283,7 +2298,7 @@
 
       
       <!-- ============================================================================ -->
-      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.69)        -->
+      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.70)        -->
       <!-- ============================================================================ -->
       <div id="aiNoShowScreeningCard" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-indigo-500/30 space-y-5">
         
@@ -2513,13 +2528,29 @@
               <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">SheetJS Engine</span>
             </div>
             <p class="text-xs text-slate-500 leading-relaxed">
-              นำเข้าไฟล์รายชื่อผู้เข้าร่วมที่สมัครล่วงหน้าจากโรงเรียน ระบบจะแมปรายชื่อเข้าสู่ฐานข้อมูล ช่วยให้ผู้เข้าอบรมค้นหาชื่อตัวเองเพื่อเช็กชื่อได้ทันที
+              นำเข้าไฟล์รายชื่อผู้เข้าร่วมที่สมัครล่วงหน้า แยกฐานข้อมูลและประวัติไฟล์ตามรหัสโครงการอย่างเด็ดขาด (ไม่ปนข้ามงาน)
             </p>
+            <div id="regImportTargetEventBanner" class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-900 font-bold flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-blue-600 shrink-0"></i>
+              <span class="truncate">กำลังนำเข้าให้โครงการ: กรุณาเลือกโครงการด้านบน</span>
+            </div>
+          </div>
+
+          <!-- Import Mode Selector (APPEND vs REPLACE) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-700 flex items-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-sliders text-emerald-600"></i>
+              <span>โหมดนำเข้าไฟล์:</span>
+            </span>
+            <select id="regImportModeSelect" onchange="this.dataset.userTouched='1'" class="flex-1 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+              <option value="APPEND">➕ เพิ่มรายชื่อต่อท้ายไฟล์เดิม (เก็บไฟล์เดิมไว้ + ตัดซ้ำอัตโนมัติ)</option>
+              <option value="REPLACE">🔁 แทนที่รายชื่อไฟล์เดิมของโครงการนี้ (เก็บคนที่เช็กชื่อ/Walk-in ไว้)</option>
+            </select>
           </div>
 
           <!-- Drag and Drop / File Input Box -->
-          <div class="border-2 border-dashed border-emerald-300 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-6 text-center space-y-3 transition">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto shadow-inner">
+          <div class="border-2 border-dashed border-emerald-300 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-5 text-center space-y-3 transition">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mx-auto shadow-inner">
               <i class="fa-solid fa-cloud-arrow-up"></i>
             </div>
             <div>
@@ -2530,38 +2561,28 @@
               <p class="text-[10px] text-slate-400 mt-1">รองรับไฟล์ .xlsx, .xls, .csv (หัวตาราง: Name_TH, Name_EN, School, Email, Phone)</p>
             </div>
             <input type="file" id="regExcelFileInput" accept=".xlsx, .xls, .csv" onchange="handleAttendeeExcelImport(event)" class="hidden">
-            <div class="pt-1 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+            <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
               <button type="button" onclick="document.getElementById('regExcelFileInput').click()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-folder-open"></i>
                 <span>เลือกไฟล์จากเครื่อง...</span>
               </button>
-              <button type="button" id="btnDirectCancelExcel" onclick="cancelAttendeeExcelImport()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 border border-rose-300 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shadow-2xs" title="ยกเลิกไฟล์นี้และล้างรายชื่อที่นำเข้า">
+              <button type="button" id="btnDirectCancelExcel" onclick="cancelAttendeeExcelImport()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 active:bg-rose-200 text-rose-700 border border-rose-300 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer shadow-2xs" title="ล้างรายชื่อที่นำเข้าทั้งหมดเฉพาะโครงการที่เลือก">
                 <i class="fa-solid fa-trash-can text-rose-600"></i>
-                <span>✕ ยกเลิกไฟล์ / ล้างรายชื่อ</span>
+                <span>✕ ล้างรายชื่อโครงการนี้</span>
               </button>
             </div>
           </div>
 
-          <!-- Active Uploaded Excel File Card & Cancellation -->
-          <div id="regExcelUploadedFileInfo" class="hidden bg-emerald-50/90 border border-emerald-300 rounded-2xl p-3.5 space-y-2 text-left">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shrink-0">
-                  <i class="fa-solid fa-file-excel"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span id="regExcelUploadedFileName" class="text-xs font-bold text-slate-800 truncate">ไฟล์ตัวอย่าง.xlsx</span>
-                    <span class="text-[9px] bg-emerald-200 text-emerald-900 font-bold px-1.5 py-0.2 rounded-md">โหลดเข้าแล้ว</span>
-                  </div>
-                  <div id="regExcelUploadedFileMeta" class="text-[10px] text-slate-500 mt-0.5">ขนาด 0 KB • นำเข้า 0 ท่าน</div>
-                </div>
-              </div>
-              <button type="button" onclick="cancelAttendeeExcelImport()" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-700 hover:text-rose-800 border border-rose-300 rounded-xl text-xs font-bold transition flex items-center gap-1 cursor-pointer shrink-0 shadow-2xs" title="ยกเลิกไฟล์นี้และลบรายชื่อที่เพิ่งนำเข้าออกจากระบบ">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-                <span>ยกเลิกไฟล์นี้</span>
-              </button>
+          <!-- Active Uploaded Excel File Stack (Per-Event Multi-File List) -->
+          <div id="regExcelUploadedFileInfo" class="hidden bg-emerald-50/80 border border-emerald-300 rounded-2xl p-3 space-y-2 text-left">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-emerald-200">
+              <span class="text-[11px] font-black text-emerald-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-folder-tree text-emerald-600"></i>
+                <span id="regExcelUploadedFileName">ไฟล์รายชื่อที่นำเข้าในโครงการนี้</span>
+              </span>
+              <span id="regExcelUploadedFileMeta" class="text-[10px] font-bold text-emerald-700">0 ไฟล์</span>
             </div>
+            <div id="regExcelUploadedFileList" class="space-y-1.5 max-h-44 overflow-y-auto custom-scrollbar"></div>
           </div>
 
           <!-- Instructions & Template Download -->
@@ -3531,7 +3552,7 @@
 
   
     <!-- ========================================================================= -->
-    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.69)           -->
+    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.70)           -->
     <!-- ========================================================================= -->
         <section id="view-salesImpact" class="hidden space-y-6">
 
@@ -4445,10 +4466,10 @@
               <i class="fa-solid fa-code-compare text-amber-300"></i>
               <span class="text-xs font-bold uppercase tracking-wider">รายละเอียดการปรับปรุงเวอร์ชัน (Version Release Notes)</span>
             </div>
-            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.69 Live</span>
+            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.70 Live</span>
           </div>
           <p class="text-xs text-blue-100 leading-relaxed">
-            <strong>v1.22.69 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
+            <strong>v1.22.70 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
           </p>
           <div class="pt-1 flex items-center justify-between text-[11px] text-blue-200">
             <span>ฐานข้อมูล: Google Sheets + Local Offline Cache</span>
@@ -5084,27 +5105,66 @@
   </div>
 
   <div id="activeDevicesModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
         <div class="flex items-center space-x-2.5">
           <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shadow-sm">
             <i class="fa-solid fa-network-wired"></i>
           </div>
           <div>
-            <h3 class="font-bold text-slate-800 text-base">เครื่องที่กำลังเข้าใช้งานระบบพร้อมกัน</h3>
-            <p class="text-xs text-slate-400">แสดงผลสถานะการเชื่อมต่อและผู้ปฏิบัติงานแบบเรียลไทม์</p>
+            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2 flex-wrap">
+              <span>ศูนย์ติดตามเครื่องออนไลน์ &amp; ความเคลื่อนไหวข้ามเครื่อง (Live Cloud Sync)</span>
+            </h3>
+            <p class="text-xs text-slate-500">ตรวจสอบเวอร์ชันหน้าเว็บ เลขฐานข้อมูล (Rev #) คิวค้างส่ง และความเคลื่อนไหวทีม B แบบเรียลไทม์</p>
           </div>
         </div>
-        <button onclick="closeActiveDevicesModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button onclick="closeActiveDevicesModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
-      <div id="activeDevicesListContainer" class="space-y-2.5 max-h-60 overflow-y-auto custom-scrollbar p-1">
-        <!-- Rendered dynamically -->
+      <!-- Sync Health Summary Bar -->
+      <div class="grid grid-cols-3 gap-2 text-xs shrink-0">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+          <div class="text-[10px] text-emerald-700 font-bold">ฐานข้อมูลกลาง (Sync Rev)</div>
+          <div id="modalServerRevBadge" class="font-mono font-black text-emerald-900 text-sm mt-0.5">Rev #1</div>
+        </div>
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-2.5">
+          <div class="text-[10px] text-blue-700 font-bold">เวอร์ชันเครื่องนี้ / เซิร์ฟเวอร์</div>
+          <div id="modalVersionMatchBadge" class="font-mono font-black text-blue-900 text-sm mt-0.5">v1.22.70 ✓</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex items-center justify-between gap-1">
+          <div>
+            <div class="text-[10px] text-slate-600 font-bold">คิวค้างส่ง (Outbox)</div>
+            <div id="modalOutboxCountBadge" class="font-mono font-black text-slate-800 text-sm mt-0.5">0 รายการ</div>
+          </div>
+          <button type="button" onclick="flushSyncOutbox(true)" class="px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold cursor-pointer" title="ส่งคิวค้างขึ้นคลาวด์ทันที">ส่งซ้ำ</button>
+        </div>
       </div>
 
-      <div class="pt-2 flex justify-between items-center text-xs text-slate-400 border-t border-slate-100">
-        <span>สัญญาณ Heartbeat ตรวจสอบทุก 10 วินาที</span>
-        <button onclick="closeActiveDevicesModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition">ปิด</button>
+      <div class="overflow-y-auto custom-scrollbar space-y-4 flex-1 pr-1">
+        <div>
+          <div class="text-xs font-black text-slate-700 mb-2 flex items-center justify-between">
+            <span><i class="fa-solid fa-laptop text-sky-600 mr-1.5"></i>เครื่องที่ออนไลน์บน Google Sheets Cloud ขณะนี้</span>
+            <button type="button" onclick="sendCloudSyncPulse(true)" class="text-[11px] text-blue-600 hover:text-blue-800 font-bold cursor-pointer"><i class="fa-solid fa-rotate mr-1"></i>รีเฟรชสถานะ</button>
+          </div>
+          <div id="activeDevicesListContainer" class="space-y-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-xs font-black text-slate-700 mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-bolt text-amber-500"></i>
+            <span>ฟีดความเคลื่อนไหวล่าสุดข้ามเครื่อง (Live Team A / Team B / Admin Feed)</span>
+          </div>
+          <div id="activeDevicesRecentFeed" class="space-y-1.5">
+            <div class="text-xs text-slate-400 italic p-2">กำลังรอสัญญาณความเคลื่อนไหวล่าสุดจาก Google Sheets...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-between items-center text-xs text-slate-400 border-t border-slate-100 shrink-0">
+        <span>Cloud Sync Pulse ตรวจสอบทุก 12 วินาที (ประหยัดโควตา Google Sheets)</span>
+        <button onclick="closeActiveDevicesModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition cursor-pointer">ปิด</button>
       </div>
     </div>
   </div>
@@ -5449,7 +5509,7 @@
   <!-- MODAL: SWITCH OPERATOR PROFILE (เลือกโปรไฟล์) -->
   <!-- ========================================== -->
   <!-- ======================================================== -->
-  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.69) -->
+  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.70) -->
   <!-- ======================================================== -->
   <div id="switchProfileModal" class="hidden fixed inset-0 z-[9990] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 space-y-0">
@@ -5463,7 +5523,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Authentication Gate</span>
-              <span class="text-xs text-slate-300">v1.22.69</span>
+              <span class="text-xs text-slate-300">v1.22.70</span>
             </div>
             <h3 class="font-black text-white text-base sm:text-lg mt-0.5">เข้าสู่ระบบประจำทีม (Team Sign-In)</h3>
           </div>
@@ -5810,12 +5870,33 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         return cleanList;
       }
 
-      // Strict eventId filter for any other event
+      // Strict eventId filter & deduplication for any non-5111 event (Zero cross-event bleed!)
       const curEid = String(eventId || '').trim().toUpperCase();
-      const filtered = rawList.filter(item => {
-        if (!item) return false;
+      const seenRegIds = new Set();
+      const seenNames = new Set();
+      const seenPhones = new Set();
+      const filtered = [];
+
+      rawList.forEach(item => {
+        if (!item) return;
         const itemEid = String(item.eventId || '').trim().toUpperCase();
-        return !itemEid || itemEid === curEid;
+        if (curEid && itemEid && itemEid !== curEid) return;
+        if (curEid && !itemEid) return;
+
+        const rId = String(item.regId || '').trim();
+        const kName = safeThaiNameClean(item.nameTh || item.nameEn);
+        const kPhone = safePhoneClean(item.phone);
+        if ((rId && seenRegIds.has(rId)) || (kName && seenNames.has(kName)) || (kPhone && kPhone.length >= 9 && seenPhones.has(kPhone))) {
+          return;
+        }
+        if (rId) seenRegIds.add(rId);
+        if (kName) seenNames.add(kName);
+        if (kPhone && kPhone.length >= 9) seenPhones.add(kPhone);
+
+        filtered.push({
+          ...item,
+          eventId: item.eventId || eventId
+        });
       });
 
       return filtered;
@@ -6351,7 +6432,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
     // Landing Page Navigation & Authentication Gate
     
-    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.69) -------------------
+    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.70) -------------------
     
     
 
@@ -6891,21 +6972,55 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     }
 
     let syncIntervalTimer = null;
+    let versionCheckTimer = null;
     function startBackgroundSyncEngine() {
       if (syncIntervalTimer) clearInterval(syncIntervalTimer);
+      if (versionCheckTimer) clearInterval(versionCheckTimer);
+
+      // Run lightweight Cloud Sync Pulse every 12 seconds (only pulls full data when server syncRev increments!)
+      setTimeout(() => {
+        if (typeof sendCloudSyncPulse === 'function') sendCloudSyncPulse(false);
+        if (typeof checkRemoteVersionGuard === 'function') checkRemoteVersionGuard();
+      }, 2200);
+
       syncIntervalTimer = setInterval(() => {
-        if (!document.hidden && !_inFlightGasRequests['GET_INITIAL_DATA']) {
-          performPeriodicSync();
+        if (!document.hidden) {
+          if (typeof sendCloudSyncPulse === 'function') {
+            sendCloudSyncPulse(false);
+          } else if (!_inFlightGasRequests['GET_INITIAL_DATA']) {
+            performPeriodicSync();
+          }
+          if (typeof flushSyncOutbox === 'function' && getSyncOutbox().length > 0) {
+            flushSyncOutbox(false);
+          }
         }
-      }, 45000);
+      }, 12000);
+
+      versionCheckTimer = setInterval(() => {
+        if (!document.hidden && typeof checkRemoteVersionGuard === 'function') {
+          checkRemoteVersionGuard();
+        }
+      }, 60000);
+
+      if (!window._twpVisibilitySyncBound) {
+        window._twpVisibilitySyncBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && typeof sendCloudSyncPulse === 'function') {
+            sendCloudSyncPulse(false);
+          }
+        });
+        window.addEventListener('online', () => {
+          if (typeof flushSyncOutbox === 'function') flushSyncOutbox(false);
+          if (typeof sendCloudSyncPulse === 'function') sendCloudSyncPulse(false);
+        });
+      }
     }
 
     // ------------------- ENTERPRISE SMART MERGE (ZERO DATA LOSS) -------------------
-        function mergeCloudRequestsWithLocal(cloudRequests) {
+    function mergeCloudRequestsWithLocal(cloudRequests) {
       if (!Array.isArray(cloudRequests)) return AppState.requests || [];
 
       const deletedIds = new Set(getDeletedRequestIds());
-      // Filter out deleted items and demo cases so deleted requests are NEVER resurrected
       const validCloud = cloudRequests.filter(r => r && r.eventId && !deletedIds.has(r.eventId) && r.eventId !== 'EVT-DEMO-2026' && !r.isDemoCase);
       const cloudIds = new Set(validCloud.map(r => r.eventId));
 
@@ -6917,12 +7032,14 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         const actualExpensesTotal = cReq.actualExpensesTotal || lReq.actualExpensesTotal || (actualExpenses ? ((Number(actualExpenses.expSpeaker)||0) + (Number(actualExpenses.expTravel)||0) + (Number(actualExpenses.expAccom)||0) + (Number(actualExpenses.expFood)||0) + (Number(actualExpenses.expDocKit)||0) + (Number(actualExpenses.expVenue)||0) + (Number(actualExpenses.expMisc)||0)) : (cReq.actualBudget || lReq.actualBudget || 0));
         const approverSignature = cReq.approverSignature || lReq.approverSignature || null;
         const token = cReq.token || lReq.token || '';
+        const cloudCl = (cReq.operationChecklist && typeof cReq.operationChecklist === 'object' && Object.keys(cReq.operationChecklist).length > 0) ? cReq.operationChecklist : null;
+        const localCl = (lReq.operationChecklist && typeof lReq.operationChecklist === 'object' && Object.keys(lReq.operationChecklist).length > 0) ? lReq.operationChecklist : null;
+        const operationChecklist = cloudCl || localCl || {};
 
         let status = cReq.status;
         if (lReq.status === 'COMPLETED' && cReq.status !== 'COMPLETED') {
           status = 'COMPLETED';
         } else if ((lReq.status === 'APPROVED' || lReq.status === 'APPROVE') && (cReq.status === 'WAITING_EXEC' || cReq.status === 'WAITING_B')) {
-          status = 'APPROVED';
           status = 'APPROVED';
         }
 
@@ -6930,6 +7047,8 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
           ...lReq,
           ...cReq,
           status: status,
+          operationChecklist: operationChecklist,
+          updatedAt: cReq.updatedAt || lReq.updatedAt || '',
           actualExpenses: actualExpenses,
           actualExpensesTotal: actualExpensesTotal,
           actualBudget: actualExpensesTotal || cReq.actualBudget || lReq.actualBudget,
@@ -6942,84 +7061,87 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       return [...merged, ...localOnly];
     }
 
-    function performPeriodicSync() {
+    function applyCloudSyncMetadata(data) {
+      if (!data) return;
+      if (data.systemVersion && typeof handleServerVersionCheck === 'function') {
+        handleServerVersionCheck(data.systemVersion, 'Apps Script');
+      }
+      if (typeof data.syncRev === 'number' && data.syncRev > 0) {
+        AppState.syncRev = Math.max(AppState.syncRev || 0, data.syncRev);
+      }
+      if (data.lastChange) {
+        AppState.lastChange = data.lastChange;
+      }
+      if (Array.isArray(data.recentChanges)) {
+        AppState.recentChanges = data.recentChanges;
+      }
+      if (Array.isArray(data.activeDevices) && data.activeDevices.length > 0) {
+        const devMap = {};
+        data.activeDevices.forEach(d => {
+          if (d && d.clientId) devMap[d.clientId] = d;
+        });
+        AppState.activeDevices = devMap;
+        if (typeof updateActiveDevicesUI === 'function') updateActiveDevicesUI();
+      }
+      if (Array.isArray(data.incidentLogs)) {
+        AppState.incidentLogs = data.incidentLogs;
+        try { localStorage.setItem('twp_incident_logs', JSON.stringify(AppState.incidentLogs)); } catch (e) { console.warn('incidentLogs save warning:', e); }
+      }
+      if (Array.isArray(data.auditLogs)) {
+        AppState.auditLogs = data.auditLogs;
+      }
+      if (data.rosterFilesByEvent && typeof data.rosterFilesByEvent === 'object') {
+        AppState.rosterFilesByEvent = data.rosterFilesByEvent;
+        Object.keys(data.rosterFilesByEvent).forEach(eid => {
+          try { localStorage.setItem('twp_roster_files_' + eid, JSON.stringify(data.rosterFilesByEvent[eid])); } catch (e) { console.warn('roster files cache warning:', e); }
+        });
+      }
+    }
+
+    function performPeriodicSync(changeSummaryText) {
       if (AppState.gasEndpoint) {
         postToBackend('GET_INITIAL_DATA', {})
           .then(res => {
             if (res.status === 'SUCCESS' && res.data) {
-              // Synchronize teamMembers if returned
-              if (Array.isArray(res.data.teamMembers) && res.data.teamMembers.length > 0) {
-                teamMembers = res.data.teamMembers;
-                try {
-                  localStorage.setItem('twp_team_members', JSON.stringify(teamMembers));
-                  localStorage.setItem('twp_demo_team_purged', 'true');
-                } catch(e) {}
-                renderAdminTeamMembersList();
-              }
+              applyCloudSyncMetadata(res.data);
 
-              // Synchronize FY2569 TU if returned
-              if (Array.isArray(res.data.fy2569Projects) && res.data.fy2569Projects.length > 0) {
-                const prevLen = (AppState.fy2569Projects || []).length;
-                AppState.fy2569Projects = res.data.fy2569Projects;
-                try {
-                  localStorage.setItem('twp_fy2569_projects', JSON.stringify(AppState.fy2569Projects));
-                } catch(e) {}
-                if (AppState.activeTab === 'fy2569Tu' && prevLen !== res.data.fy2569Projects.length) {
-                  renderFy2569TuView();
-                }
-              }
-              if (Array.isArray(res.data.fy2569TuLedger) && res.data.fy2569TuLedger.length > 0) {
-                AppState.fy2569TuLedger = res.data.fy2569TuLedger;
-                try {
-                  localStorage.setItem('twp_fy2569_tu_ledger', JSON.stringify(AppState.fy2569TuLedger));
-                } catch(e) {}
-              }
-
-              // Synchronize annualPlans if returned
-              // 1. Team Members Directory Sync (Independent from annual plans)
               if (Array.isArray(res.data.teamMembers)) {
                 if (res.data.teamMembers.length > 0 || localStorage.getItem('twp_demo_team_purged') === 'true') {
                   teamMembers = res.data.teamMembers;
                   try {
                     localStorage.setItem('twp_team_members', JSON.stringify(teamMembers));
                     localStorage.setItem('twp_demo_team_purged', 'true');
-                  } catch(e) {}
+                  } catch (e) { console.warn('teamMembers save warning:', e); }
                   renderAdminTeamMembersList();
                 }
               }
 
-              // 1.5 FY2569 TU Projects & Ledger Cloud Sync (v1.22.69)
               if (Array.isArray(res.data.fy2569Projects) && res.data.fy2569Projects.length > 0) {
+                const prevLen = (AppState.fy2569Projects || []).length;
                 AppState.fy2569Projects = res.data.fy2569Projects;
-                try {
-                  localStorage.setItem('twp_fy2569_projects', JSON.stringify(AppState.fy2569Projects));
-                } catch(e) {}
+                try { localStorage.setItem('twp_fy2569_projects', JSON.stringify(AppState.fy2569Projects)); } catch (e) { console.warn('fy2569Projects save warning:', e); }
+                if (AppState.activeTab === 'fy2569Tu' && prevLen !== res.data.fy2569Projects.length) {
+                  renderFy2569TuView();
+                }
               }
               if (Array.isArray(res.data.fy2569TuLedger) && res.data.fy2569TuLedger.length > 0) {
                 AppState.fy2569TuLedger = res.data.fy2569TuLedger;
-                try {
-                  localStorage.setItem('twp_fy2569_tu_ledger', JSON.stringify(AppState.fy2569TuLedger));
-                } catch(e) {}
+                try { localStorage.setItem('twp_fy2569_tu_ledger', JSON.stringify(AppState.fy2569TuLedger)); } catch (e) { console.warn('fy2569TuLedger save warning:', e); }
               }
 
-              // 2. Annual Principle Plans Sync
               if (Array.isArray(res.data.annualPlans) && res.data.annualPlans.length > 0) {
                 AppState.annualPlans = res.data.annualPlans;
-                try {
-                  localStorage.setItem('twp_annual_principle_plans', JSON.stringify(AppState.annualPlans));
-                } catch(e) {}
+                try { localStorage.setItem('twp_annual_principle_plans', JSON.stringify(AppState.annualPlans)); } catch (e) { console.warn('annualPlans save warning:', e); }
               } else if (!AppState.annualPlans || AppState.annualPlans.length === 0) {
                 syncAnnualPlansFromCloud(false);
               }
 
               const mergedRequests = mergeCloudRequestsWithLocal(res.data.requests);
               const newSig = generateDataSignature(mergedRequests);
-              if (!AppState.dataSignature || newSig !== AppState.dataSignature) {
+              if (!AppState.dataSignature || newSig !== AppState.dataSignature || changeSummaryText) {
                 AppState.requests = mergedRequests;
-                try {
-                  localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
-                } catch(e) {}
-                if (res.data.masterData?.schools && res.data.masterData.schools.length > 0) {
+                try { localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests)); } catch (e) { console.warn('requests save warning:', e); }
+                if (res.data.masterData && res.data.masterData.schools && res.data.masterData.schools.length > 0) {
                   AppState.masterData = res.data.masterData;
                 } else if (res.data.masterData) {
                   AppState.masterData.provinces = res.data.masterData.provinces || AppState.masterData.provinces;
@@ -7028,8 +7150,13 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
                 AppState.dataSignature = newSig;
                 AppState.lastSyncTime = new Date();
                 renderAll();
+                if (typeof renderExecutiveIncidentLedger === 'function') renderExecutiveIncidentLedger();
                 updateLandingRegCard();
-                showSyncToast('🟢 ตรวจพบข้อมูลอัปเดตจากทีมงาน (ซิงค์ตรงกันทุกเครื่องแล้ว)');
+                if (AppState.activeTab === 'registration' && currentRegEventId) {
+                  renderUploadedExcelFileInfo(currentRegEventId);
+                }
+                const revTag = AppState.syncRev ? (' (Rev #' + AppState.syncRev + ')') : '';
+                showSyncToast(changeSummaryText ? ('🔔 ' + changeSummaryText + revTag) : ('🟢 ตรวจพบข้อมูลอัปเดตจากทีมงาน ซิงค์ตรงกันทุกเครื่องแล้ว' + revTag));
               } else {
                 AppState.dataSignature = newSig;
               }
@@ -7051,7 +7178,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               renderAll();
               showSyncToast('🟢 ข้อมูลในเครื่องได้รับการซิงค์ตรงกันแล้ว');
             }
-          } catch(e) {}
+          } catch (e) { console.warn('local sync parse warning:', e); }
         }
         updateSyncStatusUI('synced');
       }
@@ -7059,7 +7186,24 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
     function generateDataSignature(reqs) {
       if (!Array.isArray(reqs)) return '';
-      return reqs.map(r => `${r.eventId}:${r.status}:${r.lastModifiedBy || ''}:${r.evalCount || 0}:${r.actualBudget || 0}:${r.actualTrainees || 0}:${r.onsiteCheckedIn || 0}:${r.onsiteTotal || 0}`).join('|');
+      const reqSig = reqs.map(r => [
+        r.eventId,
+        r.status,
+        r.lastModifiedBy || '',
+        r.updatedAt || '',
+        r.courseTopic || '',
+        r.teamBSpeaker || '',
+        (r.teamBNotes || '').slice(0, 40),
+        r.estBudget || 0,
+        r.actualBudget || 0,
+        r.evalCount || 0,
+        r.actualTrainees || 0,
+        r.onsiteCheckedIn || 0,
+        r.onsiteTotal || 0,
+        JSON.stringify(r.operationChecklist || {})
+      ].join(':')).join('|');
+      const incLen = (AppState.incidentLogs || []).length;
+      return reqSig + '##INC:' + incLen + '##REV:' + (AppState.syncRev || 0);
     }
 
     // Connection Health & Resilience State
@@ -7076,25 +7220,28 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
       const now = new Date();
       const timeStr = AppState.lastSyncTime ? AppState.lastSyncTime.toTimeString().split(' ')[0] : now.toTimeString().split(' ')[0];
+      const revSuffix = AppState.syncRev ? (' • Rev #' + AppState.syncRev) : '';
+      const outboxCnt = typeof getSyncOutbox === 'function' ? getSyncOutbox().length : 0;
 
       if (status === 'syncing') {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-spin';
         label.innerText = 'กำลังซิงค์ Google Sheets...';
+      } else if (outboxCnt > 0) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        label.innerText = 'ค้างส่ง ' + outboxCnt + ' รายการ (กดซิงค์เพื่อส่งซ้ำ)';
       } else if (status === 'error') {
         ConnectionHealth.consecutiveFailures++;
-        // ถือว่าออฟไลน์จริงเมื่อล้มเหลวติดต่อกัน 3 ครั้ง เพื่อป้องกันการหลุดเพราะเน็ตกระตุกชั่วคราว
         if (ConnectionHealth.consecutiveFailures >= 3) {
           ConnectionHealth.status = 'offline';
           dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
           label.innerText = 'ออฟไลน์ (กำลังต่อใหม่...)';
         }
       } else {
-        // ซิงค์สำเร็จ
         ConnectionHealth.consecutiveFailures = 0;
         ConnectionHealth.status = 'online';
         ConnectionHealth.lastSuccessfulSync = now;
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
-        label.innerText = `ซิงค์ Google Sheets แล้ว (${timeStr})`;
+        label.innerText = 'ซิงค์ตรงกันแล้ว' + revSuffix + ' (' + timeStr + ')';
       }
     }
 
@@ -7561,7 +7708,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (epInput) epInput.value = AppState.gasEndpoint;
       }
 
-      // 1.1 Check Release Notes Popup (v1.22.69) and Mandatory Login Gate on System Enter
+      // 1.1 Check Release Notes Popup (v1.22.70) and Mandatory Login Gate on System Enter
       checkAndShowWhatsNewOnEnter();
       
       // 2. Fetch latest cloud updates asynchronously in background without blocking UI
@@ -7700,10 +7847,15 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
                   }
                 }
               }
+              if (typeof applyCloudSyncMetadata === 'function') {
+                applyCloudSyncMetadata(res.data);
+              }
               renderAll();
+              if (typeof renderExecutiveIncidentLedger === 'function') renderExecutiveIncidentLedger();
               updateSyncStatusUI('synced');
               if (silent) {
-                showSyncToast('🔔 ซิงค์ข้อมูลล่าสุดจากฐานข้อมูลกลางเรียบร้อย');
+                const revTxt = AppState.syncRev ? (' (Rev #' + AppState.syncRev + ')') : '';
+                showSyncToast('🔔 ซิงค์ข้อมูลล่าสุดจากฐานข้อมูลกลางเรียบร้อย' + revTxt);
               }
             } else {
               fallbackToMockData();
@@ -7962,25 +8114,78 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     // FILE MANAGEMENT, DISPLAY & CANCELLATION CONTROLLER
     // -------------------------------------------------------------------------
 
-    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT
+    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.70 Strict Per-Event Multi-File)
+    function getUploadedFilesForEvent(eventId) {
+      if (!eventId) return [];
+      const fromCloud = (AppState.rosterFilesByEvent && Array.isArray(AppState.rosterFilesByEvent[eventId]))
+        ? AppState.rosterFilesByEvent[eventId]
+        : null;
+      if (fromCloud && fromCloud.length > 0) return fromCloud;
+
+      try {
+        const storedList = localStorage.getItem('twp_roster_files_' + eventId);
+        if (storedList) {
+          const parsed = JSON.parse(storedList);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) { console.warn('roster files read warning:', e); }
+
+      // Backward compatibility: migrate legacy single-file twp_last_excel_<eventId> ONLY for THIS eventId
+      try {
+        const legacyRaw = localStorage.getItem('twp_last_excel_' + eventId);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          if (legacy && legacy.fileName && (!legacy.eventId || legacy.eventId === eventId)) {
+            return [{
+              batchId: legacy.batchId || ('LEGACY-' + eventId),
+              eventId: eventId,
+              fileName: legacy.fileName,
+              fileSize: legacy.fileSize || '',
+              rowCount: legacy.count || 0,
+              importMode: 'REPLACE',
+              uploadedBy: legacy.uploadedBy || 'เจ้าหน้าที่',
+              uploadedAt: legacy.time || '',
+              status: 'ACTIVE'
+            }];
+          }
+        }
+      } catch (e) { console.warn('legacy excel meta warning:', e); }
+
+      return [];
+    }
+
+    function updateRegImportTargetBanner(eventId) {
+      const banner = document.getElementById('regImportTargetEventBanner');
+      if (!banner) return;
+      if (!eventId) {
+        banner.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-600 shrink-0"></i><span>ยังไม่ได้เลือกโครงการ กรุณาเลือกโครงการด้านบนก่อนนำเข้าไฟล์</span>';
+        return;
+      }
+      const req = (AppState.requests || []).find(r => String(r.eventId || '').trim().toUpperCase() === String(eventId).trim().toUpperCase());
+      const label = req ? (req.eventId + ' • ' + (req.schoolName || '-') + ' (' + (req.province || '-') + ')') : eventId;
+      banner.innerHTML = '<i class="fa-solid fa-bullseye text-blue-600 shrink-0"></i><span class="truncate">กำลังนำเข้าให้โครงการ: <strong>' + label + '</strong></span>';
+    }
+
     function renderUploadedExcelFileInfo(eventId) {
-      const eid = eventId || currentRegEventId || currentLandingRegEventId || (AppState.requests && AppState.requests[0]?.eventId);
+      const selectEl = document.getElementById('regEventSelect');
+      const eid = eventId || (selectEl && selectEl.value) || currentRegEventId || currentLandingRegEventId || (AppState.requests && AppState.requests[0] && AppState.requests[0].eventId);
+      updateRegImportTargetBanner(eid);
       if (!eid) return;
 
-      const metaKey = 'twp_last_excel_' + eid;
-      let meta = null;
-      try {
-        const stored = localStorage.getItem(metaKey);
-        if (stored) meta = JSON.parse(stored);
-      } catch(e) {}
+      const files = getUploadedFilesForEvent(eid);
+      const eventAttendees = (currentRegAttendees || []).filter(a => String(a.eventId || '').trim().toUpperCase() === String(eid).trim().toUpperCase());
+      const hasAttendees = eventAttendees.length > 0;
 
-      // Also check attendees count in memory / local cache
-      const hasAttendees = (currentRegAttendees && currentRegAttendees.length > 0);
-      const count = (meta && meta.count) || (currentRegAttendees ? currentRegAttendees.length : 0);
+      // Auto-select smart default import mode: APPEND if files/attendees already exist, REPLACE if empty
+      const modeSel = document.getElementById('regImportModeSelect');
+      if (modeSel && !modeSel.dataset.userTouched) {
+        modeSel.value = (files.length > 0 || hasAttendees) ? 'APPEND' : 'REPLACE';
+      }
 
       const card = document.getElementById('regExcelUploadedFileInfo');
       const nameEl = document.getElementById('regExcelUploadedFileName');
       const metaEl = document.getElementById('regExcelUploadedFileMeta');
+      const listEl = document.getElementById('regExcelUploadedFileList');
 
       const landingCard = document.getElementById('landingExcelUploadedFileInfo');
       const landingNameEl = document.getElementById('landingExcelUploadedFileName');
@@ -7988,90 +8193,135 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
       const directCancelBtn = document.getElementById('btnDirectCancelExcel');
       if (directCancelBtn) {
-        if (hasAttendees || meta) directCancelBtn.classList.remove('hidden');
+        if (hasAttendees || files.length > 0) directCancelBtn.classList.remove('hidden');
         else directCancelBtn.classList.add('hidden');
       }
 
-      if (meta && meta.fileName) {
-        const text = `ขนาด ${meta.fileSize || '0 KB'} • นำเข้าสำเร็จ ${count} ท่าน • ${meta.time || ''}`;
-        if (card && nameEl && metaEl) {
-          nameEl.innerText = meta.fileName;
-          metaEl.innerText = text;
-          card.classList.remove('hidden');
+      if (files.length > 0) {
+        const totalRowsFromFiles = files.reduce((s, f) => s + (Number(f.rowCount) || 0), 0);
+        if (card) card.classList.remove('hidden');
+        if (nameEl) nameEl.innerText = 'ไฟล์รายชื่อของโครงการ ' + eid + ' (' + files.length + ' ไฟล์)';
+        if (metaEl) metaEl.innerText = 'รวม ' + eventAttendees.length + ' ท่านในระบบ';
+
+        if (listEl) {
+          listEl.innerHTML = files.map((f, idx) => {
+            const modeBadge = f.importMode === 'APPEND'
+              ? '<span class="text-[9px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded">เพิ่มต่อท้าย</span>'
+              : '<span class="text-[9px] bg-emerald-200 text-emerald-900 font-bold px-1.5 py-0.2 rounded">ไฟล์หลัก</span>';
+            const timeLabel = f.uploadedAt && f.uploadedAt.includes('T')
+              ? new Date(f.uploadedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
+              : (f.uploadedAt || '');
+            return '<div class="bg-white border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-2xs">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">' + (idx + 1) + '</div>' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-xs font-bold text-slate-800 truncate max-w-[200px]" title="' + f.fileName + '">' + f.fileName + '</span>' +
+                    modeBadge +
+                  '</div>' +
+                  '<div class="text-[10px] text-slate-500">' + (f.fileSize ? ('ขนาด ' + f.fileSize + ' • ') : '') + 'นำเข้า ' + (f.rowCount || 0) + ' ท่าน' + (timeLabel ? (' • ' + timeLabel) : '') + (f.uploadedBy ? (' • โดย ' + f.uploadedBy) : '') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" onclick="cancelAttendeeExcelImport(\'' + f.batchId + '\')" class="px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 rounded-lg text-[11px] font-bold transition flex items-center gap-1 cursor-pointer shrink-0" title="ยกเลิกเฉพาะไฟล์นี้">' +
+                '<i class="fa-solid fa-trash-can text-[10px]"></i><span>ยกเลิก</span>' +
+              '</button>' +
+            '</div>';
+          }).join('');
         }
+
         if (landingCard && landingNameEl && landingMetaEl) {
-          landingNameEl.innerText = meta.fileName;
-          landingMetaEl.innerText = text;
+          landingNameEl.innerText = files[0].fileName + (files.length > 1 ? (' (+อีก ' + (files.length - 1) + ' ไฟล์)') : '');
+          landingMetaEl.innerText = 'โครงการ ' + eid + ' • ' + files.length + ' ไฟล์ • ' + (eventAttendees.length || totalRowsFromFiles) + ' ท่าน';
           landingCard.classList.remove('hidden');
         }
       } else if (hasAttendees) {
-        const text = `รายชื่อผู้เข้าอบรมในระบบ ${count} ท่าน (พร้อมเช็กชื่อและออกวุฒิบัตร)`;
-        if (card && nameEl && metaEl) {
-          nameEl.innerText = 'ข้อมูลรายชื่อที่โหลดเข้าโครงการ';
-          metaEl.innerText = text;
-          card.classList.remove('hidden');
+        if (card) card.classList.remove('hidden');
+        if (nameEl) nameEl.innerText = 'รายชื่อผู้เข้าอบรมในโครงการ ' + eid;
+        if (metaEl) metaEl.innerText = eventAttendees.length + ' ท่าน (พร้อมเช็กชื่อ)';
+        if (listEl) {
+          listEl.innerHTML = '<div class="bg-white border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600">พบรายชื่อในระบบ ' + eventAttendees.length + ' ท่าน (สามารถเลือกไฟล์ Excel เพื่อเพิ่มต่อท้ายหรือแทนที่ได้ทันที)</div>';
         }
         if (landingCard && landingNameEl && landingMetaEl) {
-          landingNameEl.innerText = 'ข้อมูลรายชื่อที่โหลดเข้าโครงการ';
-          landingMetaEl.innerText = text;
+          landingNameEl.innerText = 'รายชื่อโครงการ ' + eid;
+          landingMetaEl.innerText = 'ในระบบ ' + eventAttendees.length + ' ท่าน';
           landingCard.classList.remove('hidden');
         }
       } else {
         if (card) card.classList.add('hidden');
+        if (listEl) listEl.innerHTML = '';
         if (landingCard) landingCard.classList.add('hidden');
       }
     }
 
-    function cancelAttendeeExcelImport() {
-      const eventId = currentRegEventId || currentLandingRegEventId || (AppState.requests && AppState.requests[0]?.eventId);
+    function cancelAttendeeExcelImport(batchId) {
+      const selectEl = document.getElementById('regEventSelect');
+      const eventId = (selectEl && selectEl.value) || currentRegEventId || currentLandingRegEventId || (AppState.requests && AppState.requests[0] && AppState.requests[0].eventId);
       if (!eventId) return;
 
-      const metaKey = 'twp_last_excel_' + eventId;
-      let meta = null;
-      try {
-        const stored = localStorage.getItem(metaKey);
-        if (stored) meta = JSON.parse(stored);
-      } catch(e) {}
+      const files = getUploadedFilesForEvent(eventId);
+      const targetFile = batchId ? files.find(f => f.batchId === batchId) : null;
+      const confirmMsg = targetFile
+        ? ('คุณต้องการยกเลิกไฟล์ "' + targetFile.fileName + '" (' + (targetFile.rowCount || 0) + ' ท่าน)\nออกจากโครงการ ' + eventId + ' ใช่หรือไม่?\n(โครงการอื่นและผู้ที่เช็กชื่อแล้วจะไม่ถูกกระทบ)')
+        : ('คุณต้องการล้างรายชื่อที่นำเข้าล่วงหน้าทั้งหมดของโครงการ ' + eventId + ' ใช่หรือไม่?\n(โครงการอื่นและผู้ที่เช็กชื่อ/Walk-in แล้วจะยังอยู่ครบ)');
 
-      const fileName = meta?.fileName || 'ไฟล์ Excel ที่โหลดเข้าล่าสุด';
-      const count = meta?.count || 0;
+      if (!confirm(confirmMsg)) return;
 
-      const confirmCancel = confirm(`คุณต้องการยกเลิกไฟล์: "\n${fileName}"\n\nและล้างรายชื่อที่เพิ่งนำเข้า (${count} ท่าน) ออกจากโครงการ ${eventId} ใช่หรือไม่?`);
-      if (!confirmCancel) return;
-
-      // Remove imported attendees belonging to this batch
-      if (meta && Array.isArray(meta.attendeeRegIds) && meta.attendeeRegIds.length > 0) {
-        const idSet = new Set(meta.attendeeRegIds);
-        currentRegAttendees = (currentRegAttendees || []).filter(a => !idSet.has(a.regId));
+      // Update local state strictly for THIS eventId (and batchId if specified)
+      if (batchId) {
+        currentRegAttendees = (currentRegAttendees || []).filter(a => {
+          const sameEvent = String(a.eventId || '').trim().toUpperCase() === String(eventId).trim().toUpperCase();
+          if (!sameEvent) return false;
+          if (a.checkinStatus === 'CHECKED_IN') return true;
+          return String(a.batchId || '') !== String(batchId);
+        });
       } else {
-        // Fallback: clear PRE registered attendees of this event
-        currentRegAttendees = (currentRegAttendees || []).filter(a => a.regType === 'WALKIN');
+        currentRegAttendees = (currentRegAttendees || []).filter(a => {
+          const sameEvent = String(a.eventId || '').trim().toUpperCase() === String(eventId).trim().toUpperCase();
+          return sameEvent && (isWalkInAttendee(a) || a.checkinStatus === 'CHECKED_IN');
+        });
       }
 
-      // Update storage
+      const remainingFiles = batchId ? files.filter(f => f.batchId !== batchId) : [];
+      if (!AppState.rosterFilesByEvent) AppState.rosterFilesByEvent = {};
+      AppState.rosterFilesByEvent[eventId] = remainingFiles;
       localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(currentRegAttendees));
-      localStorage.removeItem(metaKey);
+      localStorage.setItem('twp_roster_files_' + eventId, JSON.stringify(remainingFiles));
+      if (!batchId || remainingFiles.length === 0) {
+        localStorage.removeItem('twp_last_excel_' + eventId);
+      }
 
-      // Reset file input
       const fileInp = document.getElementById('regExcelFileInput');
       if (fileInp) fileInp.value = '';
 
-      // Hide display cards
       renderUploadedExcelFileInfo(eventId);
-
-      // Post update to backend
-      if (AppState.gasEndpoint) {
-        postToBackend('IMPORT_REGISTRATIONS', {
-          eventId: eventId,
-          participants: currentRegAttendees,
-          attendees: currentRegAttendees
-        }).catch(e => console.log('Offline cancelled'));
-      }
-
       updateRegKpis();
       filterAttendeeTable();
       updateLandingRegCard();
-      showAlert(`ยกเลิกไฟล์ "${fileName}" และล้างรายชื่อเรียบร้อยแล้ว`, 'info');
+
+      if (AppState.gasEndpoint) {
+        updateOnsiteSyncBadge('กำลังลบรายชื่อเฉพาะโครงการ ' + eventId + ' บน Google Sheets...', 'syncing');
+        postToBackend('CLEAR_EVENT_ROSTER_BATCH', {
+          eventId: eventId,
+          batchId: batchId || '',
+          operatorName: AppState.operatorName || 'เจ้าหน้าที่'
+        }).then(res => {
+          if (res && res.status === 'SUCCESS' && res.data) {
+            if (Array.isArray(res.data.uploadedFiles)) {
+              AppState.rosterFilesByEvent[eventId] = res.data.uploadedFiles;
+              localStorage.setItem('twp_roster_files_' + eventId, JSON.stringify(res.data.uploadedFiles));
+              renderUploadedExcelFileInfo(eventId);
+            }
+            updateOnsiteSyncBadge('✓ ลบข้อมูลบน Google Sheets แล้ว (เหลือ ' + (res.data.remainingCount || currentRegAttendees.length) + ' คน)', 'synced');
+            showAlert('✅ ยกเลิกไฟล์และอัปเดต Google Sheets เรียบร้อยแล้ว (ลบออก ' + (res.data.removedCount || 0) + ' รายการ)', 'success');
+          } else {
+            throw new Error((res && res.message) || 'ไม่สามารถลบข้อมูลบนคลาวด์ได้');
+          }
+        }).catch(err => {
+          console.error('CLEAR_EVENT_ROSTER_BATCH error:', err);
+          updateOnsiteSyncBadge('⚠️ ลบในเครื่องแล้ว แต่ค้างซิงค์คลาวด์ (อยู่ในคิวส่งซ้ำ)', 'warning');
+          showAlert('⚠️ ยกเลิกในเครื่องแล้ว แต่ส่งคลาวด์ไม่สำเร็จ: ' + err.message, 'warning');
+        });
+      }
     }
 
     // 2. SPEAKER SIGNATURE FILE MANAGEMENT
@@ -8372,7 +8622,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- 6-Pillar Operation Readiness Checklist (v1.22.69) -->
+            <!-- 6-Pillar Operation Readiness Checklist (v1.22.70) -->
             <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-indigo-100 shadow-xs space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -8412,7 +8662,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.69) -->
+            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.70) -->
             <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/80 space-y-3">
               <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('incBox_${req.eventId}').classList.toggle('hidden')">
                 <div class="flex items-center space-x-2 text-xs font-bold text-amber-900">
@@ -8988,13 +9238,26 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
       } catch(e) {}
 
-      // Background sync
+      // Cloud sync with real confirmation (persists to Event_Requests Col 46)
       if (AppState.gasEndpoint) {
+        updateSyncStatusUI('syncing');
         postToBackend('UPDATE_OPERATION_CHECKLIST', {
           eventId: eventId,
           checklist: req.operationChecklist,
-          operatorName: AppState.operatorName
-        }).catch(e => console.warn('Checklist sync error:', e));
+          operatorName: AppState.operatorName || 'Team B'
+        }).then(res => {
+          if (res && res.status === 'SUCCESS') {
+            updateSyncStatusUI('synced');
+            const revStr = res.syncRev ? (' (Rev #' + res.syncRev + ')') : '';
+            showSyncToast('🟢 บันทึก Checklist ลง Google Sheets แล้ว' + revStr);
+          } else {
+            throw new Error((res && res.message) || 'Checklist sync rejected');
+          }
+        }).catch(e => {
+          console.error('Checklist sync error:', e);
+          updateSyncStatusUI('error');
+          showAlert('⚠️ บันทึก Checklist ในเครื่องแล้ว แต่ส่งคลาวด์ไม่สำเร็จ (ระบบเก็บลงคิวส่งซ้ำให้อัตโนมัติ)', 'warning');
+        });
       }
     }
 
@@ -9046,11 +9309,23 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       } catch(e) {}
 
       if (AppState.gasEndpoint) {
+        updateSyncStatusUI('syncing');
         postToBackend('UPDATE_OPERATION_CHECKLIST', {
           eventId: eventId,
           incidentLog: incidentEntry,
-          operatorName: AppState.operatorName
-        }).catch(e => console.warn('Incident log sync error:', e));
+          operatorName: AppState.operatorName || 'Team B'
+        }).then(res => {
+          if (res && res.status === 'SUCCESS') {
+            updateSyncStatusUI('synced');
+            showSyncToast('🔔 ส่งรายงานปัญหาหน้างานขึ้นคลาวด์แจ้งผู้บริหารแล้ว' + (res.syncRev ? (' (Rev #' + res.syncRev + ')') : ''));
+          } else {
+            throw new Error((res && res.message) || 'Incident sync failed');
+          }
+        }).catch(e => {
+          console.error('Incident log sync error:', e);
+          updateSyncStatusUI('error');
+          showAlert('⚠️ บันทึกปัญหาในเครื่องแล้ว แต่ส่งคลาวด์ไม่สำเร็จ (เก็บเข้าคิวส่งซ้ำอัตโนมัติ)', 'warning');
+        });
       }
 
       showAlert('บันทึกอุปสรรคหน้างานและแนวทางแก้ไขเรียบร้อยแล้ว', 'success');
@@ -12029,7 +12304,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         '</style></head><body>' +
         '<div class="header">' +
         '<div><h2 style="margin:0; color:#08539E; font-size:16pt;">บริษัท ไทยวัฒนาพานิช จำกัด (TWP)</h2><div style="font-size:11pt; color:#475569;">รายงานสรุปการกระทบยอดงบประมาณจัดอบรมกับยอดขายจริง ประจำปี 2569</div></div>' +
-        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.69<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
+        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.70<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
         '</div>' +
         '<div style="display:flex; justify-content:space-between; background:#f8fafc; padding:8px 12px; border-radius:6px; margin-bottom:10px; font-size:10pt;">' +
         '<div>โครงการทั้งหมด: <strong>' + projects.length + ' โครงการ</strong></div>' +
@@ -15357,7 +15632,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-file-contract mr-1 text-[#08539E]"></i>
-              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.69)
+              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.70)
             </div>
             <div>
               หน้า 1/1 • ${d.eventId}
@@ -15536,7 +15811,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:14px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-shield-halved" style="color:#08539E; margin-right:4px;"></i>
-              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.69)
+              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.70)
             </div>
             <div>
               รหัสอ้างอิง: <span style="font-family:monospace; font-weight:700; color:#0f172a;">${d.eventId}</span> | หน้า 1/1
@@ -15709,7 +15984,7 @@ function renderA4EvalReportHtmlClient(d) {
           </table>
 
           <div style="margin-top:14px; padding-top:4px; border-top:1px solid #e2e8f0; font-size:8.5pt; color:#94a3b8; text-align:center;">
-            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.69) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
+            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.70) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
           </div>
         </div>
       `;
@@ -15999,7 +16274,7 @@ function renderA4EvalReportHtmlClient(d) {
       }
       if (opInput) opInput.value = currentProfile.name;
 
-      // Update Sidebar Profile (v1.17.0 / v1.22.69)
+      // Update Sidebar Profile (v1.17.0 / v1.22.70)
       const sideName = document.getElementById('sideUserName');
       const sideRole = document.getElementById('sideUserRole');
       const sideAvatar = document.getElementById('sideUserAvatar');
@@ -16487,13 +16762,207 @@ function renderA4EvalReportHtmlClient(d) {
 
     // ------------------- PRESENCE & COLLABORATION ENGINE -------------------
 
+    const CLIENT_APP_VERSION = 'v1.22.70';
+    let _detectedNewerVersion = '';
+
+    function getActiveWorkingEventId() {
+      if (AppState.activeTab === 'registration' && currentRegEventId) return currentRegEventId;
+      const sel = document.getElementById('regEventSelect');
+      if (AppState.activeTab === 'registration' && sel && sel.value) return sel.value;
+      return '';
+    }
+
+    function getSyncOutbox() {
+      try {
+        const raw = localStorage.getItem('twp_sync_outbox_v1');
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) { console.warn('Outbox read warning:', e); }
+      return [];
+    }
+
+    function saveSyncOutbox(list) {
+      try {
+        localStorage.setItem('twp_sync_outbox_v1', JSON.stringify(list || []));
+      } catch (e) { console.warn('Outbox save warning:', e); }
+      updateSyncStatusUI(list && list.length > 0 ? 'error' : 'synced');
+      if (typeof updateActiveDevicesUI === 'function') updateActiveDevicesUI();
+    }
+
+    function enqueueSyncOutbox(action, payload, errMsg) {
+      const list = getSyncOutbox();
+      list.push({
+        id: 'OUT-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        action: action,
+        payload: payload,
+        errMsg: String(errMsg || 'Network error'),
+        createdAt: new Date().toISOString()
+      });
+      if (list.length > 25) list.splice(0, list.length - 25);
+      AppState.lastSyncError = action + ': ' + String(errMsg || 'Network error').slice(0, 100);
+      saveSyncOutbox(list);
+    }
+
+    let _flushingOutbox = false;
+    function flushSyncOutbox(manual) {
+      if (_flushingOutbox || !AppState.gasEndpoint) return;
+      const list = getSyncOutbox();
+      if (list.length === 0) {
+        if (manual) showAlert('✅ ไม่มีรายการค้างส่ง ข้อมูลทั้งหมดตรงกับ Google Sheets แล้ว', 'success');
+        return;
+      }
+      _flushingOutbox = true;
+      updateSyncStatusUI('syncing');
+      const remaining = [];
+      let sentCount = 0;
+
+      (async () => {
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          try {
+            const res = await postToBackend(item.action, item.payload, { skipOutbox: true });
+            if (res && res.status === 'SUCCESS') {
+              sentCount++;
+            } else {
+              remaining.push(item);
+            }
+          } catch (e) {
+            remaining.push(item);
+          }
+        }
+        _flushingOutbox = false;
+        if (remaining.length === 0) AppState.lastSyncError = '';
+        saveSyncOutbox(remaining);
+        if (sentCount > 0) {
+          showSyncToast('🟢 ส่งรายการค้างขึ้น Google Sheets สำเร็จ ' + sentCount + ' รายการ' + (remaining.length > 0 ? (' (เหลือ ' + remaining.length + ')') : ''));
+        } else if (manual) {
+          showAlert('⚠️ ยังไม่สามารถส่งรายการค้างได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่', 'warning');
+        }
+      })();
+    }
+
+    function compareAppVersions(vA, vB) {
+      const pA = String(vA || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      const pB = String(vB || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pA.length, pB.length); i++) {
+        const diff = (pA[i] || 0) - (pB[i] || 0);
+        if (diff !== 0) return diff;
+      }
+      return 0;
+    }
+
+    function handleServerVersionCheck(remoteVer, sourceLabel) {
+      if (!remoteVer) return;
+      const cleanRemote = String(remoteVer).trim();
+      AppState.serverVersion = cleanRemote;
+      if (compareAppVersions(cleanRemote, CLIENT_APP_VERSION) > 0) {
+        _detectedNewerVersion = cleanRemote;
+        const banner = document.getElementById('twpVersionGuardBanner');
+        const txt = document.getElementById('twpVersionGuardText');
+        if (txt) {
+          txt.innerText = 'ตรวจพบระบบเวอร์ชันใหม่ (' + cleanRemote + ' จาก ' + sourceLabel + ') แต่เครื่องนี้ยังเปิด ' + CLIENT_APP_VERSION + ' อยู่ — กรุณากดอัปเดตเพื่อให้ฐานข้อมูลตรงกันทุกเครื่อง';
+        }
+        if (banner) banner.classList.remove('hidden');
+      }
+    }
+
+    function checkRemoteVersionGuard() {
+      fetch('./VERSION?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => r.ok ? r.text() : '')
+        .then(txt => {
+          const ver = String(txt || '').trim();
+          if (ver && ver.startsWith('v')) {
+            handleServerVersionCheck(ver, 'GitHub Pages');
+          }
+        })
+        .catch(e => console.warn('VERSION file check skipped:', e.message));
+    }
+
+    function reloadToLatestAppVersion() {
+      const targetV = _detectedNewerVersion || ('reload_' + Date.now());
+      const cleanPath = window.location.origin + window.location.pathname;
+      window.location.replace(cleanPath + '?v=' + encodeURIComponent(targetV) + '&t=' + Date.now());
+    }
+
+    function sendCloudSyncPulse(manual) {
+      if (!AppState.gasEndpoint) return;
+      const user = (typeof getLoggedInTeamUser === 'function') ? getLoggedInTeamUser() : null;
+      const teamLabel = (user && (user.teamRole || user.team)) || 'STAFF';
+
+      postToBackend('SYNC_PULSE', {
+        clientId: AppState.clientId,
+        operatorName: AppState.operatorName || (user && user.fullName) || 'ผู้ใช้งาน',
+        team: teamLabel,
+        clientVersion: CLIENT_APP_VERSION,
+        activeTab: AppState.activeTab || 'dashboard',
+        activeEventId: getActiveWorkingEventId(),
+        lastSyncRev: AppState.syncRev || 0,
+        pendingOutbox: getSyncOutbox().length,
+        lastError: AppState.lastSyncError || ''
+      }).then(res => {
+        if (!res || res.status !== 'SUCCESS' || !res.data) return;
+        const d = res.data;
+        if (d.serverVersion) handleServerVersionCheck(d.serverVersion, 'Apps Script');
+
+        if (Array.isArray(d.activeDevices)) {
+          const devMap = {};
+          d.activeDevices.forEach(dev => {
+            if (dev && dev.clientId) devMap[dev.clientId] = dev;
+          });
+          AppState.activeDevices = devMap;
+        }
+        if (Array.isArray(d.recentChanges)) {
+          AppState.recentChanges = d.recentChanges;
+        }
+        if (d.lastChange) {
+          AppState.lastChange = d.lastChange;
+        }
+
+        const prevRev = AppState.syncRev || 0;
+        const serverRev = Number(d.syncRev) || 0;
+
+        if (serverRev > prevRev && prevRev > 0) {
+          AppState.syncRev = serverRev;
+          const lc = d.lastChange;
+          const summaryMsg = lc ? ((lc.actor || 'ทีมงาน') + ': ' + (lc.summary || 'อัปเดตข้อมูล')) : 'ตรวจพบการอัปเดตใหม่จากเครื่องอื่น';
+          performPeriodicSync(summaryMsg);
+
+          // If viewing registration tab and the update touches this event, refresh registrations immediately
+          if (AppState.activeTab === 'registration' && currentRegEventId && lc && lc.eventId === currentRegEventId) {
+            loadRegEventData(currentRegEventId);
+          }
+
+          // Alert Admin/Exec immediately on HIGH/CRITICAL incident reports from Team B
+          if (lc && (lc.severity === 'CRITICAL' || lc.severity === 'HIGH')) {
+            showAlert('🚨 แจ้งเตือนด่วนจาก ' + (lc.actor || 'ทีม B') + ': ' + (lc.summary || ''), 'error');
+          }
+        } else if (serverRev > prevRev) {
+          AppState.syncRev = serverRev;
+        }
+
+        AppState.lastSyncTime = new Date();
+        updateSyncStatusUI('synced');
+        updateActiveDevicesUI();
+        if (manual) {
+          showSyncToast('🟢 ตรวจสอบสัญญาณข้ามเครื่องแล้ว: ' + (d.activeDeviceCount || 1) + ' เครื่องออนไลน์ • Rev #' + (AppState.syncRev || 1));
+        }
+      }).catch(e => {
+        console.warn('SYNC_PULSE warning:', e.message);
+        updateSyncStatusUI('error');
+      });
+    }
+
     function startPresenceEngine() {
       if (!AppState.activeDevices) AppState.activeDevices = {};
       AppState.activeDevices[AppState.clientId] = {
         clientId: AppState.clientId,
         operatorName: AppState.operatorName,
+        clientVersion: CLIENT_APP_VERSION,
         activeTab: AppState.activeTab,
-        lastSeen: Date.now()
+        lastSyncRev: AppState.syncRev || 0,
+        lastSeenMs: Date.now()
       };
       updateActiveDevicesUI();
 
@@ -16506,8 +16975,10 @@ function renderA4EvalReportHtmlClient(d) {
             AppState.activeDevices[data.clientId] = {
               clientId: data.clientId,
               operatorName: data.operatorName,
+              clientVersion: data.clientVersion || CLIENT_APP_VERSION,
               activeTab: data.activeTab,
-              lastSeen: Date.now()
+              lastSyncRev: data.lastSyncRev || AppState.syncRev || 0,
+              lastSeenMs: Date.now()
             };
             updateActiveDevicesUI();
           } else if (data.type === 'USER_LOGOUT') {
@@ -16524,7 +16995,7 @@ function renderA4EvalReportHtmlClient(d) {
 
       setInterval(() => {
         sendPresenceHeartbeat();
-      }, 8000);
+      }, 10000);
     }
 
     function sendPresenceHeartbeat() {
@@ -16532,13 +17003,19 @@ function renderA4EvalReportHtmlClient(d) {
       AppState.activeDevices[AppState.clientId] = {
         clientId: AppState.clientId,
         operatorName: AppState.operatorName,
+        clientVersion: CLIENT_APP_VERSION,
         activeTab: AppState.activeTab,
-        lastSeen: Date.now()
+        activeEventId: getActiveWorkingEventId(),
+        lastSyncRev: AppState.syncRev || 0,
+        pendingOutbox: getSyncOutbox().length,
+        lastError: AppState.lastSyncError || '',
+        lastSeenMs: Date.now()
       };
 
       const now = Date.now();
       for (let cid in AppState.activeDevices) {
-        if (cid !== AppState.clientId && now - AppState.activeDevices[cid].lastSeen > 25000) {
+        const seen = AppState.activeDevices[cid].lastSeenMs || AppState.activeDevices[cid].lastSeen || 0;
+        if (cid !== AppState.clientId && (now - seen) > 100000) {
           delete AppState.activeDevices[cid];
         }
       }
@@ -16549,9 +17026,11 @@ function renderA4EvalReportHtmlClient(d) {
             type: 'HEARTBEAT',
             clientId: AppState.clientId,
             operatorName: AppState.operatorName,
-            activeTab: AppState.activeTab
+            clientVersion: CLIENT_APP_VERSION,
+            activeTab: AppState.activeTab,
+            lastSyncRev: AppState.syncRev || 0
           });
-        } catch(e) {}
+        } catch (e) { console.warn('BroadcastChannel heartbeat warning:', e); }
       }
 
       updateActiveDevicesUI();
@@ -16560,36 +17039,88 @@ function renderA4EvalReportHtmlClient(d) {
     function updateActiveDevicesUI() {
       const container = document.getElementById('headerActiveDevicesCount');
       const listContainer = document.getElementById('activeDevicesListContainer');
+      const feedContainer = document.getElementById('activeDevicesRecentFeed');
+      const revBadge = document.getElementById('modalServerRevBadge');
+      const verBadge = document.getElementById('modalVersionMatchBadge');
+      const outboxBadge = document.getElementById('modalOutboxCountBadge');
+
       const devices = Object.values(AppState.activeDevices || {});
       const count = Math.max(1, devices.length);
+      const serverVer = AppState.serverVersion || CLIENT_APP_VERSION;
+      const serverRev = AppState.syncRev || 1;
+      const outboxCount = getSyncOutbox().length;
 
       if (container) {
-        container.innerText = `${count} เครื่อง`;
+        container.innerText = count + ' เครื่อง';
+      }
+      if (revBadge) revBadge.innerText = 'Rev #' + serverRev;
+      if (verBadge) {
+        const isMatched = compareAppVersions(serverVer, CLIENT_APP_VERSION) <= 0;
+        verBadge.innerText = CLIENT_APP_VERSION + (isMatched ? ' ✓ ตรงล่าสุด' : (' ≠ ' + serverVer));
+        verBadge.className = 'font-mono font-black text-sm mt-0.5 ' + (isMatched ? 'text-emerald-700' : 'text-rose-600');
+      }
+      if (outboxBadge) {
+        outboxBadge.innerText = outboxCount + ' รายการ';
+        outboxBadge.className = 'font-mono font-black text-sm mt-0.5 ' + (outboxCount > 0 ? 'text-rose-600' : 'text-slate-800');
       }
 
       if (listContainer) {
         listContainer.innerHTML = devices.map(d => {
           const isSelf = d.clientId === AppState.clientId;
-          return `
-            <div class="flex items-center justify-between p-2.5 rounded-2xl border ${isSelf ? 'bg-sky-50 border-sky-200' : 'bg-slate-50 border-slate-200'} text-xs">
-              <div class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-xl ${isSelf ? 'bg-sky-600 text-white' : 'bg-slate-300 text-slate-700'} flex items-center justify-center font-bold">
-                  <i class="fa-solid fa-laptop"></i>
-                </div>
-                <div>
-                  <div class="font-bold text-slate-800 flex items-center space-x-1.5">
-                    <span>${d.operatorName || 'ผู้ใช้งาน'}</span>
-                    ${isSelf ? '<span class="text-[10px] bg-sky-200 text-sky-800 font-bold px-1.5 py-0.5 rounded-full">เครื่องนี้</span>' : ''}
-                  </div>
-                  <div class="text-[10px] text-slate-400 font-mono">${d.clientId} • แท็บ: ${d.activeTab || 'dashboard'}</div>
-                </div>
-              </div>
-              <span class="inline-flex items-center text-[11px] text-emerald-600 font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1"></span>ออนไลน์
-              </span>
-            </div>
-          `;
+          const dVer = d.clientVersion || CLIENT_APP_VERSION;
+          const isStaleVer = compareAppVersions(serverVer, dVer) > 0;
+          const dRev = Number(d.lastSyncRev) || 0;
+          const isRevBehind = serverRev > 0 && dRev > 0 && dRev < serverRev;
+          const hasIssue = (Number(d.pendingOutbox) || 0) > 0 || !!(d.lastError);
+
+          return '<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl border ' +
+            (hasIssue ? 'bg-rose-50 border-rose-300' : (isStaleVer ? 'bg-amber-50 border-amber-300' : (isSelf ? 'bg-sky-50 border-sky-200' : 'bg-slate-50 border-slate-200'))) + ' text-xs">' +
+            '<div class="flex items-center space-x-2.5 min-w-0">' +
+              '<div class="w-8 h-8 rounded-xl ' + (hasIssue ? 'bg-rose-600 text-white' : (isSelf ? 'bg-sky-600 text-white' : 'bg-slate-700 text-white')) + ' flex items-center justify-center font-bold shrink-0">' +
+                '<i class="fa-solid fa-laptop"></i>' +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">' +
+                  '<span>' + (d.operatorName || 'ผู้ใช้งาน') + '</span>' +
+                  (d.team ? '<span class="text-[9px] bg-slate-200 text-slate-700 font-bold px-1.5 py-0.2 rounded">' + d.team + '</span>' : '') +
+                  (isSelf ? '<span class="text-[9px] bg-sky-200 text-sky-900 font-bold px-1.5 py-0.2 rounded-full">เครื่องนี้</span>' : '') +
+                '</div>' +
+                '<div class="text-[10px] text-slate-500 font-mono flex items-center gap-1.5 flex-wrap">' +
+                  '<span>แท็บ: ' + (d.activeTab || 'dashboard') + '</span>' +
+                  (d.activeEventId ? ('<span>• งาน: <strong>' + d.activeEventId + '</strong></span>') : '') +
+                  '<span>• Rev #' + (dRev || serverRev) + (isRevBehind ? ' (กำลังตามซิงค์)' : ' ✓') + '</span>' +
+                '</div>' +
+                (hasIssue ? ('<div class="text-[10px] text-rose-700 font-bold mt-0.5">⚠️ ติดขัด/ค้างส่ง ' + (d.pendingOutbox || 0) + ' รายการ' + (d.lastError ? (' — ' + d.lastError) : '') + '</div>') : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ' + (isStaleVer ? 'bg-amber-200 text-amber-900' : 'bg-emerald-100 text-emerald-800') + '">' +
+                dVer + (isStaleVer ? ' ⚠️เก่า' : ' ✓') +
+              '</span>' +
+              '<span class="inline-flex items-center text-[10px] text-emerald-600 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1"></span>สด</span>' +
+            '</div>' +
+          '</div>';
         }).join('');
+      }
+
+      if (feedContainer) {
+        const changes = AppState.recentChanges || [];
+        if (changes.length === 0) {
+          feedContainer.innerHTML = '<div class="text-xs text-slate-400 italic p-2">ยังไม่มีประวัติความเคลื่อนไหวรอบล่าสุด</div>';
+        } else {
+          feedContainer.innerHTML = changes.slice(0, 10).map(ch => {
+            const isCrit = ch.severity === 'CRITICAL' || ch.severity === 'HIGH';
+            const tStr = ch.timestamp ? new Date(ch.timestamp).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+            return '<div class="p-2 rounded-xl border text-[11px] flex items-center justify-between gap-2 ' + (isCrit ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-700') + '">' +
+              '<div class="min-w-0">' +
+                '<span class="font-mono font-bold text-indigo-700 mr-1.5">Rev #' + (ch.rev || '-') + '</span>' +
+                '<strong class="text-slate-900">' + (ch.actor || 'ทีมงาน') + '</strong>: ' +
+                '<span>' + (ch.summary || ch.action || '-') + '</span>' +
+              '</div>' +
+              '<span class="text-[10px] font-mono text-slate-400 shrink-0">' + tStr + '</span>' +
+            '</div>';
+          }).join('');
+        }
       }
     }
 
@@ -16705,11 +17236,19 @@ function renderA4EvalReportHtmlClient(d) {
 
     const _inFlightGasRequests = {};
 
-    function postToBackend(action, payload) {
+    function postToBackend(action, payload, opts) {
       if (!AppState.gasEndpoint) return Promise.reject(new Error('No Endpoint'));
+      const isReadOnlyAction = (
+        action === 'GET_INITIAL_DATA' ||
+        action === 'PING' ||
+        action === 'SYNC_PULSE' ||
+        action.startsWith('GET_') ||
+        action === 'ADMIN_GET_LOGS' ||
+        action === 'ADMIN_LOGIN'
+      );
 
-      // Deduplicate read-only idempotent requests like GET_INITIAL_DATA & PING to prevent GAS concurrency choke
-      if ((action === 'GET_INITIAL_DATA' || action === 'PING') && _inFlightGasRequests[action]) {
+      // Deduplicate read-only idempotent requests like GET_INITIAL_DATA, PING & SYNC_PULSE
+      if ((action === 'GET_INITIAL_DATA' || action === 'PING' || action === 'SYNC_PULSE') && _inFlightGasRequests[action]) {
         return _inFlightGasRequests[action];
       }
 
@@ -16727,33 +17266,49 @@ function renderA4EvalReportHtmlClient(d) {
         if (text.includes('ไม่พบฟังก์ชันของสคริปต์: doPost')) {
           throw new Error('Google Apps Script ยังไม่ได้ Deploy ฟังก์ชัน doPost (กรุณา Deploy New Version ใน Apps Script)');
         }
+        let parsed;
         try {
-          return JSON.parse(text);
+          parsed = JSON.parse(text);
         } catch (e) {
           throw new Error('การตอบกลับจาก Google Apps Script ไม่ถูกต้อง: ' + text.substring(0, 120));
         }
+        if (parsed && parsed.status === 'SUCCESS') {
+          if (typeof parsed.syncRev === 'number' && parsed.syncRev > (AppState.syncRev || 0)) {
+            AppState.syncRev = parsed.syncRev;
+          }
+          if (parsed.version && typeof handleServerVersionCheck === 'function') {
+            handleServerVersionCheck(parsed.version, 'Apps Script');
+          }
+          if (!isReadOnlyAction) {
+            AppState.lastSyncError = '';
+            AppState.lastSyncTime = new Date();
+            updateSyncStatusUI('synced');
+          }
+        }
+        return parsed;
       }).catch(err => {
         if (timeoutId) clearTimeout(timeoutId);
-        if (err && err.name === 'AbortError') {
-          throw new Error('การเชื่อมต่อ Google Apps Script ใช้เวลานานเกินกำหนด (Timeout 35 วินาที)');
+        const finalErr = (err && err.name === 'AbortError')
+          ? new Error('การเชื่อมต่อ Google Apps Script ใช้เวลานานเกินกำหนด (Timeout 35 วินาที)')
+          : err;
+        if (!isReadOnlyAction && !(opts && opts.skipOutbox) && typeof enqueueSyncOutbox === 'function') {
+          enqueueSyncOutbox(action, payload, finalErr ? finalErr.message : 'Network error');
         }
-        throw err;
+        throw finalErr;
       }).finally(() => {
-        if (action === 'GET_INITIAL_DATA' || action === 'PING') {
+        if (action === 'GET_INITIAL_DATA' || action === 'PING' || action === 'SYNC_PULSE') {
           delete _inFlightGasRequests[action];
         }
       });
 
-      if (action === 'GET_INITIAL_DATA' || action === 'PING') {
+      if (action === 'GET_INITIAL_DATA' || action === 'PING' || action === 'SYNC_PULSE') {
         _inFlightGasRequests[action] = p;
       }
 
       return p;
     }
 
-    
-    
-    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.69) -------------------
+    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.70) -------------------
 
     function cleanThaiNameBackend(name) {
       if (!name) return '';
@@ -16796,7 +17351,7 @@ function renderA4EvalReportHtmlClient(d) {
 
 
     // =========================================================================
-    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.69)
+    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.70)
     // =========================================================================
 
     let currentSalesImpactEventId = 'EVT-20261116-5111';
@@ -16810,7 +17365,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     
     // -------------------------------------------------------------------------
-    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.69)
+    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.70)
     // -------------------------------------------------------------------------
     let activePreRegStudioEventId = null;
 
@@ -18065,7 +18620,7 @@ function openLandingRsvpModal() {
 
 
     // ========================================================
-    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.69)
+    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.70)
     // ========================================================
     let currentRegEventId = null;
     
@@ -18105,80 +18660,99 @@ function openLandingRsvpModal() {
       loadRegEventData(eventId);
     }
 
-        function loadRegEventData(eventId) {
+    function loadRegEventData(eventId) {
       if (!eventId) return;
-      const req = AppState.requests.find(r => r.eventId === eventId);
-      
-      // Update Standee Preview Info
+      currentRegEventId = eventId;
+      const req = (AppState.requests || []).find(r => r.eventId === eventId);
+
+      // Update Standee Preview Info & Target Event Banner immediately
       const stTopic = document.getElementById('standeeEventTopic');
       const stMeta = document.getElementById('standeeEventMeta');
-      if (stTopic) stTopic.innerText = req?.courseTopic || '-';
-      if (stMeta) stMeta.innerText = `${req?.schoolName || '-'} • ${req?.eventDate || '-'}`;
+      if (stTopic) stTopic.innerText = (req && req.courseTopic) || '-';
+      if (stMeta) stMeta.innerText = ((req && req.schoolName) || '-') + ' • ' + ((req && req.eventDate) || '-');
+
+      // Reset import mode touch flag so it auto-picks smart mode for the newly selected event
+      const modeSel = document.getElementById('regImportModeSelect');
+      if (modeSel) delete modeSel.dataset.userTouched;
 
       // Generate Standee QR
       generateOnsiteQrStandee(eventId);
 
-      // Load Cached Attendees (Multi-machine instant default protection)
+      // Load Strictly Isolated Cached Attendees for THIS eventId ONLY
       const localStoreKey = 'twp_onsite_attendees_' + eventId;
       currentRegAttendees = getInitialAttendeesForEvent(eventId);
+      renderUploadedExcelFileInfo(eventId);
       updateRegKpis();
       filterAttendeeTable();
 
       const timeNow = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-      updateOnsiteSyncBadge(`พร้อมทำงาน • ข้อมูลในเครื่อง (${currentRegAttendees.length} คน • ${timeNow})`, 'synced');
+      updateOnsiteSyncBadge('พร้อมทำงาน • โครงการ ' + eventId + ' (' + currentRegAttendees.length + ' คน • ' + timeNow + ')', 'synced');
 
-      // Fetch Latest from Backend with robust multi-machine unpacking
+      // Fetch Strictly Scoped Registrations & Uploaded File History for THIS eventId ONLY
       if (AppState.gasEndpoint) {
-        updateOnsiteSyncBadge('กำลังตรวจสอบและซิงค์ข้อมูลสดจาก Google Sheets...', 'syncing');
-        postToBackend('GET_EVENT_REGISTRATIONS', { eventId: '' })
+        const requestedEventId = String(eventId).trim();
+        updateOnsiteSyncBadge('กำลังดึงรายชื่อโครงการ ' + requestedEventId + ' จาก Google Sheets...', 'syncing');
+        postToBackend('GET_EVENT_REGISTRATIONS', { eventId: requestedEventId })
           .then(res => {
+            // Ignore stale response if user already switched to another event dropdown!
+            if (String(currentRegEventId || '').trim().toUpperCase() !== requestedEventId.toUpperCase()) return;
+
             let cloudList = [];
+            let uploadedFiles = null;
             if (res && res.status === 'SUCCESS' && res.data) {
-              if (Array.isArray(res.data.registrations) && res.data.registrations.length > 0) {
+              if (Array.isArray(res.data.registrations)) {
                 cloudList = res.data.registrations;
-              } else if (Array.isArray(res.data) && res.data.length > 0) {
+              } else if (Array.isArray(res.data)) {
                 cloudList = res.data;
               }
+              if (Array.isArray(res.data.uploadedFiles)) {
+                uploadedFiles = res.data.uploadedFiles;
+              }
             }
+
+            if (uploadedFiles !== null) {
+              if (!AppState.rosterFilesByEvent) AppState.rosterFilesByEvent = {};
+              AppState.rosterFilesByEvent[requestedEventId] = uploadedFiles;
+              try {
+                localStorage.setItem('twp_roster_files_' + requestedEventId, JSON.stringify(uploadedFiles));
+              } catch (e) { console.warn('roster files save warning:', e); }
+            }
+
             const syncTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-            if (cloudList.length > 0) {
-              // Strictly isolate registrations for this specific eventId and all legitimate Walk-ins
-              const targetEid = String(eventId || '').trim().toUpperCase();
-              const eventCloudRecords = cloudList.filter(item => {
-                if (!item) return false;
-                const itemEid = String(item.eventId || '').trim().toUpperCase();
-                const isW = isWalkInAttendee(item);
-                return itemEid === targetEid || !itemEid || itemEid === 'GENERAL' || (targetEid.includes('5111') && itemEid.includes('5111')) || isW;
-              });
+            const targetEid = requestedEventId.toUpperCase();
+            const is5111 = (targetEid === 'EVT-20261116-5111' || targetEid.includes('5111'));
 
-              // Merge with local current attendees and deduplicate
-              const combined = [...(currentRegAttendees || []), ...eventCloudRecords];
-              currentRegAttendees = normalizeAndDeduplicateAttendees(combined, eventId);
+            // STRICT Event Isolation: NEVER pull walk-ins or rows from other events!
+            const eventCloudRecords = cloudList.filter(item => {
+              if (!item) return false;
+              const itemEid = String(item.eventId || '').trim().toUpperCase();
+              if (is5111) return itemEid === targetEid || itemEid.includes('5111');
+              return itemEid === targetEid;
+            });
 
-              localStorage.setItem(localStoreKey, JSON.stringify(currentRegAttendees));
-              updateRegKpis();
-              filterAttendeeTable();
-              const walkinsCount = currentRegAttendees.filter(isWalkInAttendee).length;
-              updateOnsiteSyncBadge(`✓ ซิงค์กับ Google Sheets สำเร็จ (${currentRegAttendees.length} คน • Walk-in ${walkinsCount} คน • ${syncTime})`, 'synced');
+            if (eventCloudRecords.length > 0) {
+              currentRegAttendees = normalizeAndDeduplicateAttendees(eventCloudRecords, requestedEventId);
+            } else if (is5111) {
+              currentRegAttendees = normalizeAndDeduplicateAttendees(currentRegAttendees, requestedEventId);
             } else {
-              currentRegAttendees = normalizeAndDeduplicateAttendees(currentRegAttendees, eventId);
-              localStorage.setItem(localStoreKey, JSON.stringify(currentRegAttendees));
-              updateRegKpis();
-              filterAttendeeTable();
-              const walkinsCount = currentRegAttendees.filter(isWalkInAttendee).length;
-              updateOnsiteSyncBadge(`✓ ฐานข้อมูลกลางพร้อมใช้งาน (${currentRegAttendees.length} คน • Walk-in ${walkinsCount} คน • ${syncTime})`, 'synced');
+              // For non-5111 events: trust Google Sheets (keep only truly unsynced local rows of THIS event if cloud is empty)
+              const localSameEvent = (currentRegAttendees || []).filter(a => a && a._localUnsynced && String(a.eventId || '').trim().toUpperCase() === targetEid);
+              currentRegAttendees = normalizeAndDeduplicateAttendees(localSameEvent, requestedEventId);
             }
+
+            localStorage.setItem(localStoreKey, JSON.stringify(currentRegAttendees));
+            renderUploadedExcelFileInfo(requestedEventId);
+            updateRegKpis();
+            filterAttendeeTable();
+            const walkinsCount = currentRegAttendees.filter(isWalkInAttendee).length;
+            const filesCount = (uploadedFiles && uploadedFiles.length) || getUploadedFilesForEvent(requestedEventId).length;
+            updateOnsiteSyncBadge('✓ ซิงค์โครงการ ' + requestedEventId + ' แล้ว (' + currentRegAttendees.length + ' คน • ' + filesCount + ' ไฟล์ • Walk-in ' + walkinsCount + ' • ' + syncTime + ')', 'synced');
           })
           .catch(e => {
-            console.log('Offline registration loaded', e);
+            console.warn('Offline registration loaded:', e);
             const errTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-            updateOnsiteSyncBadge(`⚠️ โหมดออฟไลน์ (${currentRegAttendees.length} คน • ${errTime})`, 'warning');
+            updateOnsiteSyncBadge('⚠️ โหมดออฟไลน์ (' + currentRegAttendees.length + ' คน • ' + errTime + ')', 'warning');
           });
-      } else {
-        updateRegKpis();
-        filterAttendeeTable();
-        const offTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
-        updateOnsiteSyncBadge(`⚠️ โหมดออฟไลน์ (${currentRegAttendees.length} คน • ${offTime})`, 'warning');
       }
     }
 
@@ -18575,11 +19149,19 @@ function openLandingRsvpModal() {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
-      const eventId = currentRegEventId || (AppState.requests && AppState.requests[0]?.eventId);
+      const selectEl = document.getElementById('regEventSelect');
+      const eventId = (selectEl && selectEl.value) || currentRegEventId || (AppState.requests && AppState.requests[0] && AppState.requests[0].eventId);
       if (!eventId) {
         showAlert('กรุณาเลือกโครงการที่ต้องการนำเข้ารายชื่อก่อนครับ', 'warning');
+        event.target.value = '';
         return;
       }
+      currentRegEventId = eventId;
+
+      const modeSel = document.getElementById('regImportModeSelect');
+      const importMode = (modeSel && modeSel.value === 'REPLACE') ? 'REPLACE' : 'APPEND';
+      const batchId = 'BATCH-' + Date.now();
+      const fileSizeStr = (file.size / 1024).toFixed(1) + ' KB';
 
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -18595,11 +19177,11 @@ function openLandingRsvpModal() {
             return;
           }
 
+          const tsPrefix = Date.now().toString().slice(-6);
           const parsedAttendees = rawRows.map((r, idx) => {
             const extracted = extractAttendeeFromRow(r);
-
             return {
-              regId: 'REG-' + Date.now().toString().slice(-6) + '-' + (idx + 1),
+              regId: 'REG-' + tsPrefix + '-' + (idx + 1),
               eventId: eventId,
               prefix: extracted.prefix || extracted.prefixTh || extracted.prefixEn || '',
               prefixTh: extracted.prefix || extracted.prefixTh || '',
@@ -18608,53 +19190,102 @@ function openLandingRsvpModal() {
               nameEn: extracted.nameEn,
               fullNameEn: extracted.fullNameEn || ((extracted.prefixEn ? extracted.prefixEn + ' ' : '') + extracted.nameEn),
               school: extracted.school,
+              schoolName: extracted.school,
               province: extracted.province,
               email: extracted.email,
               phone: extracted.phone,
               checkinStatus: 'PENDING',
               checkinTime: '',
-              regType: 'PRE'
+              regType: 'PRE',
+              sourceFile: file.name,
+              batchId: batchId
             };
-          }).filter(a => a.nameTh);
+          }).filter(a => a.nameTh && a.nameTh !== '-');
 
           if (parsedAttendees.length === 0) {
             showAlert('ไม่พบแถวที่มีชื่อ-นามสกุลในไฟล์ กรุณาตรวจสอบว่ามีคอลัมน์ชื่อ-นามสกุล', 'warning');
             return;
           }
 
-          // Smart Replace pre-registrations for this event to prevent duplicate accumulation
-          const walkins = (currentRegAttendees || []).filter(a => a.regType === 'WALKIN');
-          currentRegAttendees = [...parsedAttendees, ...walkins];
-          localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(currentRegAttendees));
-
-          // Post to backend (Support both participants and attendees keys)
-          if (AppState.gasEndpoint) {
-            postToBackend('IMPORT_REGISTRATIONS', {
-              eventId: eventId,
-              participants: parsedAttendees,
-              attendees: parsedAttendees
-            }).then(res => {
-              console.log('Import saved on Google Sheets successfully:', res);
-            }).catch(e => console.log('Offline imported'));
+          // Strict per-event merge according to APPEND vs REPLACE mode
+          const targetUpper = String(eventId).trim().toUpperCase();
+          const currentSameEvent = (currentRegAttendees || []).filter(a => String(a.eventId || '').trim().toUpperCase() === targetUpper);
+          if (importMode === 'APPEND') {
+            currentRegAttendees = normalizeAndDeduplicateAttendees([...currentSameEvent, ...parsedAttendees], eventId);
+          } else {
+            const keptProtected = currentSameEvent.filter(a => isWalkInAttendee(a) || a.checkinStatus === 'CHECKED_IN');
+            currentRegAttendees = normalizeAndDeduplicateAttendees([...keptProtected, ...parsedAttendees], eventId);
           }
 
-          // Record last uploaded Excel metadata
-          const lastExcelMeta = {
+          localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(currentRegAttendees));
+
+          // Update per-event multi-file metadata immediately (optimistic UI)
+          const prevFiles = importMode === 'APPEND' ? getUploadedFilesForEvent(eventId) : [];
+          const newFileEntry = {
+            batchId: batchId,
+            eventId: eventId,
             fileName: file.name,
-            fileSize: (file.size / 1024).toFixed(1) + ' KB',
+            fileSize: fileSizeStr,
+            rowCount: parsedAttendees.length,
+            importMode: importMode,
+            uploadedBy: AppState.operatorName || 'เจ้าหน้าที่',
+            uploadedAt: new Date().toISOString(),
+            status: 'ACTIVE'
+          };
+          const updatedFiles = [newFileEntry, ...prevFiles];
+          if (!AppState.rosterFilesByEvent) AppState.rosterFilesByEvent = {};
+          AppState.rosterFilesByEvent[eventId] = updatedFiles;
+          localStorage.setItem('twp_roster_files_' + eventId, JSON.stringify(updatedFiles));
+          localStorage.setItem('twp_last_excel_' + eventId, JSON.stringify({
+            fileName: file.name,
+            fileSize: fileSizeStr,
             time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.',
             count: parsedAttendees.length,
             eventId: eventId,
+            batchId: batchId,
             attendeeRegIds: parsedAttendees.map(a => a.regId)
-          };
-          localStorage.setItem('twp_last_excel_' + eventId, JSON.stringify(lastExcelMeta));
-          renderUploadedExcelFileInfo(eventId);
+          }));
 
-          showAlert(`นำเข้ารายชื่อจาก "${file.name}" สำเร็จ ${parsedAttendees.length} ท่าน`, 'success');
+          renderUploadedExcelFileInfo(eventId);
           updateRegKpis();
           filterAttendeeTable();
           updateLandingRegCard();
-        } catch(err) {
+
+          // Sync to Google Sheets with real confirmation (never silently swallow failure!)
+          if (AppState.gasEndpoint) {
+            updateOnsiteSyncBadge('กำลังบันทึกรายชื่อ "' + file.name + '" เข้าโครงการ ' + eventId + ' บน Google Sheets...', 'syncing');
+            postToBackend('IMPORT_REGISTRATIONS', {
+              eventId: eventId,
+              mode: importMode,
+              fileName: file.name,
+              fileSize: fileSizeStr,
+              batchId: batchId,
+              operatorName: AppState.operatorName || 'เจ้าหน้าที่',
+              participants: parsedAttendees,
+              attendees: parsedAttendees
+            }).then(res => {
+              if (res && res.status === 'SUCCESS' && res.data) {
+                if (Array.isArray(res.data.uploadedFiles)) {
+                  AppState.rosterFilesByEvent[eventId] = res.data.uploadedFiles;
+                  localStorage.setItem('twp_roster_files_' + eventId, JSON.stringify(res.data.uploadedFiles));
+                  renderUploadedExcelFileInfo(eventId);
+                }
+                const skipMsg = res.data.skippedDuplicateCount > 0 ? (' (ตัดชื่อซ้ำ ' + res.data.skippedDuplicateCount + ' ท่าน)') : '';
+                const revMsg = res.syncRev ? (' • Rev #' + res.syncRev) : '';
+                updateOnsiteSyncBadge('✓ บันทึก "' + file.name + '" ลง Google Sheets แล้ว (' + (res.data.totalEventCount || currentRegAttendees.length) + ' คน' + revMsg + ')', 'synced');
+                showAlert('✅ นำเข้า "' + file.name + '" เข้าโครงการ ' + eventId + ' สำเร็จ ' + (res.data.importedCount || parsedAttendees.length) + ' ท่าน' + skipMsg + ' (ยืนยันลง Google Sheets แล้ว)', 'success');
+              } else {
+                throw new Error((res && res.message) || 'Google Sheets ปฏิเสธการบันทึก');
+              }
+            }).catch(err => {
+              console.error('IMPORT_REGISTRATIONS cloud error:', err);
+              updateOnsiteSyncBadge('⚠️ บันทึกในเครื่องแล้ว แต่ส่งคลาวด์ไม่สำเร็จ (เก็บลงคิวส่งซ้ำ)', 'warning');
+              showAlert('⚠️ นำเข้าในเครื่องแล้ว แต่ส่งขึ้น Google Sheets ไม่สำเร็จ: ' + err.message + ' (ระบบเก็บเข้าคิวส่งซ้ำอัตโนมัติ)', 'warning');
+            });
+          } else {
+            showAlert('นำเข้ารายชื่อจาก "' + file.name + '" สำเร็จ ' + parsedAttendees.length + ' ท่าน (โหมดออฟไลน์)', 'success');
+          }
+        } catch (err) {
           console.error(err);
           showAlert('เกิดข้อผิดพลาดในการอ่านไฟล์ Excel: ' + err.message, 'error');
         } finally {
@@ -18663,9 +19294,9 @@ function openLandingRsvpModal() {
       };
       reader.readAsArrayBuffer(file);
     }
-    
+
     // ============================================================================
-    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.69)
+    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.70)
     // ============================================================================
     function toggleSchoolReliabilityList() {
       const container = document.getElementById('containerSchoolReliabilityList');
@@ -20517,7 +21148,7 @@ function updateRegKpis() {
           <div>
             <div class="flex items-center space-x-2">
               <h3 class="font-bold text-slate-900 text-lg">ประวัติและการปรับปรุงระบบเวอร์ชัน (Release Notes)</h3>
-              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.69 Current</span>
+              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.70 Current</span>
             </div>
             <p class="text-xs text-slate-500">บันทึกประวัติการปรับปรุงสถาปัตยกรรมและฟังก์ชันการทำงานอย่างละเอียด</p>
           </div>
@@ -20530,11 +21161,11 @@ function updateRegKpis() {
       <!-- Release Timeline List -->
       <div class="space-y-4">
         
-        <!-- v1.22.69 (Current Major Release) -->
+        <!-- v1.22.70 (Current Major Release) -->
         <div class="p-5 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 border-2 border-emerald-400 rounded-3xl space-y-3 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.69</span>
+              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.70</span>
               <span class="font-bold text-slate-900 text-sm">Annual Principle Plans Cloud Sync & Top Team A Ledger</span>
             </div>
             <span class="text-[11px] text-emerald-700 font-bold font-mono">2026-11-16 &bull; Current Release</span>
@@ -20547,11 +21178,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.69 -->
+        <!-- v1.22.70 -->
         <div class="p-5 bg-gradient-to-br from-slate-50 via-white to-slate-100/70 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.69</span>
+              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.70</span>
               <span class="font-bold text-slate-900 text-sm">Landing Page Login Gate, Release Notes Popup & Attendee Individual Edit/Delete</span>
             </div>
             <span class="text-[11px] text-slate-500 font-bold font-mono">2026-11-14</span>
@@ -20565,11 +21196,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.69 (Major Milestone) -->
+        <!-- v1.22.70 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-blue-50 via-white to-indigo-50/70 border-2 border-blue-300 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.69</span>
+              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.70</span>
               <span class="font-bold text-slate-900 text-sm">แท่น QR กะทัดรัด (Compact Responsive), มาตรฐานคลังไฟล์ Google Drive & ยกระดับการปิด Modal</span>
             </div>
             <span class="text-[11px] text-blue-700 font-bold font-mono">2026-11-11 &bull; Latest Release</span>
@@ -20582,11 +21213,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.69 (Major Milestone) -->
+        <!-- v1.22.70 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/60 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.69</span>
+              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.70</span>
               <span class="font-bold text-slate-900 text-sm">ระบบประเมิน 2 ขั้นตอน (Evaluation-First), รวมศูนย์ QR Code & Smart Expense Engine</span>
             </div>
             <span class="text-[11px] text-slate-400 font-mono">2026-11-11</span>
@@ -20724,7 +21355,7 @@ function updateRegKpis() {
 
 
 
-<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.69) -->
+<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.70) -->
   <div id="auditRevisionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -20784,7 +21415,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: What's New Release Notes (v1.22.69) -->
+  <!-- Modal: What's New Release Notes (v1.22.70) -->
   <div id="whatsNewModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -20799,10 +21430,10 @@ function updateRegKpis() {
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Release Note</span>
               <span class="text-xs text-slate-300">อัปเดตระบบเวอร์ชัน 1.22.32</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.69</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.70</h2>
             <div class="bg-gradient-to-r from-amber-500/20 to-blue-500/20 border border-amber-400/40 rounded-2xl p-4 text-xs space-y-2 mb-3">
               <div class="flex items-center gap-2">
-                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.69</span>
+                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.70</span>
                 <span class="text-white font-bold">สตูดิโอดิจิทัลลายเซ็น E-Cer & คลังกลาง (Vault) สำหรับทีม B</span>
               </div>
               <ul class="list-disc list-inside text-slate-200 space-y-1 text-[11px] leading-relaxed">
@@ -20824,7 +21455,7 @@ function updateRegKpis() {
       <div class="p-6 overflow-y-auto custom-scrollbar space-y-3.5 text-xs">
         <div class="p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-2xl space-y-2 mb-3 shadow-xs">
           <div class="flex items-center space-x-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.69</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.70</span>
             <span class="font-bold text-slate-900 text-xs sm:text-sm">ซิงค์โครงการอนุมัติหลักการประจำปี (Annual Plans) ตรงจาก Google Sheets เข้าสู่ระบบแบบอัตโนมัติ</span>
           </div>
           <p class="text-slate-700 leading-relaxed font-medium">
@@ -20834,7 +21465,7 @@ function updateRegKpis() {
           </p>
         </div>
         <p class="text-slate-600 font-medium leading-relaxed">
-          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.69)</strong>:
+          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.70)</strong>:
         </p>
 
         <!-- Feature 1 -->
@@ -20929,7 +21560,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.69) -->
+  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.70) -->
   <div id="teamAccountsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -21065,7 +21696,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Edit Individual Attendee (v1.22.69) -->
+  <!-- Modal: Edit Individual Attendee (v1.22.70) -->
   <div id="editAttendeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -21127,7 +21758,7 @@ function updateRegKpis() {
 
   
   <!-- ======================================================== -->
-  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.69)   -->
+  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.70)   -->
   <!-- ======================================================== -->
   <div id="preRegStudioModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-purple-300 overflow-hidden">
@@ -21255,7 +21886,7 @@ function updateRegKpis() {
 
     </div>
   </div>
-<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.69) -->
+<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.70) -->
   <div id="fy2569TuExcelImportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -21307,7 +21938,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.69) -->
+  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.70) -->
   <div id="tuExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-blue-500/30 shrink-0">
@@ -21352,7 +21983,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.69) -->
+  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.70) -->
   <div id="salesExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       

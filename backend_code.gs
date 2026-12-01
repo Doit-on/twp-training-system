@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * EMS Enterprise - Training Center TWP
- * Version: v1.22.69 (Latest Production)
+ * Version: v1.22.70 (Latest Production)
  * Architecture: Google Apps Script Backend (Serverless) + Google Sheets Database
  * Security: Zero-Trust Data Isolation + Multi-Operator Stamping + Concurrency Lock
  * Features: Multi-Device Sync + Team QR Pairing + PPC Standard A4 Report Engine (PDF & Word .docx)
@@ -10,7 +10,7 @@
 
 const TWP_OFFICIAL_ROSTER_5111 = [{"regId":"REG-20261116-001","eventId":"EVT-20261116-5111","fileRowIndex":1,"prefix":"นาย","nameTh":"Bryan Ferry Doctor","prefixEn":"Mr.","nameEn":"Bryan Ferry Doctor","fullNameEn":"Mr. Bryan Ferry Doctor","school":"Pathum Thani Nanthamuni Bamrung School","province":"ปทุมธานี","phone":"0619041417","email":"bryanferry.doctor@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-002","eventId":"EVT-20261116-5111","fileRowIndex":2,"prefix":"นางสาว","nameTh":"Jeanric Bajao","prefixEn":"Ms.","nameEn":"Jeanric Bajao","fullNameEn":"Ms. Jeanric Bajao","school":"Wat Khian Khet School","province":"ปทุมธานี","phone":"0618368171","email":"jeanbajao614@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-003","eventId":"EVT-20261116-5111","fileRowIndex":3,"prefix":"นาย","nameTh":"Lordan Saura","prefixEn":"Mr.","nameEn":"Lordan Saura","fullNameEn":"Mr. Lordan Saura","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0991814507","email":"lordansaura2097@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-004","eventId":"EVT-20261116-5111","fileRowIndex":4,"prefix":"นาย","nameTh":"วิโรจน์ เอี่ยมยิ้ม","prefixEn":"Mr.","nameEn":"Wiroj Aiemyim","fullNameEn":"Mr. Wiroj Aiemyim","school":"โรงเรียนพูลเจริญวิทยาคม","province":"จังหวัดสมุทรปราการ","phone":"0656507785","email":"wiroj.a7@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-005","eventId":"EVT-20261116-5111","fileRowIndex":5,"prefix":"นางสาว","nameTh":"Lheanne Kaye E. Frugalidad","prefixEn":"Ms.","nameEn":"Lheanne Kaye E. Frugalidad","fullNameEn":"Ms. Lheanne Kaye E. Frugalidad","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0929506124","email":"lkfrugalidad@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-006","eventId":"EVT-20261116-5111","fileRowIndex":6,"prefix":"นาย","nameTh":"ศิรสิน ฟุ้งสกุล","prefixEn":"Mr.","nameEn":"Sirasin Fungsakul","fullNameEn":"Mr. Sirasin Fungsakul","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0973323993","email":"f.sirasin@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-007","eventId":"EVT-20261116-5111","fileRowIndex":7,"prefix":"นาย","nameTh":"ชนม์กระสินธ์ จรูญวัฒนไพบูลย์","prefixEn":"Mr.","nameEn":"Chonkrasin Jaroonwattanapaiboon","fullNameEn":"Mr. Chonkrasin Jaroonwattanapaiboon","school":"แอ๊ดเวนตีสเอกมัย","province":"กรุงเทพมหานคร","phone":"0877599961","email":"leng.chks@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-008","eventId":"EVT-20261116-5111","fileRowIndex":8,"prefix":"นาย","nameTh":"กิตติพัทธ์ สุขลิ้ม","prefixEn":"Mr.","nameEn":"Kittiphat Suklim","fullNameEn":"Mr. Kittiphat Suklim","school":"สารวิทยา","province":"กรุงเทพมหานคร","phone":"0946515446","email":"cb498521@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-009","eventId":"EVT-20261116-5111","fileRowIndex":9,"prefix":"นาย","nameTh":"วรกร กลิ่นเกิด","prefixEn":"Mr.","nameEn":"Worakorn Klinkerd","fullNameEn":"Mr. Worakorn Klinkerd","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0923783192","email":"whitetofukung@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-010","eventId":"EVT-20261116-5111","fileRowIndex":10,"prefix":"นาย","nameTh":"ศศิวงศ์ พงศ์วัชรปกรณ์","prefixEn":"Mr.","nameEn":"Sasiwong Pongwatcharapakorn","fullNameEn":"Mr. Sasiwong Pongwatcharapakorn","school":"โรงเรียนหอวัง","province":"กรุงเทพมหานคร","phone":"0865115591","email":"sasiwongpongwatcharapakorn@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-011","eventId":"EVT-20261116-5111","fileRowIndex":11,"prefix":"นางสาว","nameTh":"มนัสวี แก้วผลึก","prefixEn":"Miss","nameEn":"Manassawee  Kaewpluk","fullNameEn":"Miss Manassawee  Kaewpluk","school":"โรงเรียนมัธยมวัดหนองแขม","province":"กรุงเทพมหานคร","phone":"0839165491","email":"manassawee@nk.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-012","eventId":"EVT-20261116-5111","fileRowIndex":12,"prefix":"นาย","nameTh":"อมฤต จันทร์เกษร","prefixEn":"Mr.","nameEn":"Amarit Chankasorn","fullNameEn":"Mr. Amarit Chankasorn","school":"โรงเรียนสาธิตมหาวิทยาลัยรามคำแหง (ฝ่ายมัธยม)","province":"กรุงเทพมหานคร","phone":"0988245528","email":"amarit.c@ds.ru.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-013","eventId":"EVT-20261116-5111","fileRowIndex":13,"prefix":"นาย","nameTh":"ประเสริฐ  ปานเพชร","prefixEn":"Mr.","nameEn":"Prasert  Panpet","fullNameEn":"Mr. Prasert  Panpet","school":"โรงเรียนพระหฤทัยคอนแวนต์","province":"กรุงเทพมหานคร","phone":"0879752760","email":"prasert@shc.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-014","eventId":"EVT-20261116-5111","fileRowIndex":14,"prefix":"นางสาว","nameTh":"ณัฐชยา มุ่งมาตร์มิตร","prefixEn":"Miss","nameEn":"NATCHAYA MUNGMATMIT","fullNameEn":"Miss NATCHAYA MUNGMATMIT","school":"ทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0889516146","email":"natchaya.m@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-015","eventId":"EVT-20261116-5111","fileRowIndex":15,"prefix":"นางสาว","nameTh":"พิงพิชญ์ ไกรเกตุ","prefixEn":"Miss","nameEn":"Phingphit Kraiket","fullNameEn":"Miss Phingphit Kraiket","school":"โรงเรียนทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0902122139","email":"phingphit.k@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-016","eventId":"EVT-20261116-5111","fileRowIndex":16,"prefix":"นางสาว","nameTh":"ภักดิ์สุดา เจริญวงศ์","prefixEn":"Miss","nameEn":"Phaksuda  Charoenwong","fullNameEn":"Miss Phaksuda  Charoenwong","school":"โรงเรียนสีกัน (วัฒนานันท์อุปถัมภ์)","province":"กรุงเทพมหานคร","phone":"0912135331","email":"phaksuda.nanny@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-017","eventId":"EVT-20261116-5111","fileRowIndex":17,"prefix":"นางสาว","nameTh":"สกาว​ทิพย์​  ปาทา","prefixEn":"Miss","nameEn":"Sakaowtip​  Pata","fullNameEn":"Miss Sakaowtip​  Pata","school":"บดินทร​เดชา (สิงห์ สิงหเสนี)​๒​","province":"กรุงเทพมหานคร","phone":"0842323516","email":"sakaowtip@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-018","eventId":"EVT-20261116-5111","fileRowIndex":18,"prefix":"นางสาว","nameTh":"ปยุดา ภู่พงษ์","prefixEn":"Ms.","nameEn":"Payuda Phupong","fullNameEn":"Ms. Payuda Phupong","school":"โรงเรียนสตรีวัดมหาพฤฒาราม ในพระบรมราชินูปถัมภ์","province":"กรุงเทพมหานคร","phone":"0989194904","email":"payuda-pong@mps.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-019","eventId":"EVT-20261116-5111","fileRowIndex":19,"prefix":"นางสาว","nameTh":"พรรษประเวศ สัตตบุษย์วรกุล","prefixEn":"Miss","nameEn":"Passaprawes Sattabutworakul","fullNameEn":"Miss Passaprawes Sattabutworakul","school":"เตรียมอุดมศึกษา","province":"กรุงเทพมหานคร","phone":"0927414002","email":"passaprawes.sat@triamudom.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-020","eventId":"EVT-20261116-5111","fileRowIndex":20,"prefix":"นางสาว","nameTh":"วริศรา จำปา","prefixEn":"Ms.","nameEn":"WARISARA  CHAMPA","fullNameEn":"Ms. WARISARA  CHAMPA","school":"สาธิตมหาวิทยาลัยรามคำแหง","province":"กรุงเทพมหานคร","phone":"816490364","email":"berrismint@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-021","eventId":"EVT-20261116-5111","fileRowIndex":21,"prefix":"นาย","nameTh":"สุรชัย เกื้อนพกุล","prefixEn":"Mr.","nameEn":"Surachai Kuanopakul","fullNameEn":"Mr. Surachai Kuanopakul","school":"โรงเรียนธนบุรีวรเทพีพลารักษ์","province":"กรุงเทพมหานคร","phone":"0953924508","email":"popular8920@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-022","eventId":"EVT-20261116-5111","fileRowIndex":22,"prefix":"นางสาว","nameTh":"วิราณี โพธิพงศา","prefixEn":"Miss","nameEn":"Wiranee Potipongsa","fullNameEn":"Miss Wiranee Potipongsa","school":"สตรีวัดอัปสรสวรรค์","province":"กรุงเทพมหานคร","phone":"080 701 9724","email":"wiranee.po@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-023","eventId":"EVT-20261116-5111","fileRowIndex":23,"prefix":"นางสาว","nameTh":"กมลชนก ชื่นมนุษย์","prefixEn":"Ms.","nameEn":"Kamonchanok Chuenmanuse","fullNameEn":"Ms. Kamonchanok Chuenmanuse","school":"นวมินทราชินูทิศ บดินทรเดชา","province":"กรุงเทพมหานคร","phone":"0898523138","email":"kamonchanok@bodin3.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-024","eventId":"EVT-20261116-5111","fileRowIndex":24,"prefix":"นางสาว","nameTh":"ภัสนี มะรังศรี","prefixEn":"Miss","nameEn":"Pussanee Marungsri","fullNameEn":"Miss Pussanee Marungsri","school":"บดินทรเดชา (สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"0992170573","email":"pussanee@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-025","eventId":"EVT-20261116-5111","fileRowIndex":25,"prefix":"นาง","nameTh":"นางกิตติยา  ทัศนะสกุล","prefixEn":"Mrs.","nameEn":"Kittiya Tassanasakul","fullNameEn":"Mrs. Kittiya Tassanasakul","school":"รร บดินทรเดชา(สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"086-9797507","email":"kittiya3482@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-026","eventId":"EVT-20261116-5111","fileRowIndex":26,"prefix":"นาง","nameTh":"WILMA  LLANES","prefixEn":"Ms.","nameEn":"WILMA. LLANES","fullNameEn":"Ms. WILMA. LLANES","school":"WISUTTHIKASATTREE SCHOOL","province":"จังหวัดสมุทรปราการ","phone":"0929668504","email":"amwildoligaling@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-027","eventId":"EVT-20261116-5111","fileRowIndex":27,"prefix":"นาย","nameTh":"Fule, Rolf Saimon Becilles","prefixEn":"Mr.","nameEn":"Fule","fullNameEn":"Mr. Fule","school":"Watyaichaimongkol School","province":"Ayutthaya","phone":"0911557906","email":"fulerolfsaimon2012@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-028","eventId":"EVT-20261116-5111","fileRowIndex":28,"prefix":"นาง","nameTh":"โจ-แอนน์ จอย เจ. โดราโด","prefixEn":"Ms.","nameEn":"Jo-anne Joy J.  Dorado","fullNameEn":"Ms. Jo-anne Joy J.  Dorado","school":"Chetupon Commercial College","province":"Pracha Uthit , Bangkok thailand","phone":"094-597-3755","email":"joannejoydorado12@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-029","eventId":"EVT-20261116-5111","fileRowIndex":29,"prefix":"นาย","nameTh":"Roilo Barbacena","prefixEn":"Mr.","nameEn":"Roilo Barbacena","fullNameEn":"Mr. Roilo Barbacena","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0968843208","email":"barbacenaroilo21@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-030","eventId":"EVT-20261116-5111","fileRowIndex":30,"prefix":"นาง","nameTh":"AMIE G. JARA","prefixEn":"Mrs.","nameEn":"AMIE G. JARA","fullNameEn":"Mrs. AMIE G. JARA","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0984417992","email":"amiegjara@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-031","eventId":"EVT-20261116-5111","fileRowIndex":31,"prefix":"นาย","nameTh":"Froilan Japano","prefixEn":"Mr.","nameEn":"Froilan Japano","fullNameEn":"Mr. Froilan Japano","school":"Wat Khienkhet School","province":"ปทุมธานี","phone":"0652566261","email":"poohpoy@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-032","eventId":"EVT-20261116-5111","fileRowIndex":32,"prefix":"นางสาว","nameTh":"ณัฐธิดา วันแก้ว","prefixEn":"Miss","nameEn":"Nattida Wankaew","fullNameEn":"Miss Nattida Wankaew","school":"ปทุมธานีนันทมุนีบำรุง","province":"ปทุมธานี","phone":"0986291379","email":"mookklose88@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-033","eventId":"EVT-20261116-5111","fileRowIndex":33,"prefix":"นางสาว","nameTh":"มัสรินทร์ กิจพิทักษ์","prefixEn":"Ms.","nameEn":"Massarin Kitpitak","fullNameEn":"Ms. Massarin Kitpitak","school":"มัธยมสังคีตวิทยา กรุงเทพมหานคร","province":"ปทุมธานี","phone":"0979928950","email":"mkitpitak@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-034","eventId":"EVT-20261116-5111","fileRowIndex":34,"prefix":"นางสาว","nameTh":"ธีราวรรณ ถนอมไชย","prefixEn":"Miss","nameEn":"Teerawan Thanomchai","fullNameEn":"Miss Teerawan Thanomchai","school":"มัธยมสังคีตวิทยากรุงเทพมหานคร","province":"ปทุมธานี","phone":"0649588942","email":"teerawan999@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-035","eventId":"EVT-20261116-5111","fileRowIndex":35,"prefix":"นางสาว","nameTh":"วิลาศิณีย์ บัวประเสริฐ","prefixEn":"Miss","nameEn":"Wilasinee Buaprasert","fullNameEn":"Miss Wilasinee Buaprasert","school":"หอวัง ปทุมธานี","province":"ปทุมธานี","phone":"0851415634","email":"wilasinee.b@hwp.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-036","eventId":"EVT-20261116-5111","fileRowIndex":36,"prefix":"นาย","nameTh":"บริกิลโด","prefixEn":"Mr.","nameEn":"Allan Martin Brigildo","fullNameEn":"Mr. Allan Martin Brigildo","school":"Phanomsarakham Phanom Adun Withaya School","province":"Chacheongsao","phone":"0817728424","email":"sallanmartin@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-037","eventId":"EVT-20261116-5111","fileRowIndex":37,"prefix":"นาย","nameTh":"ภูดิศ อุ่นไธสง","prefixEn":"Mr.","nameEn":"Pudis Untaisong","fullNameEn":"Mr. Pudis Untaisong","school":"AUA Language Center","province":"กรุงเทพมหานคร","phone":"0814705894","email":"riwpoy01@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-038","eventId":"EVT-20261116-5111","fileRowIndex":38,"prefix":"นาย","nameTh":"Michael Armada Ranas","prefixEn":"Mr.","nameEn":"Michael Armada Ranas","fullNameEn":"Mr. Michael Armada Ranas","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0644269517","email":"r.michael@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-039","eventId":"EVT-20261116-5111","fileRowIndex":39,"prefix":"นาง","nameTh":"Joan Shamer Baltazar","prefixEn":"Mrs.","nameEn":"Joan Shamer Baltazar","fullNameEn":"Mrs. Joan Shamer Baltazar","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"092508426","email":"sw2joan@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-040","eventId":"EVT-20261116-5111","fileRowIndex":40,"prefix":"นาย","nameTh":"MARK YARE VERGARA","prefixEn":"Mr.","nameEn":"MARK YARE VERGARA","fullNameEn":"Mr. MARK YARE VERGARA","school":"BODIN DECHA SING SINGHASENI SCHOOL 4","province":"กรุงเทพมหานคร","phone":"0966609098","email":"vergaramark630@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-041","eventId":"EVT-20261116-5111","fileRowIndex":41,"prefix":"นางสาว","nameTh":"Lanelyn Madelozo Banter","prefixEn":"Mrs.","nameEn":"Lanelyn Madelozo Bantigue","fullNameEn":"Mrs. Lanelyn Madelozo Bantigue","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0982822812","email":"lanelyn.madelozo07@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-042","eventId":"EVT-20261116-5111","fileRowIndex":42,"prefix":"นาย","nameTh":"Alden Arnillo","prefixEn":"Mr.","nameEn":"Alden Arnillo","fullNameEn":"Mr. Alden Arnillo","school":"Suraosaikongdin School","province":"กรุงเทพมหานคร","phone":"0618609117","email":"arnilloa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-043","eventId":"EVT-20261116-5111","fileRowIndex":43,"prefix":"นาย","nameTh":"John Rey R. Bustillos","prefixEn":"Mr.","nameEn":"John Rey R. Bustillos","fullNameEn":"Mr. John Rey R. Bustillos","school":"Anuban Watparinayok","province":"กรุงเทพมหานคร","phone":"0981081029","email":"johnreybustillos1010@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-044","eventId":"EVT-20261116-5111","fileRowIndex":44,"prefix":"นาย","nameTh":"Mark John Escalante","prefixEn":"Mr.","nameEn":"Mark John Escalante","fullNameEn":"Mr. Mark John Escalante","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0994531421","email":"ehms.mark@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-045","eventId":"EVT-20261116-5111","fileRowIndex":45,"prefix":"นาย","nameTh":"โรซาลีโอ อเบลลาโนซา","prefixEn":"Mr.","nameEn":"Rosalio Abellanosa","fullNameEn":"Mr. Rosalio Abellanosa","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0947141786","email":"rosalioabellanosa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-046","eventId":"EVT-20261116-5111","fileRowIndex":46,"prefix":"นาย","nameTh":"Angelo B. Madelozo","prefixEn":"Mr.","nameEn":"Angelo B. Madelozo","fullNameEn":"Mr. Angelo B. Madelozo","school":"Nawamintharachinuthit Bodindecha School","province":"กรุงเทพมหานคร","phone":"0988203878","email":"angelomadelozo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-047","eventId":"EVT-20261116-5111","fileRowIndex":47,"prefix":"นางสาว","nameTh":"Vima Glenne Murcia","prefixEn":"Ms.","nameEn":"Vima Glenne Murcia","fullNameEn":"Ms. Vima Glenne Murcia","school":"Donmuang Chaturachinda School","province":"กรุงเทพมหานคร","phone":"0969240602","email":"murciavima@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-048","eventId":"EVT-20261116-5111","fileRowIndex":48,"prefix":"นาย","nameTh":"Anthony Bugto","prefixEn":"Mr.","nameEn":"Anthony Bugto","fullNameEn":"Mr. Anthony Bugto","school":"Sarasas Witaed Nimitmai","province":"กรุงเทพมหานคร","phone":"0816731929","email":"anthonybugto.teach@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-049","eventId":"EVT-20261116-5111","fileRowIndex":49,"prefix":"นาย","nameTh":"Aldy June Inocian. Bo-o","prefixEn":"Mr.","nameEn":"Aldy June Inocian. Bo-o","fullNameEn":"Mr. Aldy June Inocian. Bo-o","school":"Pan-Asia International School","province":"กรุงเทพมหานคร","phone":"0817106968","email":"aldyjuneinocian.boo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-050","eventId":"EVT-20261116-5111","fileRowIndex":50,"prefix":"นาง","nameTh":"Inggrid Lottuss O. Rojo","prefixEn":"Mrs.","nameEn":"Inggrid Lottuss O. Rojo","fullNameEn":"Mrs. Inggrid Lottuss O. Rojo","school":"Nonthaburi Witthayalai School","province":"Nonthaburi","phone":"0617167457","email":"inggridlottussrojo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-051","eventId":"EVT-20261116-5111","fileRowIndex":51,"prefix":"นาง","nameTh":"Opalyn Berco","prefixEn":"Mrs.","nameEn":"OPALYN BERCO","fullNameEn":"Mrs. OPALYN BERCO","school":"Hua Hin Vitthayalai School","province":"Prachuap Khirikhan","phone":"0972514450","email":"opalyn19@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"}];
 
-const SYSTEM_VERSION = 'v1.22.69';
+const SYSTEM_VERSION = 'v1.22.70';
 const DEFAULT_ADMIN_PASS = 'admin0000';
 // =============================================================================
 // MULTI-ACCOUNT GOOGLE SHEETS CONNECTIVITY (Cross-Account Shared Editor Access)
@@ -122,20 +122,41 @@ function handleUpdateOperationChecklist(payload) {
 
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
-  
+  const nowIso = new Date().toISOString();
+  const opName = operatorName || 'Team B';
+  let checklistSaved = false;
+
+  // Persist Operation Checklist JSON into Event_Requests Col 46 (Operation_Checklist_JSON) & Col 47 (Updated_At)
+  if (checklist && typeof checklist === 'object') {
+    const reqSheet = ss.getSheetByName('Event_Requests');
+    if (reqSheet && reqSheet.getLastRow() > 1) {
+      const targetEid = String(eventId).trim().toUpperCase();
+      const rows = reqSheet.getDataRange().getValues();
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0] || '').trim().toUpperCase() === targetEid) {
+          reqSheet.getRange(i + 1, 23).setValue(opName);
+          reqSheet.getRange(i + 1, 46).setValue(JSON.stringify(checklist));
+          reqSheet.getRange(i + 1, 47).setValue(nowIso);
+          checklistSaved = true;
+          break;
+        }
+      }
+    }
+  }
+
   // If incidentLog provided, append to Incident_Logs sheet
   if (incidentLog && incidentLog.details) {
     const incSheet = ss.getSheetByName('Incident_Logs');
     if (incSheet) {
       incSheet.appendRow([
-        'INC-' + Date.now(),
+        incidentLog.logId || ('INC-' + Date.now()),
         eventId,
-        new Date().toISOString(),
+        nowIso,
         incidentLog.category || 'GENERAL',
         incidentLog.severity || 'NORMAL',
         incidentLog.details || '',
         incidentLog.resolution || '',
-        operatorName || 'Team B'
+        opName
       ]);
     }
   }
@@ -143,12 +164,14 @@ function handleUpdateOperationChecklist(payload) {
   // Also log audit trail
   handleLogAuditTrail({
     eventId: eventId,
-    operatorName: operatorName || 'Team B',
-    actionType: 'UPDATE_CHECKLIST',
-    details: 'บันทึก Operation Checklist และอุปสรรคหน้างาน'
+    operatorName: opName,
+    actionType: incidentLog && incidentLog.details ? 'INCIDENT_REPORT' : 'UPDATE_CHECKLIST',
+    details: incidentLog && incidentLog.details
+      ? ('[' + (incidentLog.severity || 'NORMAL') + '] ' + incidentLog.details)
+      : 'บันทึก Operation Checklist 6 เสาหลัก (ลง Google Sheet แล้ว)'
   });
 
-  return { success: true };
+  return { success: true, eventId: eventId, checklistSaved: checklistSaved, updatedAt: nowIso };
 }
 
 
@@ -380,7 +403,8 @@ function doPost(e) {
     action === 'GET_EVENT_REGISTRATIONS' ||
     action === 'GET_PPC_REPORT_DATA' ||
     action === 'ADMIN_GET_LOGS' ||
-    action === 'GET_FY2569_TU_DATA'
+    action === 'GET_FY2569_TU_DATA' ||
+    action === 'SYNC_PULSE'
   );
 
   let lock = null;
@@ -551,11 +575,29 @@ function doPost(e) {
       case 'MIGRATE_EVENTS_TO_FY2569_TU':
         result = handleMigrateEventsToFy2569Tu(payload);
         break;
+      case 'SYNC_PULSE':
+        result = handleSyncPulse(payload);
+        break;
+      case 'CLEAR_EVENT_ROSTER_BATCH':
+        result = handleClearEventRosterBatch(payload);
+        break;
       default:
         throw new Error('ไม่พบ Action ที่ระบุ: ' + action);
     }
 
-    return createJsonResponse({ status: 'SUCCESS', data: result, version: SYSTEM_VERSION });
+    let syncMeta = null;
+    if (!isReadOnly && action !== 'ADMIN_LOGIN') {
+      syncMeta = bumpSyncRevision_(action, payload, result);
+    } else if (action === 'PING' || action === 'GET_INITIAL_DATA') {
+      syncMeta = getSyncState_();
+    }
+
+    const respObj = { status: 'SUCCESS', data: result, version: SYSTEM_VERSION };
+    if (syncMeta) {
+      respObj.syncRev = syncMeta.syncRev;
+      respObj.lastChange = syncMeta.lastChange;
+    }
+    return createJsonResponse(respObj);
   } catch (err) {
     return createJsonResponse({ status: 'ERROR', message: err.toString(), version: SYSTEM_VERSION });
   } finally {
@@ -574,12 +616,15 @@ function createJsonResponse(data) {
 
 function handlePing() {
   const ss = getSpreadsheet();
+  const syncState = getSyncState_();
   return {
     pong: true,
     serverTime: new Date().toISOString(),
     spreadsheetId: ss.getId(),
     spreadsheetName: ss.getName(),
-    version: SYSTEM_VERSION
+    version: SYSTEM_VERSION,
+    syncRev: syncState.syncRev,
+    lastChange: syncState.lastChange
   };
 }
 
@@ -741,6 +786,8 @@ function getInitialData() {
       speakerSignature: sigVal,
       speakers: r[41] ? (function() { try { return JSON.parse(r[41]); } catch(e) { return []; } })() : [],
       skipECert: (r[43] === 'YES' || r[43] === true || false),
+      operationChecklist: r[45] ? (function() { try { return JSON.parse(r[45]); } catch(e) { return {}; } })() : {},
+      updatedAt: r[46] ? String(r[46]) : (r[25] || r[24] || r[23] || r[1] || ''),
       rowIndex: i + 1
     });
   }
@@ -946,7 +993,12 @@ function getInitialData() {
       } catch(e) {
         return [];
       }
-    })()
+    })(),
+    rosterFilesByEvent: getActiveRosterFilesMap_(ss),
+    syncRev: getSyncState_().syncRev,
+    lastChange: getSyncState_().lastChange,
+    recentChanges: getSyncState_().recentChanges,
+    activeDevices: getActiveDevicesFromCache_()
   };
 }
 
@@ -1704,12 +1756,16 @@ function ensureRequiredSheets(ss) {
         'Actual_Budget', 'Created_By', 'Reviewed_By', 'Approved_By', 'Last_Modified_By',
         'Submitted_To_B_At', 'Reviewed_By_B_At', 'Approved_At', 'A4_PDF_Url',
         'Need_Accommodation', 'Room_Count', 'Need_Transportation', 'Transport_Details', 'A4_Docx_Url', 'Is_Out_Of_Plan', 'Out_Of_Plan_Reason', 'Annual_Plan_ID',
-        'Expected_Trainees', 'Actual_Trainees', 'Need_Catering', 'Need_Product_Media', 'Other_Support_Details', 'Speaker_Signature_Data', 'Speakers_JSON', 'Actual_Expenses_JSON', 'Skip_ECert', 'Approver_Signature_Data'
+        'Expected_Trainees', 'Actual_Trainees', 'Need_Catering', 'Need_Product_Media', 'Other_Support_Details', 'Speaker_Signature_Data', 'Speakers_JSON', 'Actual_Expenses_JSON', 'Skip_ECert', 'Approver_Signature_Data', 'Operation_Checklist_JSON', 'Updated_At'
       ]
     },
     {
       name: 'Onsite_Registrations',
-      headers: ['Reg_ID', 'Event_ID', 'Timestamp', 'Name_TH', 'Name_EN', 'School_Name', 'Email', 'Phone', 'Checkin_Status', 'Checkin_Time', 'Reg_Type']
+      headers: ['Reg_ID', 'Event_ID', 'Timestamp', 'Name_TH', 'Name_EN', 'School_Name', 'Email', 'Phone', 'Checkin_Status', 'Checkin_Time', 'Reg_Type', 'Source_File', 'Batch_ID']
+    },
+    {
+      name: 'Event_Roster_Files',
+      headers: ['Batch_ID', 'Event_ID', 'File_Name', 'File_Size', 'Row_Count', 'Import_Mode', 'Uploaded_By', 'Uploaded_At', 'Status']
     },
     {
       name: 'QR_Tokens',
@@ -2120,7 +2176,7 @@ function handleGetEventRegistrations(payload) {
 
       registrations.push({
         regId: String(r[0] || ''),
-        eventId: String(r[1] || eventId || 'EVT-20261116-5111'),
+        eventId: String(r[1] || eventId || ''),
         timestamp: String(r[2] || ''),
         nameTh: String(r[3] || ''),
         nameEn: String(r[4] || ''),
@@ -2130,12 +2186,14 @@ function handleGetEventRegistrations(payload) {
         checkinStatus: String(r[8] || 'PENDING'),
         checkinTime: String(r[9] || ''),
         regType: isWalkIn ? 'WALKIN' : String(r[10] || 'PRE_REGISTERED'),
+        sourceFile: String(r[11] || ''),
+        batchId: String(r[12] || ''),
         rowIndex: i + 1
       });
     }
   }
 
-    // Lookup event metadata from Event_Requests sheet (Correct sheet and column mapping)
+  // Lookup event metadata from Event_Requests sheet (Correct sheet and column mapping)
   let eventInfo = null;
   try {
     const reqSheet = ss.getSheetByName('Event_Requests');
@@ -2145,10 +2203,12 @@ function handleGetEventRegistrations(payload) {
         if (String(reqRows[j][0] || '').trim().toUpperCase() === eventId) {
           let parsedSpeakers = [];
           try {
-            if (reqRows[j][44]) {
-              parsedSpeakers = JSON.parse(reqRows[j][44]);
+            if (reqRows[j][41]) {
+              parsedSpeakers = JSON.parse(reqRows[j][41]);
             }
-          } catch(e) {}
+          } catch(e) {
+            Logger.log('Speakers JSON parse warning: ' + e.message);
+          }
 
           eventInfo = {
             eventId: reqRows[j][0],
@@ -2162,8 +2222,8 @@ function handleGetEventRegistrations(payload) {
             approvedBy: reqRows[j][21] || 'คุณนิพนธ์ ศรแก้ว',
             approvedRole: 'กรรมการผู้จัดการ',
             speakers: parsedSpeakers,
-            speakerSignature: reqRows[j][40] || reqRows[j][45] || '',
-            approvedSignature: reqRows[j][44] || reqRows[j][46] || ''
+            speakerSignature: reqRows[j][40] || '',
+            approvedSignature: reqRows[j][44] || ''
           };
           break;
         }
@@ -2173,8 +2233,12 @@ function handleGetEventRegistrations(payload) {
     Logger.log('Could not load eventInfo: ' + err.message);
   }
 
+  const uploadedFiles = eventId ? getEventRosterFiles_(ss, eventId) : [];
+
   return {
+    eventId: eventId,
     registrations: registrations,
+    uploadedFiles: uploadedFiles,
     stats: {
       total: registrations.length,
       checkedIn: checkedInCount,
@@ -2311,37 +2375,250 @@ function handleRegisterWalkin(payload) {
 }
 
 function handleBatchImportRegistrations(payload) {
-  const eventId = payload ? payload.eventId : '';
+  const rawEventId = payload ? String(payload.eventId || '').trim() : '';
+  if (!rawEventId) {
+    throw new Error('กรุณาระบุรหัสโครงการ (eventId) ให้ถูกต้องก่อนนำเข้ารายชื่อ');
+  }
+  const eventId = rawEventId;
+  const targetEidUpper = eventId.toUpperCase();
+  const mode = String((payload && payload.mode) || 'REPLACE').trim().toUpperCase();
+  const fileName = String((payload && payload.fileName) || 'รายการนำเข้า Excel').trim();
+  const fileSize = String((payload && payload.fileSize) || '').trim();
+  const uploadedBy = String((payload && payload.operatorName) || 'เจ้าหน้าที่').trim();
+  const batchId = String((payload && payload.batchId) || ('BATCH-' + Date.now())).trim();
+
+  if (payload && payload.clearOnly === true) {
+    return handleClearEventRosterBatch({
+      eventId: eventId,
+      batchId: payload.batchId || '',
+      operatorName: uploadedBy
+    });
+  }
+
   const participants = (payload && (payload.participants || payload.attendees)) || [];
-  if (!participants || !Array.isArray(participants) || participants.length === 0) {
-    throw new Error('ไม่พบข้อมูลรายชื่อสำหรับนำเข้า');
+  if (!Array.isArray(participants)) {
+    throw new Error('รูปแบบข้อมูลรายชื่อไม่ถูกต้อง');
+  }
+  if (participants.length === 0) {
+    return handleClearEventRosterBatch({ eventId: eventId, operatorName: uploadedBy });
   }
 
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Onsite_Registrations');
+  const fileSheet = ss.getSheetByName('Event_Roster_Files');
   const now = new Date().toISOString();
 
-  const rows = participants.map((p, idx) => [
-    'REG-' + Date.now().toString().slice(-5) + '-' + (idx + 1),
-    eventId || 'GENERAL',
-    now,
-    p.nameTh || p.name || '',
-    p.nameEn || '',
-    p.schoolName || p.school || '',
-    p.email || '',
-    p.phone || '',
-    'PENDING',
-    '',
-    'PRE_REGISTERED'
-  ]);
+  const existingValues = sheet.getDataRange().getValues();
+  const colCount = Math.max(13, existingValues[0] ? existingValues[0].length : 13);
+  const otherEventsRows = [];
+  const keptThisEventRows = [];
 
-  if (rows.length > 0) {
-    const startRow = sheet.getLastRow() + 1;
-    sheet.getRange(startRow, 1, rows.length, rows[0].length).setValues(rows);
+  function padRow13_(row) {
+    const copy = row.slice(0, colCount);
+    while (copy.length < 13) copy.push('');
+    return copy;
   }
 
-  return { success: true, importedCount: rows.length };
+  for (let i = 1; i < existingValues.length; i++) {
+    const r = existingValues[i];
+    const rowEid = String(r[1] || '').trim().toUpperCase();
+    if (rowEid !== targetEidUpper) {
+      otherEventsRows.push(padRow13_(r));
+      continue;
+    }
+    const status = String(r[8] || '').trim().toUpperCase();
+    const rType = String(r[10] || '').trim().toUpperCase();
+    const isWalkin = rType.includes('WALK') || String(r[0] || '').toUpperCase().includes('WALKIN');
+    const isCheckedIn = (status === 'CHECKED_IN');
+
+    if (mode === 'APPEND') {
+      keptThisEventRows.push(padRow13_(r));
+    } else {
+      // REPLACE mode: strictly replace ONLY PENDING PRE_REGISTERED rows of THIS event; keep CHECKED_IN and WALK_IN safe!
+      if (isWalkin || isCheckedIn) {
+        keptThisEventRows.push(padRow13_(r));
+      }
+    }
+  }
+
+  // Deduplicate incoming participants against kept rows of THIS event only
+  const existingNameKeys = {};
+  const existingPhoneKeys = {};
+  for (let k = 0; k < keptThisEventRows.length; k++) {
+    const kr = keptThisEventRows[k];
+    const nk = cleanThaiNameBackend(kr[3]);
+    const pk = cleanPhoneBackend(kr[7]);
+    if (nk) existingNameKeys[nk] = true;
+    if (pk && pk.length >= 9) existingPhoneKeys[pk] = true;
+  }
+
+  const newRows = [];
+  let skippedDuplicateCount = 0;
+  const tsPrefix = Date.now().toString().slice(-6);
+
+  for (let idx = 0; idx < participants.length; idx++) {
+    const p = participants[idx] || {};
+    const nameTh = String(p.nameTh || p.name || '').trim();
+    const nameEn = String(p.nameEn || '').trim();
+    if (!nameTh && !nameEn) continue;
+
+    const schoolName = String(p.schoolName || p.school || '').trim();
+    const email = String(p.email || '').trim();
+    const phone = String(p.phone || '').trim();
+    const nk = cleanThaiNameBackend(nameTh || nameEn);
+    const pk = cleanPhoneBackend(phone);
+
+    if ((nk && existingNameKeys[nk]) || (pk && pk.length >= 9 && existingPhoneKeys[pk])) {
+      skippedDuplicateCount++;
+      continue;
+    }
+    if (nk) existingNameKeys[nk] = true;
+    if (pk && pk.length >= 9) existingPhoneKeys[pk] = true;
+
+    const regId = String(p.regId || ('REG-' + tsPrefix + '-' + (idx + 1))).trim();
+    const pType = String(p.regType || 'PRE_REGISTERED').toUpperCase().includes('WALK') ? 'WALK_IN' : 'PRE_REGISTERED';
+    const pStatus = String(p.checkinStatus || 'PENDING').toUpperCase() === 'CHECKED_IN' ? 'CHECKED_IN' : 'PENDING';
+    const pTime = pStatus === 'CHECKED_IN' ? String(p.checkinTime || '') : '';
+
+    newRows.push([
+      regId,
+      eventId,
+      now,
+      nameTh || nameEn,
+      nameEn,
+      schoolName,
+      email,
+      phone,
+      pStatus,
+      pTime,
+      pType,
+      fileName,
+      batchId
+    ]);
+  }
+
+  // Write back cleanly with zero cross-event interference
+  const finalRows = otherEventsRows.concat(keptThisEventRows, newRows);
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.getRange(2, 1, lastRow - 1, Math.max(13, sheet.getLastColumn())).clearContent();
+  }
+  if (finalRows.length > 0) {
+    sheet.getRange(2, 1, finalRows.length, 13).setValues(finalRows);
+  }
+
+  // Update Event_Roster_Files ledger strictly for this eventId
+  if (fileSheet) {
+    if (mode === 'REPLACE' && fileSheet.getLastRow() > 1) {
+      const fRows = fileSheet.getDataRange().getValues();
+      for (let f = 1; f < fRows.length; f++) {
+        if (String(fRows[f][1] || '').trim().toUpperCase() === targetEidUpper && String(fRows[f][8] || '').trim().toUpperCase() === 'ACTIVE') {
+          fileSheet.getRange(f + 1, 9).setValue('REPLACED');
+        }
+      }
+    }
+    fileSheet.appendRow([
+      batchId,
+      eventId,
+      fileName,
+      fileSize,
+      newRows.length,
+      mode,
+      uploadedBy,
+      now,
+      'ACTIVE'
+    ]);
+  }
+
+  return {
+    success: true,
+    eventId: eventId,
+    batchId: batchId,
+    fileName: fileName,
+    mode: mode,
+    importedCount: newRows.length,
+    skippedDuplicateCount: skippedDuplicateCount,
+    totalEventCount: keptThisEventRows.length + newRows.length,
+    uploadedFiles: getEventRosterFiles_(ss, eventId)
+  };
+}
+
+function handleClearEventRosterBatch(payload) {
+  const eventId = payload ? String(payload.eventId || '').trim() : '';
+  if (!eventId) throw new Error('กรุณาระบุรหัสโครงการ (eventId)');
+  const targetEidUpper = eventId.toUpperCase();
+  const batchId = payload ? String(payload.batchId || '').trim() : '';
+  const includeCheckedIn = !!(payload && payload.includeCheckedIn);
+
+  const ss = getSpreadsheet();
+  ensureRequiredSheets(ss);
+  const sheet = ss.getSheetByName('Onsite_Registrations');
+  const fileSheet = ss.getSheetByName('Event_Roster_Files');
+
+  const existingValues = sheet.getDataRange().getValues();
+  const keptRows = [];
+  let removedCount = 0;
+  let remainingThisEvent = 0;
+
+  for (let i = 1; i < existingValues.length; i++) {
+    const r = existingValues[i].slice(0, 13);
+    while (r.length < 13) r.push('');
+    const rowEid = String(r[1] || '').trim().toUpperCase();
+
+    if (rowEid !== targetEidUpper) {
+      keptRows.push(r);
+      continue;
+    }
+
+    const rStatus = String(r[8] || '').trim().toUpperCase();
+    const rType = String(r[10] || '').trim().toUpperCase();
+    const rBatch = String(r[12] || '').trim();
+    const isWalkin = rType.includes('WALK') || String(r[0] || '').toUpperCase().includes('WALKIN');
+
+    let shouldRemove = false;
+    if (batchId) {
+      shouldRemove = (rBatch === batchId) && (includeCheckedIn || rStatus !== 'CHECKED_IN');
+    } else {
+      shouldRemove = !isWalkin && (includeCheckedIn || rStatus !== 'CHECKED_IN');
+    }
+
+    if (shouldRemove) {
+      removedCount++;
+    } else {
+      keptRows.push(r);
+      remainingThisEvent++;
+    }
+  }
+
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.getRange(2, 1, lastRow - 1, Math.max(13, sheet.getLastColumn())).clearContent();
+  }
+  if (keptRows.length > 0) {
+    sheet.getRange(2, 1, keptRows.length, 13).setValues(keptRows);
+  }
+
+  if (fileSheet && fileSheet.getLastRow() > 1) {
+    const fRows = fileSheet.getDataRange().getValues();
+    for (let f = 1; f < fRows.length; f++) {
+      const fEid = String(fRows[f][1] || '').trim().toUpperCase();
+      const fBatch = String(fRows[f][0] || '').trim();
+      const fStatus = String(fRows[f][8] || '').trim().toUpperCase();
+      if (fEid === targetEidUpper && fStatus === 'ACTIVE' && (!batchId || fBatch === batchId)) {
+        fileSheet.getRange(f + 1, 9).setValue('CANCELLED');
+      }
+    }
+  }
+
+  return {
+    success: true,
+    eventId: eventId,
+    batchId: batchId || 'ALL_PRE',
+    removedCount: removedCount,
+    remainingCount: remainingThisEvent,
+    uploadedFiles: getEventRosterFiles_(ss, eventId)
+  };
 }
 
 function handleUpdateTeamBAttendees(payload) {
@@ -3118,7 +3395,7 @@ function handlePurgeDemoTeamMembers(payload) {
 
 
 // ============================================================================
-// FY2569 TU TARGET PROJECTS, LEDGER SYNC & SAFE MIGRATION ENGINE (v1.22.69)
+// FY2569 TU TARGET PROJECTS, LEDGER SYNC & SAFE MIGRATION ENGINE (v1.22.70)
 // ============================================================================
 
 function normalizeSchoolKeyGas_(rawName) {
@@ -3535,3 +3812,242 @@ function migrateEventsToFy2569TuNow() {
   Logger.log(JSON.stringify(res, null, 2));
   return res;
 }
+
+// ============================================================================
+// REAL-TIME MULTI-DEVICE SYNC PULSE, REVISION GUARD & ROSTER FILES (v1.22.70)
+// ============================================================================
+
+function getSyncState_() {
+  const props = PropertiesService.getScriptProperties();
+  const rev = Number(props.getProperty('TWP_SYNC_REV') || '1') || 1;
+  let lastChange = null;
+  let recentChanges = [];
+  try {
+    const lcRaw = props.getProperty('TWP_LAST_CHANGE');
+    if (lcRaw) lastChange = JSON.parse(lcRaw);
+  } catch (e) {
+    Logger.log('getSyncState_ lastChange parse warning: ' + e.message);
+  }
+  try {
+    const rcRaw = props.getProperty('TWP_RECENT_CHANGES');
+    if (rcRaw) recentChanges = JSON.parse(rcRaw);
+  } catch (e) {
+    Logger.log('getSyncState_ recentChanges parse warning: ' + e.message);
+  }
+  return {
+    syncRev: rev,
+    lastChange: lastChange,
+    recentChanges: Array.isArray(recentChanges) ? recentChanges : []
+  };
+}
+
+function summarizeActionLabelTh_(action, payload, result) {
+  const eid = (payload && (payload.eventId || (payload.request && payload.request.eventId))) || (result && result.eventId) || '';
+  const suffix = eid ? (' (' + eid + ')') : '';
+  switch (action) {
+    case 'CREATE_REQUEST_A': return 'สร้าง/แก้ไขคำขอจัดอบรม' + suffix;
+    case 'TEAM_B_PICK_JOB': return 'ทีม B รับงานเข้าระบบ' + suffix;
+    case 'UPDATE_REVIEW_B': return 'ทีม B อัปเดตข้อมูลวิชาการ/วิทยากร' + suffix;
+    case 'SAVE_EXPENSES': return 'ทีม B บันทึกค่าใช้จ่ายจริง' + suffix;
+    case 'EXEC_DECISION': return 'ผู้บริหารอนุมัติ/สั่งการ' + suffix;
+    case 'UPDATE_OPERATION_CHECKLIST':
+      return (payload && payload.incidentLog && payload.incidentLog.details)
+        ? ('แจ้งอุปสรรคหน้างาน [' + (payload.incidentLog.severity || 'NORMAL') + ']' + suffix)
+        : ('อัปเดต Checklist 6 เสาหลัก' + suffix);
+    case 'IMPORT_REGISTRATIONS':
+      return 'นำเข้าไฟล์รายชื่อ "' + ((payload && payload.fileName) || 'Excel') + '"' + suffix;
+    case 'CLEAR_EVENT_ROSTER_BATCH': return 'ยกเลิกไฟล์/ล้างรายชื่อ' + suffix;
+    case 'CHECKIN_PARTICIPANT':
+    case 'CONFIRM_RSVP': return 'เช็กชื่อผู้เข้าอบรม' + suffix;
+    case 'REGISTER_WALKIN': return 'ลงทะเบียน Walk-in หน้างาน' + suffix;
+    case 'UPDATE_COURSE_TOPIC': return 'แก้ไขหัวข้ออบรม' + suffix;
+    case 'UPDATE_TEAM_B_ATTENDEES': return 'อัปเดตยอดผู้เข้าอบรม' + suffix;
+    case 'SAVE_FY2569_TU_DATA': return 'อัปเดตข้อมูลเป้าหมาย/ยอดขาย TU ปี 2569';
+    default: return action + suffix;
+  }
+}
+
+function bumpSyncRevision_(action, payload, result) {
+  const props = PropertiesService.getScriptProperties();
+  const nextRev = (Number(props.getProperty('TWP_SYNC_REV') || '1') || 1) + 1;
+  const actor = String(
+    (payload && (payload.operatorName || payload.updatedBy || payload.reviewedBy || payload.approvedBy || payload.createdBy || payload.saleName)) ||
+    'ผู้ใช้งานระบบ'
+  ).trim();
+  const eventId = String(
+    (payload && (payload.eventId || (payload.request && payload.request.eventId))) ||
+    (result && result.eventId) || ''
+  ).trim();
+  const severity = (payload && payload.incidentLog && payload.incidentLog.severity) ? String(payload.incidentLog.severity) : '';
+
+  const changeEntry = {
+    rev: nextRev,
+    action: action,
+    eventId: eventId,
+    actor: actor,
+    summary: summarizeActionLabelTh_(action, payload, result),
+    severity: severity,
+    timestamp: new Date().toISOString()
+  };
+
+  let recent = [];
+  try {
+    const raw = props.getProperty('TWP_RECENT_CHANGES');
+    if (raw) recent = JSON.parse(raw);
+  } catch (e) {
+    recent = [];
+  }
+  if (!Array.isArray(recent)) recent = [];
+  recent.unshift(changeEntry);
+  if (recent.length > 15) recent = recent.slice(0, 15);
+
+  props.setProperties({
+    TWP_SYNC_REV: String(nextRev),
+    TWP_LAST_CHANGE: JSON.stringify(changeEntry),
+    TWP_RECENT_CHANGES: JSON.stringify(recent)
+  });
+
+  return {
+    syncRev: nextRev,
+    lastChange: changeEntry,
+    recentChanges: recent
+  };
+}
+
+function getActiveDevicesFromCache_() {
+  const cache = CacheService.getScriptCache();
+  const nowMs = Date.now();
+  let map = {};
+  try {
+    const raw = cache.get('TWP_PRESENCE_MAP_V1');
+    if (raw) map = JSON.parse(raw);
+  } catch (e) {
+    map = {};
+  }
+  const active = [];
+  const keys = Object.keys(map || {});
+  for (let i = 0; i < keys.length; i++) {
+    const dev = map[keys[i]];
+    if (dev && dev.lastSeenMs && (nowMs - dev.lastSeenMs) <= 95000) {
+      active.push(dev);
+    }
+  }
+  active.sort(function(a, b) { return (b.lastSeenMs || 0) - (a.lastSeenMs || 0); });
+  return active;
+}
+
+function handleSyncPulse(payload) {
+  const p = payload || {};
+  const cache = CacheService.getScriptCache();
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+
+  let map = {};
+  try {
+    const raw = cache.get('TWP_PRESENCE_MAP_V1');
+    if (raw) map = JSON.parse(raw);
+  } catch (e) {
+    map = {};
+  }
+
+  // Prune stale devices (> 95 seconds inactive)
+  const cleanMap = {};
+  const keys = Object.keys(map || {});
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    if (map[k] && map[k].lastSeenMs && (nowMs - map[k].lastSeenMs) <= 95000) {
+      cleanMap[k] = map[k];
+    }
+  }
+
+  const clientId = String(p.clientId || '').trim();
+  if (clientId) {
+    cleanMap[clientId] = {
+      clientId: clientId,
+      operatorName: String(p.operatorName || 'ไม่ระบุชื่อ').trim(),
+      team: String(p.team || 'USER').trim(),
+      clientVersion: String(p.clientVersion || 'unknown').trim(),
+      activeTab: String(p.activeTab || '').trim(),
+      activeEventId: String(p.activeEventId || '').trim(),
+      lastSyncRev: Number(p.lastSyncRev) || 0,
+      pendingOutbox: Number(p.pendingOutbox) || 0,
+      lastError: String(p.lastError || '').slice(0, 160),
+      lastSeenIso: nowIso,
+      lastSeenMs: nowMs
+    };
+  }
+
+  try {
+    cache.put('TWP_PRESENCE_MAP_V1', JSON.stringify(cleanMap), 180);
+  } catch (e) {
+    Logger.log('Presence cache put warning: ' + e.message);
+  }
+
+  const activeDevices = Object.keys(cleanMap).map(function(k) { return cleanMap[k]; })
+    .sort(function(a, b) { return (b.lastSeenMs || 0) - (a.lastSeenMs || 0); });
+  const syncState = getSyncState_();
+
+  return {
+    serverVersion: SYSTEM_VERSION,
+    serverTime: nowIso,
+    syncRev: syncState.syncRev,
+    lastChange: syncState.lastChange,
+    recentChanges: syncState.recentChanges,
+    activeDevices: activeDevices,
+    activeDeviceCount: activeDevices.length
+  };
+}
+
+function getEventRosterFiles_(ss, eventId) {
+  const sheet = ss.getSheetByName('Event_Roster_Files');
+  if (!sheet || sheet.getLastRow() <= 1) return [];
+  const targetEid = String(eventId || '').trim().toUpperCase();
+  const rows = sheet.getDataRange().getValues();
+  const files = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const rowEid = String(r[1] || '').trim().toUpperCase();
+    const status = String(r[8] || '').trim().toUpperCase();
+    if (rowEid === targetEid && status === 'ACTIVE') {
+      files.push({
+        batchId: String(r[0] || ''),
+        eventId: String(r[1] || ''),
+        fileName: String(r[2] || ''),
+        fileSize: String(r[3] || ''),
+        rowCount: Number(r[4]) || 0,
+        importMode: String(r[5] || 'REPLACE'),
+        uploadedBy: String(r[6] || ''),
+        uploadedAt: r[7] ? String(r[7]) : '',
+        status: status
+      });
+    }
+  }
+  return files.reverse();
+}
+
+function getActiveRosterFilesMap_(ss) {
+  const sheet = ss.getSheetByName('Event_Roster_Files');
+  if (!sheet || sheet.getLastRow() <= 1) return {};
+  const rows = sheet.getDataRange().getValues();
+  const map = {};
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const eid = String(r[1] || '').trim();
+    const status = String(r[8] || '').trim().toUpperCase();
+    if (!eid || status !== 'ACTIVE') continue;
+    if (!map[eid]) map[eid] = [];
+    map[eid].unshift({
+      batchId: String(r[0] || ''),
+      eventId: eid,
+      fileName: String(r[2] || ''),
+      fileSize: String(r[3] || ''),
+      rowCount: Number(r[4]) || 0,
+      importMode: String(r[5] || 'REPLACE'),
+      uploadedBy: String(r[6] || ''),
+      uploadedAt: r[7] ? String(r[7]) : '',
+      status: status
+    });
+  }
+  return map;
+}
+
