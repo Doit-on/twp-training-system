@@ -214,7 +214,7 @@
         <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain shadow-sm border border-white/30">
         <div>
           <h1 id="headerMainTitle" class="text-sm sm:text-base font-bold leading-tight">แบบประเมินและรับวุฒิบัตร (e-Certificate)</h1>
-          <p class="text-[11px] text-blue-200">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด • THAI WATANA PANICH</p>
+          <p class="text-[11px] text-blue-200">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</p>
         </div>
       </div>
       <div class="flex items-center space-x-2">
@@ -230,7 +230,7 @@
         
         <div class="text-[11px] bg-blue-900/80 px-2.5 py-1 rounded-full border border-blue-400/30 hidden sm:flex items-center">
           <i class="fa-solid fa-award text-amber-300 mr-1.5"></i>
-          <span>v1.22.65</span>
+          <span>v1.22.73</span>
         </div>
       </div>
     </div>
@@ -275,13 +275,14 @@
       </div>
       
       <h2 id="dispCourseTitle" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-        Active Learning สู่สมรรถนะผู้เรียนด้วยสื่อนวัตกรรมดิจิทัล
+        กำลังดึงข้อมูลหลักสูตรจากระบบกลาง...
       </h2>
+      <div id="eventLookupStatusBar" class="hidden mt-1.5 text-[11px]"></div>
 
       <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-600">
         <div>
           <span class="text-slate-400 block text-[10px]">สถานศึกษา/หน่วยงาน:</span>
-          <strong id="dispSchoolName" class="text-slate-800 font-semibold">โรงเรียนเตรียมอุดมศึกษาพัฒนาการ</strong>
+          <strong id="dispSchoolName" class="text-slate-800 font-semibold">-</strong>
         </div>
         <div>
           <span class="text-slate-400 block text-[10px]">วิทยากรผู้บรรยาย:</span>
@@ -289,7 +290,7 @@
         </div>
         <div>
           <span class="text-slate-400 block text-[10px]">วันที่จัดกิจกรรม:</span>
-          <strong id="dispEventDate" class="text-slate-800 font-semibold">9 พฤศจิกายน 2569</strong>
+          <strong id="dispEventDate" class="text-slate-800 font-semibold">-</strong>
         </div>
       </div>
     </div>
@@ -493,7 +494,7 @@
         </div>
         <div>
           <h2 class="text-lg sm:text-xl font-black text-white">วุฒิบัตรอิเล็กทรอนิกส์ฉบับจริง (Official e-Certificate)</h2>
-          <p class="text-xs text-blue-200 mt-0.5">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด • THAI WATANA PANICH</p>
+          <p class="text-xs text-blue-200 mt-0.5">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</p>
         </div>
         <div class="bg-white/10 rounded-xl p-3 border border-white/20 text-xs max-w-lg mx-auto space-y-1">
           <div class="text-amber-300 font-bold text-sm sm:text-base" id="bannerParticipantNameTh">ผู้เข้าร่วมการอบรม</div>
@@ -615,9 +616,7 @@
               <div class="text-2xl font-black text-[#08539E] tracking-wide" style="font-family:'Sarabun',sans-serif;">
                 สำนักพิมพ์ไทยวัฒนาพานิช
               </div>
-              <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest font-serif" style="letter-spacing: 3px;">
-                THAI WATANA PANICH PUBLISHING HOUSE
-              </div>
+
 
               <!-- Title -->
               <div class="pt-2">
@@ -687,7 +686,7 @@
                 <div class="px-3 py-1.5 rounded-full bg-gradient-to-tr from-amber-50 via-yellow-50 to-amber-100 flex items-center justify-center border border-amber-300/80 shadow-2xs">
                   <img src="assets/logo.png?v=twpnex" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
                 </div>
-                <div class="text-[8.5px] font-semibold text-slate-400 tracking-wider">THAI WATANA PANICH</div>
+
               </div>
 
               <!-- Right Signatory: Executive Director with Digital Signature -->
@@ -817,7 +816,7 @@
 
   <!-- Footer -->
   <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-auto bg-white">
-    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.72 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
+    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.73 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
   </footer>
 
   <script>
@@ -951,7 +950,7 @@
       email: '',
       certId: '',
       skipECert: isNoCertParam,
-      courseTitle: 'Active Learning สู่สมรรถนะผู้เรียนด้วยสื่อนวัตกรรมดิจิทัล',
+      courseTitle: '',
       speakerName: '',
       speakers: [
         {
@@ -964,8 +963,8 @@
       executiveName: 'คุณอินทิรา บุนนาค',
       executiveRole: 'กรรมการผู้จัดการ',
       executiveSignature: null,
-      eventDate: '9 พฤศจิกายน 2569',
-      eventDateEn: 'November 9, 2026',
+      eventDate: '',
+      eventDateEn: '',
       resourceLink: 'https://drive.google.com/drive/u/0/folders/1GxHFu2kMPwtl7j3PvnD6wHRb_YwlQGqk'
     };
 
@@ -1304,19 +1303,139 @@
         }
       }
 
-      // Helper: Match event record by exact urlEventId FIRST, then token, then normalized ID
-      function matchEventRecord(r) {
-        if (!r) return false;
-        const recEvt = String(r.eventId || '').trim();
-        const recTok = String(r.token || '').trim();
-        if (urlEventId && recEvt && recEvt.toUpperCase() === urlEventId.toUpperCase()) return true;
-        if (surveyToken && (recEvt.toUpperCase() === surveyToken.toUpperCase() || recTok === surveyToken)) return true;
-        const nEvt = recEvt.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
-        const nUrlEvt = urlEventId.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
-        if (nUrlEvt && nEvt && nUrlEvt === nEvt) return true;
-        const nTok = surveyToken.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
-        return Boolean(nTok && nEvt && nTok.length >= 6 && (nTok.includes(nEvt) || nEvt.includes(nTok)));
+      // Strict 2-Pass Event Matcher: Pass 1 searches ENTIRE list for exact urlEventId FIRST (never hijacked by token!)
+      function findMatchingEventInList(list) {
+        if (!Array.isArray(list) || list.length === 0) return null;
+        if (urlEventId) {
+          const targetUp = urlEventId.toUpperCase();
+          const normUrl = urlEventId.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
+          const exactById = list.find(r => r && String(r.eventId || '').trim().toUpperCase() === targetUp);
+          if (exactById) return exactById;
+          const normById = list.find(r => r && String(r.eventId || '').replace(/[^0-9a-zA-Z]/g, '').toLowerCase() === normUrl);
+          if (normById) return normById;
+        }
+        if (surveyToken) {
+          const tokUp = surveyToken.toUpperCase();
+          const exactTok = list.find(r => r && (String(r.eventId || '').trim().toUpperCase() === tokUp || String(r.token || '').trim() === surveyToken));
+          if (exactTok) return exactTok;
+          const nTok = surveyToken.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
+          if (nTok.length >= 6) {
+            const fuzzy = list.find(r => {
+              if (!r) return false;
+              const nEvt = String(r.eventId || '').replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
+              return Boolean(nEvt && (nTok.includes(nEvt) || nEvt.includes(nTok)));
+            });
+            if (fuzzy) return fuzzy;
+          }
+        }
+        return null;
       }
+
+      function renderEventCardUI(statusMode, errDetail) {
+        const dt = document.getElementById('dispCourseTitle');
+        const ds = document.getElementById('dispSpeakerName');
+        const dsc = document.getElementById('dispSchoolName');
+        const dd = document.getElementById('dispEventDate');
+        const bar = document.getElementById('eventLookupStatusBar');
+
+        if (statusMode === 'loading') {
+          if (dt) dt.innerText = 'กำลังดึงข้อมูลหลักสูตรจากระบบกลาง...';
+          if (dd) dd.innerText = 'กำลังโหลด...';
+          if (bar) {
+            bar.className = 'mt-1.5 text-[11px] text-blue-600 font-semibold flex items-center gap-1.5';
+            bar.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังเชื่อมต่อฐานข้อมูลโครงการ' + (urlEventId ? (' (' + urlEventId + ')') : '') + '...</span>';
+          }
+          return;
+        }
+
+        if (dt) dt.innerText = currentParticipant.courseTitle || (urlEventId ? ('โครงการอบรม (' + urlEventId + ')') : 'โครงการพัฒนาศักยภาพครูและบุคลากรทางการศึกษา');
+        if (ds) ds.innerText = currentParticipant.speakerName || '-';
+        if (dsc) dsc.innerText = currentParticipant.school || '-';
+        if (dd) dd.innerText = currentParticipant.eventDate || '-';
+        const ps = document.getElementById('participantSchool');
+        if (ps && currentParticipant.school && !ps.value) ps.value = currentParticipant.school;
+        const driveBtn = document.getElementById('btnOpenUnlockedDrive');
+        if (driveBtn && currentParticipant.resourceLink) driveBtn.href = currentParticipant.resourceLink;
+
+        if (bar) {
+          if (statusMode === 'error' && !currentParticipant.courseTitle) {
+            bar.className = 'mt-1.5 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2';
+            bar.innerHTML = '<span><i class="fa-solid fa-wifi mr-1"></i>' + (errDetail || 'การเชื่อมต่อระบบกลางล่าช้า (ยังสามารถทำแบบประเมินได้ตามปกติ)') + '</span>' +
+              '<button type="button" onclick="window.__retrySurveyEventLookup && window.__retrySurveyEventLookup()" class="px-2.5 py-0.5 bg-amber-600 hover:bg-amber-700 text-white rounded-full text-[10px] font-bold cursor-pointer">โหลดข้อมูลโครงการอีกครั้ง</button>';
+          } else {
+            bar.className = 'hidden mt-1.5 text-[11px]';
+            bar.innerHTML = '';
+          }
+        }
+        updateCertLivePreview();
+      }
+
+      function postJsonWithTimeout(url, bodyObj, timeoutMs) {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(bodyObj),
+          signal: ctrl ? ctrl.signal : undefined
+        })
+        .then(r => r.json())
+        .finally(() => { if (timer) clearTimeout(timer); });
+      }
+
+      function fetchEventFromCloud() {
+        const targetEndpoint = gasEndpoint || DEFAULT_GAS_ENDPOINT;
+        if (!currentParticipant.courseTitle) renderEventCardUI('loading');
+
+        // Step 1: Ultra-fast single-event lookup (GET_SURVEY_EVENT, ~1s response in v1.22.73+)
+        return postJsonWithTimeout(targetEndpoint, {
+          action: 'GET_SURVEY_EVENT',
+          payload: { eventId: urlEventId, token: surveyToken }
+        }, 18000)
+        .then(res => {
+          if (res && res.status === 'SUCCESS' && res.data && res.data.found && res.data.event) {
+            applyFoundEvent(res.data.event);
+            renderEventCardUI('ok');
+            return true;
+          }
+          // Step 2: Seamless fallback to GET_INITIAL_DATA (30s timeout for cold Apps Script or v1.22.72 backend)
+          return postJsonWithTimeout(targetEndpoint, { action: 'GET_INITIAL_DATA' }, 30000)
+            .then(fullRes => {
+              if (fullRes && fullRes.data && Array.isArray(fullRes.data.requests)) {
+                const found = findMatchingEventInList(fullRes.data.requests);
+                if (found) {
+                  applyFoundEvent(found);
+                  renderEventCardUI('ok');
+                  return true;
+                }
+              }
+              renderEventCardUI('error', 'ไม่พบข้อมูลโครงการนี้บนระบบกลาง');
+              return false;
+            });
+        })
+        .catch(err => {
+          console.warn('Fast survey lookup error, retrying via GET_INITIAL_DATA:', err && err.message ? err.message : err);
+          return postJsonWithTimeout(targetEndpoint, { action: 'GET_INITIAL_DATA' }, 30000)
+            .then(fullRes => {
+              if (fullRes && fullRes.data && Array.isArray(fullRes.data.requests)) {
+                const found = findMatchingEventInList(fullRes.data.requests);
+                if (found) {
+                  applyFoundEvent(found);
+                  renderEventCardUI('ok');
+                  return true;
+                }
+              }
+              renderEventCardUI('error');
+              return false;
+            })
+            .catch(err2 => {
+              console.warn('Cloud event lookup failed (offline/timeout):', err2 && err2.message ? err2.message : err2);
+              renderEventCardUI('error');
+              return false;
+            });
+        });
+      }
+      window.__retrySurveyEventLookup = fetchEventFromCloud;
 
       // 2. Fallback to localStorage if parameters were not in URL
       let matchedLocally = false;
@@ -1325,7 +1444,7 @@
         if (stored) {
           try {
             const reqs = JSON.parse(stored);
-            const found = Array.isArray(reqs) ? reqs.find(matchEventRecord) : null;
+            const found = findMatchingEventInList(reqs);
             if (found) {
               applyFoundEvent(found);
               matchedLocally = true;
@@ -1335,60 +1454,14 @@
           }
         }
 
-        // Show clean loading state while fetching event details from Cloud for a real QR evt ID
-        const isAwaitingCloudNow = Boolean(urlEventId && !matchedLocally && !pTopic && !(typeof isEvt5111Token === 'function' && isEvt5111Token(surveyToken, urlEventId)));
-        if (isAwaitingCloudNow) {
-          const dtL = document.getElementById('dispCourseTitle'); if (dtL) dtL.innerText = 'กำลังดึงข้อมูลหลักสูตรจากระบบกลาง...';
-          const ddL = document.getElementById('dispEventDate'); if (ddL) ddL.innerText = 'กำลังโหลดวันที่จัดอบรม...';
-        }
-
-        // 3. Fallback to Cloud GAS Database (for mobile phones scanning QR without local cache)
-        const targetEndpoint = gasEndpoint || DEFAULT_GAS_ENDPOINT;
-        const cloudCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        const cloudTimer = cloudCtrl ? setTimeout(() => cloudCtrl.abort(), 12000) : null;
-        fetch(targetEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'GET_INITIAL_DATA' }),
-          signal: cloudCtrl ? cloudCtrl.signal : undefined
-        })
-        .then(r => r.json())
-        .then(res => {
-          if (cloudTimer) clearTimeout(cloudTimer);
-          if (res && res.data && Array.isArray(res.data.requests)) {
-            const found = res.data.requests.find(matchEventRecord);
-            if (found) {
-              applyFoundEvent(found);
-              const dt = document.getElementById('dispCourseTitle'); if (dt) dt.innerText = currentParticipant.courseTitle;
-              const ds = document.getElementById('dispSpeakerName'); if (ds) ds.innerText = currentParticipant.speakerName;
-              const dsc = document.getElementById('dispSchoolName'); if (dsc) dsc.innerText = currentParticipant.school || 'สถานศึกษาผู้เข้าร่วมอบรม';
-              const dd = document.getElementById('dispEventDate'); if (dd) dd.innerText = currentParticipant.eventDate;
-              const ps = document.getElementById('participantSchool'); if (ps && currentParticipant.school && !ps.value) ps.value = currentParticipant.school;
-              const driveBtn = document.getElementById('btnOpenUnlockedDrive');
-              if (driveBtn && currentParticipant.resourceLink) driveBtn.href = currentParticipant.resourceLink;
-              updateCertLivePreview();
-              return;
-            }
-          }
-          const dt = document.getElementById('dispCourseTitle'); if (dt) dt.innerText = currentParticipant.courseTitle;
-          const dd = document.getElementById('dispEventDate'); if (dd) dd.innerText = currentParticipant.eventDate;
-        })
-        .catch(e => {
-          if (cloudTimer) clearTimeout(cloudTimer);
-          console.warn('Cloud event lookup fallback (offline/timeout):', e && e.message ? e.message : e);
-          const dt = document.getElementById('dispCourseTitle'); if (dt) dt.innerText = currentParticipant.courseTitle;
-          const dd = document.getElementById('dispEventDate'); if (dd) dd.innerText = currentParticipant.eventDate;
-        });
+        // 3. Fetch from Cloud GAS Database (fast GET_SURVEY_EVENT + 30s fallback)
+        fetchEventFromCloud();
       }
 
-      // Populate Display Elements (avoid flashing wrong default title/date while Cloud fetch for urlEventId is in-flight)
-      const isAwaitingCloud = Boolean(urlEventId && !matchedLocally && !pTopic && !(typeof isEvt5111Token === 'function' && isEvt5111Token(surveyToken, urlEventId)));
-      if (!isAwaitingCloud) {
-        const dt = document.getElementById('dispCourseTitle'); if (dt) dt.innerText = currentParticipant.courseTitle;
-        const dd = document.getElementById('dispEventDate'); if (dd) dd.innerText = currentParticipant.eventDate;
+      // Populate Display Elements immediately if already resolved from URL / 5111 / localStorage
+      if (currentParticipant.courseTitle || matchedLocally || pTopic) {
+        renderEventCardUI('ok');
       }
-      const ds = document.getElementById('dispSpeakerName'); if (ds) ds.innerText = currentParticipant.speakerName;
-      const dsc = document.getElementById('dispSchoolName'); if (dsc) dsc.innerText = currentParticipant.school || 'สถานศึกษาผู้เข้าร่วมอบรม';
 
       // Pre-fill school in form
       const ps = document.getElementById('participantSchool');
@@ -1470,7 +1543,7 @@
           <div class="px-3 py-1.5 rounded-full bg-gradient-to-tr from-amber-50 via-yellow-50 to-amber-100 flex items-center justify-center border border-amber-300/80 shadow-2xs">
             <img src="assets/logo.png?v=twpnex" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
           </div>
-          <div class="text-[8.5px] font-semibold text-slate-400 tracking-wider">THAI WATANA PANICH</div>
+
         </div>
       `;
 
