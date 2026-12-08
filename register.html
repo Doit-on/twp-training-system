@@ -768,7 +768,9 @@
           schoolName: resolvedSchool,
           phone: resolvedPhone
         };
-        const k = (resolvedPhone || a.email || a.nameTh || a.regId || '').toLowerCase().trim();
+        const cleanThKey = safeThaiNameClean(a.nameTh);
+        const cleanEnKey = safeThaiNameClean(a.nameEn || a.fullNameEn);
+        const k = (cleanThKey && cleanThKey !== '-') ? ('name:' + cleanThKey) : ((cleanEnKey && cleanEnKey !== '-') ? ('en:' + cleanEnKey) : ('id:' + (a.regId || resolvedPhone || a.email || Math.random())));
         if (!map.has(k)) {
           map.set(k, normalized);
         } else {
