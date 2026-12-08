@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.73</title>
+  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.74</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun -->
@@ -371,9 +371,10 @@
       }
     }
   </style>
+  <script src="assets/brand_manager.js?v=1.22.74" defer></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
-  <!-- Global Version Guard Banner (v1.22.73) -->
+  <!-- Global Version Guard Banner (v1.22.74) -->
   <div id="twpVersionGuardBanner" class="hidden fixed top-0 inset-x-0 z-[10000] bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white px-4 py-2.5 shadow-xl border-b border-white/25">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-2 font-bold">
@@ -399,21 +400,21 @@
       <div class="absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-amber-400/10 blur-3xl"></div>
       <div class="absolute -bottom-32 -left-24 w-[520px] h-[520px] rounded-full bg-sky-300/10 blur-3xl"></div>
       <div class="absolute inset-0 flex items-center justify-center opacity-[0.05]">
-        <img src="assets/logo.png?v=twpnex" alt="" class="w-[540px] max-w-[85vw] h-auto object-contain brightness-0 invert">
+        <img src="assets/logo.png?v=twpnex2" alt="" class="w-[540px] max-w-[85vw] h-auto object-contain brightness-0 invert">
       </div>
     </div>
 
     <!-- Top Navigation Bar on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-5 flex items-center justify-between relative z-10">
       <div class="flex items-center space-x-3">
-        <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-11 w-auto rounded-2xl shadow-xl border-2 border-white/50 object-contain bg-white px-3 py-1.5">
+        <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-11 w-auto rounded-2xl shadow-xl border-2 border-white/50 object-contain bg-white px-3 py-1.5">
       </div>
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
         <!-- Release Notes Button on Landing -->
-        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.73">
+        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.74">
           <i class="fa-solid fa-bullhorn text-amber-300 animate-pulse"></i>
           <span class="hidden sm:inline">อัปเดต</span>
-          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.73</span>
+          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.74</span>
         </button>
         <!-- Team Login Gate Button / User Badge -->
         <button id="landingLoginBtn" type="button" onclick="openSwitchProfileModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black px-3.5 py-1.5 rounded-xl shadow-md transition cursor-pointer flex items-center space-x-1.5">
@@ -439,7 +440,7 @@
       <!-- Logo in Center Card with Tactile Glow -->
       <div class="relative inline-block group">
         <div class="absolute -inset-4 bg-white/25 rounded-full blur-2xl animate-pulse"></div>
-        <img src="assets/logo.png?v=twpnex" alt="Training Center TWP nex" class="relative h-24 sm:h-28 w-auto max-w-[290px] sm:max-w-[350px] rounded-3xl shadow-2xl border-4 border-white/60 object-contain bg-white px-6 py-4 transform group-hover:scale-105 transition-all duration-300">
+        <img src="assets/logo.png?v=twpnex2" alt="Training Center TWP nex" class="relative h-24 sm:h-28 w-auto max-w-[290px] sm:max-w-[350px] rounded-3xl shadow-2xl border-4 border-white/60 object-contain bg-white px-6 py-4 transform group-hover:scale-105 transition-all duration-300">
       </div>
 
       <!-- Hero Title -->
@@ -456,7 +457,7 @@
       </div>
 
       <!-- Mandatory Login Gate Alert Card on Landing Page (if not logged in) -->
-      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.73) -->
+      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.74) -->
       <!-- Enterprise Sign-In Card (Standard Secure Authentication) -->
       <div id="landingLoginSection" class="max-w-xl mx-auto w-full bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 space-y-4 text-left relative z-20 animate-fadeIn">
         
@@ -603,7 +604,7 @@
     <!-- Bottom Footer on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-200 border-t border-white/10 relative z-10 gap-2">
       <div>&copy; 2026 Training Center TWP - บริษัท ไทยวัฒนาพานิช จำกัด. All rights reserved.</div>
-      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.73 (Live Apps Script Engine)</div>
+      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.74 (Live Apps Script Engine)</div>
     </div>
 
   </div>
@@ -623,11 +624,11 @@
       <div class="h-16 px-4 flex items-center justify-between border-b border-blue-900/60 sidebar-brand-container">
         <div class="flex items-center space-x-3 overflow-hidden">
           <button onclick="showLandingPage()" title="กลับสู่หน้าแรก (Landing Page)" class="shrink-0 hover:opacity-90 transition active:scale-95 cursor-pointer">
-            <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-9 w-20 rounded-xl bg-white px-2 py-1 object-contain shadow-md border border-white/30">
+            <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-9 w-20 rounded-xl bg-white px-2 py-1 object-contain shadow-md border border-white/30">
           </button>
           <div class="sidebar-brand-text truncate">
             <div class="flex items-center space-x-1.5">
-              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.73"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.73</span></span>
+              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.74"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.74</span></span>
             </div>
             <p class="text-[10px] text-blue-200 truncate">ระบบบริหารงานฝึกอบรม</p>
           </div>
@@ -755,6 +756,11 @@
               <span class="sidebar-text truncate">สรุปงานค้าง</span>
             </div>
             <span id="sideBriefingCountBadge" class="sidebar-badge-full bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0">0</span>
+          </button>
+
+          <button id="sideBtn-brandManager" onclick="if(window.TWPBrandManager) TWPBrandManager.openModal()" class="hidden sidebar-nav-btn w-full flex items-center px-3 py-2.5 rounded-xl text-xs font-medium text-amber-200 hover:text-white cursor-pointer" title="จัดการโลโก้ รูปภาพ และคำขวัญงานอบรม (ทีม B / ผู้บริหาร / Admin)">
+            <i class="fa-solid fa-palette sidebar-icon text-amber-300 w-5 text-center mr-3 text-sm"></i>
+            <span class="sidebar-text truncate">โลโก้ &amp; คำขวัญงาน</span>
           </button>
 
           <button onclick="openManualModal()" class="sidebar-nav-btn w-full flex items-center px-3 py-2.5 rounded-xl text-xs font-medium text-blue-100 cursor-pointer" title="คู่มือการใช้งานระบบแยกตามทีม">
@@ -898,7 +904,7 @@
       </button>
     </div>
 
-    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.73) -->
+    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.74) -->
     <div id="actionInboxBanner" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-[#08539E] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-700/60 transition-all mb-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div class="flex items-center space-x-3">
@@ -982,7 +988,7 @@
     <!-- ========================================== -->
     <section id="view-dashboard" class="space-y-6">
 
-      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.73) -->
+      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.74) -->
       <div id="adminTeamALiveMonitorCard" class="bg-white rounded-3xl border-2 border-emerald-400/80 shadow-md p-5 sm:p-6 space-y-4 animate-fadeIn">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1575,7 +1581,7 @@
         </button>
       </div>
 
-      <!-- Team A Submitted Requests Tracking Table (v1.22.73 - Top Priority View) -->
+      <!-- Team A Submitted Requests Tracking Table (v1.22.74 - Top Priority View) -->
       <div id="teamAMyRequestsCard" class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md p-5 space-y-4 max-w-4xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1650,7 +1656,7 @@
           </div>
         </div>
 
-        <!-- Orange Edit Notice Banner for Team A (v1.22.73) -->
+        <!-- Orange Edit Notice Banner for Team A (v1.22.74) -->
         <div id="teamAEditBanner" class="hidden mb-4 p-3.5 bg-amber-500/15 border border-amber-400/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-amber-900 animate-fadeIn">
           <div class="flex items-center space-x-2.5 text-xs">
             <i class="fa-solid fa-pen-to-square text-amber-600 text-sm"></i>
@@ -2056,8 +2062,8 @@
     <!-- ========================================== -->
     <section id="view-exec" class="hidden space-y-6">
 
-      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.73) -->
-      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.73) -->
+      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.74) -->
+      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.74) -->
       <div id="execRevisionQueueCard" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-amber-300/80 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
           <div class="flex items-center space-x-3">
@@ -2290,7 +2296,7 @@
 
       
       <!-- ============================================================================ -->
-      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.73)        -->
+      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.74)        -->
       <!-- ============================================================================ -->
       <div id="aiNoShowScreeningCard" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-indigo-500/30 space-y-5">
         
@@ -2458,7 +2464,7 @@
           <!-- Standee Visual Card (Clean, framed) -->
           <div id="standeePreviewBox" class="bg-gradient-to-b from-blue-50 to-white rounded-2xl p-5 border-2 border-dashed border-blue-300 text-center space-y-3">
             <div class="flex items-center justify-center gap-2">
-              <div class="h-9 px-2.5 py-1 rounded-xl bg-white flex items-center justify-center shadow-sm border border-slate-200 shrink-0"><img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-6 w-auto object-contain"></div>
+              <div class="h-9 px-2.5 py-1 rounded-xl bg-white flex items-center justify-center shadow-sm border border-slate-200 shrink-0"><img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-6 w-auto object-contain"></div>
               <div class="text-left leading-tight">
                 <div class="font-extrabold text-[#08539E] text-xs">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</div>
 
@@ -3545,7 +3551,7 @@
 
   
     <!-- ========================================================================= -->
-    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.73)           -->
+    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.74)           -->
     <!-- ========================================================================= -->
         <section id="view-salesImpact" class="hidden space-y-6">
 
@@ -4275,9 +4281,14 @@
           </div>
         </div>
         
-        <div>
+        <div class="space-y-1.5">
           <div id="modalCourseTitle" class="font-bold text-slate-800 text-xs leading-tight"></div>
-          <div id="modalEventId" class="text-[10px] text-slate-400 mt-0.5 font-mono"></div>
+          <div id="modalEventId" class="text-[10px] text-slate-400 font-mono"></div>
+          <div id="qrModalBrandingPreview" class="hidden w-full"></div>
+          <button type="button" id="qrModalEditBrandBtn" onclick="if(window.TWPBrandManager) TWPBrandManager.openModal(activeQrModalEventId)" class="hidden mx-auto inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-full text-[10.5px] font-bold transition cursor-pointer">
+            <i class="fa-solid fa-palette text-amber-600"></i>
+            <span>แต่งโลโก้ / คำขวัญงานนี้</span>
+          </button>
         </div>
 
         <!-- Link URL & Copy Box -->
@@ -4459,10 +4470,10 @@
               <i class="fa-solid fa-code-compare text-amber-300"></i>
               <span class="text-xs font-bold uppercase tracking-wider">รายละเอียดการปรับปรุงเวอร์ชัน (Version Release Notes)</span>
             </div>
-            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.73 Live</span>
+            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.74 Live</span>
           </div>
           <p class="text-xs text-blue-100 leading-relaxed">
-            <strong>v1.22.73 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
+            <strong>v1.22.74 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
           </p>
           <div class="pt-1 flex items-center justify-between text-[11px] text-blue-200">
             <span>ฐานข้อมูล: Google Sheets + Local Offline Cache</span>
@@ -5122,7 +5133,7 @@
         </div>
         <div class="bg-blue-50 border border-blue-200 rounded-2xl p-2.5">
           <div class="text-[10px] text-blue-700 font-bold">เวอร์ชันเครื่องนี้ / เซิร์ฟเวอร์</div>
-          <div id="modalVersionMatchBadge" class="font-mono font-black text-blue-900 text-sm mt-0.5">v1.22.73 ✓</div>
+          <div id="modalVersionMatchBadge" class="font-mono font-black text-blue-900 text-sm mt-0.5">v1.22.74 ✓</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex items-center justify-between gap-1">
           <div>
@@ -5502,7 +5513,7 @@
   <!-- MODAL: SWITCH OPERATOR PROFILE (เลือกโปรไฟล์) -->
   <!-- ========================================== -->
   <!-- ======================================================== -->
-  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.73) -->
+  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.74) -->
   <!-- ======================================================== -->
   <div id="switchProfileModal" class="hidden fixed inset-0 z-[9990] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 space-y-0">
@@ -5516,7 +5527,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Authentication Gate</span>
-              <span class="text-xs text-slate-300">v1.22.73</span>
+              <span class="text-xs text-slate-300">v1.22.74</span>
             </div>
             <h3 class="font-black text-white text-base sm:text-lg mt-0.5">เข้าสู่ระบบประจำทีม (Team Sign-In)</h3>
           </div>
@@ -6454,7 +6465,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
     // Landing Page Navigation & Authentication Gate
     
-    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.73) -------------------
+    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.74) -------------------
     
     
 
@@ -7075,6 +7086,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
           actualExpensesTotal: actualExpensesTotal,
           actualBudget: actualExpensesTotal || cReq.actualBudget || lReq.actualBudget,
           approverSignature: approverSignature,
+          eventBranding: (cReq.eventBranding && (cReq.eventBranding.motto || cReq.eventBranding.partnerLogoUrl || cReq.eventBranding.bannerUrl)) ? cReq.eventBranding : (lReq.eventBranding || cReq.eventBranding || null),
           token: token
         };
       });
@@ -7111,6 +7123,10 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       }
       if (Array.isArray(data.auditLogs)) {
         AppState.auditLogs = data.auditLogs;
+      }
+      if (data.globalBranding && typeof data.globalBranding === 'object') {
+        AppState.globalBranding = data.globalBranding;
+        if (window.TWPBrandManager) TWPBrandManager.applyGlobalBranding(data.globalBranding);
       }
       if (data.rosterFilesByEvent && typeof data.rosterFilesByEvent === 'object') {
         AppState.rosterFilesByEvent = data.rosterFilesByEvent;
@@ -7730,7 +7746,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (epInput) epInput.value = AppState.gasEndpoint;
       }
 
-      // 1.1 Check Release Notes Popup (v1.22.73) and Mandatory Login Gate on System Enter
+      // 1.1 Check Release Notes Popup (v1.22.74) and Mandatory Login Gate on System Enter
       checkAndShowWhatsNewOnEnter();
       
       // 2. Fetch latest cloud updates asynchronously in background without blocking UI
@@ -8136,7 +8152,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     // FILE MANAGEMENT, DISPLAY & CANCELLATION CONTROLLER
     // -------------------------------------------------------------------------
 
-    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.73 Strict Per-Event Multi-File)
+    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.74 Strict Per-Event Multi-File)
     function getUploadedFilesForEvent(eventId) {
       if (!eventId) return [];
       const targetUpper = String(eventId).trim().toUpperCase();
@@ -8695,7 +8711,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- 6-Pillar Operation Readiness Checklist (v1.22.73) -->
+            <!-- 6-Pillar Operation Readiness Checklist (v1.22.74) -->
             <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-indigo-100 shadow-xs space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -8735,7 +8751,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.73) -->
+            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.74) -->
             <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/80 space-y-3">
               <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('incBox_${req.eventId}').classList.toggle('hidden')">
                 <div class="flex items-center space-x-2 text-xs font-bold text-amber-900">
@@ -12377,7 +12393,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         '</style></head><body>' +
         '<div class="header">' +
         '<div><h2 style="margin:0; color:#08539E; font-size:16pt;">บริษัท ไทยวัฒนาพานิช จำกัด (TWP)</h2><div style="font-size:11pt; color:#475569;">รายงานสรุปการกระทบยอดงบประมาณจัดอบรมกับยอดขายจริง ประจำปี 2569</div></div>' +
-        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.73<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
+        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.74<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
         '</div>' +
         '<div style="display:flex; justify-content:space-between; background:#f8fafc; padding:8px 12px; border-radius:6px; margin-bottom:10px; font-size:10pt;">' +
         '<div>โครงการทั้งหมด: <strong>' + projects.length + ' โครงการ</strong></div>' +
@@ -14715,6 +14731,10 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
       document.getElementById('modalCourseTitle').innerText = req.courseTopic;
       document.getElementById('modalEventId').innerText = req.eventId + ' | ' + req.schoolName;
+      if (window.TWPBrandManager) {
+        TWPBrandManager.renderEventBrandingBanner('qrModalBrandingPreview', req.eventBranding, AppState.globalBranding, { theme: 'light' });
+        TWPBrandManager.updatePermissionVisibility();
+      }
 
       switchQrModalMode(mode);
       modal.classList.remove('hidden');
@@ -14870,7 +14890,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         '</style>' +
         '<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"><\/script>' +
         '</head><body><div class="card">' +
-        '<div class="header-tag">บริษัท ไทยวัฒนาพานิช จำกัด (TWP)</div>' +
+        (window.TWPBrandManager ? TWPBrandManager.buildProjectionBrandingHtml(req.eventBranding, AppState.globalBranding) : '<div class="header-tag">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</div>') +
         '<h1>' + title + '</h1>' +
         '<h2>' + req.courseTopic + '</h2>' +
         '<div style="font-size: 16px; color: #334155; font-weight: 600;">' + req.schoolName + ' (' + req.province + ')</div>' +
@@ -15248,12 +15268,12 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
             
             <!-- Subtle Watermark -->
             <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0.04; pointer-events:none; z-index:1;">
-              <img src="assets/logo.png?v=twpnex" style="width:320px; height:auto; object-fit:contain;">
+              <img src="assets/logo.png?v=twpnex2" style="width:320px; height:auto; object-fit:contain;">
             </div>
 
             <!-- HEADER -->
             <div style="position:relative; z-index:2;">
-              <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" style="height:44px; width:auto; margin:0 auto 6px; display:block; object-fit:contain;">
+              <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" style="height:44px; width:auto; margin:0 auto 6px; display:block; object-fit:contain;">
               <div style="font-size:20pt; font-weight:900; color:#08539E; line-height:1.1; font-family:'Sarabun',sans-serif;">
                 สำนักพิมพ์ไทยวัฒนาพานิช
               </div>
@@ -15317,7 +15337,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               <!-- Center Gold TWP Emblem Seal -->
               <div style="text-align:center; padding:0 20px;">
                 <div style="display:inline-flex; align-items:center; justify-content:center; padding:6px 14px; border-radius:999px; background:linear-gradient(135deg, #fffbeb, #fef3c7); border:1.5px solid #d97706; margin:0 auto 4px; box-shadow:0 2px 6px rgba(217,119,6,0.18);">
-                  <img src="assets/logo.png?v=twpnex" alt="TWP nex" style="height:22px; width:auto; object-fit:contain;">
+                  <img src="assets/logo.png?v=twpnex2" alt="TWP nex" style="height:22px; width:auto; object-fit:contain;">
                 </div>
 
               </div>
@@ -15703,7 +15723,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-file-contract mr-1 text-[#08539E]"></i>
-              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.73)
+              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.74)
             </div>
             <div>
               หน้า 1/1 • ${d.eventId}
@@ -15882,7 +15902,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:14px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-shield-halved" style="color:#08539E; margin-right:4px;"></i>
-              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.73)
+              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.74)
             </div>
             <div>
               รหัสอ้างอิง: <span style="font-family:monospace; font-weight:700; color:#0f172a;">${d.eventId}</span> | หน้า 1/1
@@ -16055,7 +16075,7 @@ function renderA4EvalReportHtmlClient(d) {
           </table>
 
           <div style="margin-top:14px; padding-top:4px; border-top:1px solid #e2e8f0; font-size:8.5pt; color:#94a3b8; text-align:center;">
-            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.73) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
+            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.74) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
           </div>
         </div>
       `;
@@ -16345,7 +16365,7 @@ function renderA4EvalReportHtmlClient(d) {
       }
       if (opInput) opInput.value = currentProfile.name;
 
-      // Update Sidebar Profile (v1.17.0 / v1.22.73)
+      // Update Sidebar Profile (v1.17.0 / v1.22.74)
       const sideName = document.getElementById('sideUserName');
       const sideRole = document.getElementById('sideUserRole');
       const sideAvatar = document.getElementById('sideUserAvatar');
@@ -16355,6 +16375,8 @@ function renderA4EvalReportHtmlClient(d) {
         const initials = currentProfile.name ? currentProfile.name.trim().slice(0, 2) : 'TW';
         sideAvatar.innerText = initials;
       }
+
+      if (window.TWPBrandManager) TWPBrandManager.updatePermissionVisibility();
 
       // Auto-populate saleInput in Team A Form if current user is Team A
       const saleInput = document.getElementById('saleInput');
@@ -16833,7 +16855,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     // ------------------- PRESENCE & COLLABORATION ENGINE -------------------
 
-    const CLIENT_APP_VERSION = 'v1.22.73';
+    const CLIENT_APP_VERSION = 'v1.22.74';
     let _detectedNewerVersion = '';
 
     function getActiveWorkingEventId() {
@@ -17379,7 +17401,7 @@ function renderA4EvalReportHtmlClient(d) {
       return p;
     }
 
-    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.73) -------------------
+    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.74) -------------------
 
     function cleanThaiNameBackend(name) {
       if (!name) return '';
@@ -17422,7 +17444,7 @@ function renderA4EvalReportHtmlClient(d) {
 
 
     // =========================================================================
-    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.73)
+    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.74)
     // =========================================================================
 
     let currentSalesImpactEventId = 'EVT-20261116-5111';
@@ -17436,7 +17458,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     
     // -------------------------------------------------------------------------
-    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.73)
+    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.74)
     // -------------------------------------------------------------------------
     let activePreRegStudioEventId = null;
 
@@ -18691,7 +18713,7 @@ function openLandingRsvpModal() {
 
 
     // ========================================================
-    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.73)
+    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.74)
     // ========================================================
     let currentRegEventId = null;
     
@@ -18941,7 +18963,7 @@ function openLandingRsvpModal() {
   <div class="standee-frame">
     <!-- Header -->
     <div class="space-y-2">
-      <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-14 w-auto mx-auto object-contain">
+      <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-14 w-auto mx-auto object-contain">
       <div class="text-2xl font-black text-[#08539E]">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</div>
 
       <div class="pt-3">
@@ -19236,7 +19258,7 @@ function openLandingRsvpModal() {
     }
 
     // ============================================================================
-    // UNIVERSAL MULTI-FORMAT ATTENDEE EXCEL PARSER (v1.22.73)
+    // UNIVERSAL MULTI-FORMAT ATTENDEE EXCEL PARSER (v1.22.74)
     // Supports: Google Form Exports, Duplicate Headers (คำนำหน้าชื่อ x2),
     // Merged Registration Sheets (3-row Title Banner + Merged Prefix/Name),
     // Leading Blank Column A, & Cross-Sheet Smart Enrichment!
@@ -19836,7 +19858,7 @@ function openLandingRsvpModal() {
     }
 
     // ============================================================================
-    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.73)
+    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.74)
     // ============================================================================
     function toggleSchoolReliabilityList() {
       const container = document.getElementById('containerSchoolReliabilityList');
@@ -21706,7 +21728,7 @@ function updateRegKpis() {
           <div>
             <div class="flex items-center space-x-2">
               <h3 class="font-bold text-slate-900 text-lg">ประวัติและการปรับปรุงระบบเวอร์ชัน (Release Notes)</h3>
-              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.73 Current</span>
+              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.74 Current</span>
             </div>
             <p class="text-xs text-slate-500">บันทึกประวัติการปรับปรุงสถาปัตยกรรมและฟังก์ชันการทำงานอย่างละเอียด</p>
           </div>
@@ -21719,11 +21741,11 @@ function updateRegKpis() {
       <!-- Release Timeline List -->
       <div class="space-y-4">
         
-        <!-- v1.22.73 (Current Major Release) -->
+        <!-- v1.22.74 (Current Major Release) -->
         <div class="p-5 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 border-2 border-emerald-400 rounded-3xl space-y-3 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.73</span>
+              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.74</span>
               <span class="font-bold text-slate-900 text-sm">Annual Principle Plans Cloud Sync & Top Team A Ledger</span>
             </div>
             <span class="text-[11px] text-emerald-700 font-bold font-mono">2026-11-16 &bull; Current Release</span>
@@ -21736,11 +21758,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.73 -->
+        <!-- v1.22.74 -->
         <div class="p-5 bg-gradient-to-br from-slate-50 via-white to-slate-100/70 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.73</span>
+              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.74</span>
               <span class="font-bold text-slate-900 text-sm">Landing Page Login Gate, Release Notes Popup & Attendee Individual Edit/Delete</span>
             </div>
             <span class="text-[11px] text-slate-500 font-bold font-mono">2026-11-14</span>
@@ -21754,11 +21776,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.73 (Major Milestone) -->
+        <!-- v1.22.74 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-blue-50 via-white to-indigo-50/70 border-2 border-blue-300 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.73</span>
+              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.74</span>
               <span class="font-bold text-slate-900 text-sm">แท่น QR กะทัดรัด (Compact Responsive), มาตรฐานคลังไฟล์ Google Drive & ยกระดับการปิด Modal</span>
             </div>
             <span class="text-[11px] text-blue-700 font-bold font-mono">2026-11-11 &bull; Latest Release</span>
@@ -21771,11 +21793,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.73 (Major Milestone) -->
+        <!-- v1.22.74 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/60 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.73</span>
+              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.74</span>
               <span class="font-bold text-slate-900 text-sm">ระบบประเมิน 2 ขั้นตอน (Evaluation-First), รวมศูนย์ QR Code & Smart Expense Engine</span>
             </div>
             <span class="text-[11px] text-slate-400 font-mono">2026-11-11</span>
@@ -21913,7 +21935,7 @@ function updateRegKpis() {
 
 
 
-<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.73) -->
+<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.74) -->
   <div id="auditRevisionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -21973,7 +21995,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: What's New Release Notes (v1.22.73) -->
+  <!-- Modal: What's New Release Notes (v1.22.74) -->
   <div id="whatsNewModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -21988,10 +22010,10 @@ function updateRegKpis() {
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Release Note</span>
               <span class="text-xs text-slate-300">อัปเดตระบบเวอร์ชัน 1.22.32</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.73</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.74</h2>
             <div class="bg-gradient-to-r from-amber-500/20 to-blue-500/20 border border-amber-400/40 rounded-2xl p-4 text-xs space-y-2 mb-3">
               <div class="flex items-center gap-2">
-                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.73</span>
+                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.74</span>
                 <span class="text-white font-bold">สตูดิโอดิจิทัลลายเซ็น E-Cer & คลังกลาง (Vault) สำหรับทีม B</span>
               </div>
               <ul class="list-disc list-inside text-slate-200 space-y-1 text-[11px] leading-relaxed">
@@ -22013,7 +22035,7 @@ function updateRegKpis() {
       <div class="p-6 overflow-y-auto custom-scrollbar space-y-3.5 text-xs">
         <div class="p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-2xl space-y-2 mb-3 shadow-xs">
           <div class="flex items-center space-x-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.73</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.74</span>
             <span class="font-bold text-slate-900 text-xs sm:text-sm">ซิงค์โครงการอนุมัติหลักการประจำปี (Annual Plans) ตรงจาก Google Sheets เข้าสู่ระบบแบบอัตโนมัติ</span>
           </div>
           <p class="text-slate-700 leading-relaxed font-medium">
@@ -22023,7 +22045,7 @@ function updateRegKpis() {
           </p>
         </div>
         <p class="text-slate-600 font-medium leading-relaxed">
-          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.73)</strong>:
+          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.74)</strong>:
         </p>
 
         <!-- Feature 1 -->
@@ -22118,7 +22140,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.73) -->
+  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.74) -->
   <div id="teamAccountsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -22254,7 +22276,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Edit Individual Attendee (v1.22.73) -->
+  <!-- Modal: Edit Individual Attendee (v1.22.74) -->
   <div id="editAttendeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -22316,7 +22338,7 @@ function updateRegKpis() {
 
   
   <!-- ======================================================== -->
-  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.73)   -->
+  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.74)   -->
   <!-- ======================================================== -->
   <div id="preRegStudioModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-purple-300 overflow-hidden">
@@ -22444,7 +22466,7 @@ function updateRegKpis() {
 
     </div>
   </div>
-<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.73) -->
+<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.74) -->
   <div id="fy2569TuExcelImportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -22496,7 +22518,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.73) -->
+  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.74) -->
   <div id="tuExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-blue-500/30 shrink-0">
@@ -22541,7 +22563,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.73) -->
+  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.74) -->
   <div id="salesExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       

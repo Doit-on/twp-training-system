@@ -204,6 +204,7 @@
       }
     }
   </style>
+  <script src="assets/brand_manager.js?v=1.22.74" defer></script>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -211,7 +212,7 @@
   <header class="bg-[#08539E] text-white shadow-md sticky top-0 z-30">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-2.5">
-        <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain shadow-sm border border-white/30">
+        <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain shadow-sm border border-white/30">
         <div>
           <h1 id="headerMainTitle" class="text-sm sm:text-base font-bold leading-tight">แบบประเมินและรับวุฒิบัตร (e-Certificate)</h1>
           <p class="text-[11px] text-blue-200">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</p>
@@ -230,7 +231,7 @@
         
         <div class="text-[11px] bg-blue-900/80 px-2.5 py-1 rounded-full border border-blue-400/30 hidden sm:flex items-center">
           <i class="fa-solid fa-award text-amber-300 mr-1.5"></i>
-          <span>v1.22.73</span>
+          <span>v1.22.74</span>
         </div>
       </div>
     </div>
@@ -269,6 +270,7 @@
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 relative overflow-hidden">
       <div class="absolute -right-8 -top-8 w-28 h-28 bg-blue-50 rounded-full opacity-50 pointer-events-none"></div>
       
+      <div id="surveyEventBrandingBox" class="hidden mb-2.5"></div>
       <div class="flex items-center space-x-2 text-blue-700 font-bold text-xs tracking-wider uppercase mb-1.5">
         <i class="fa-solid fa-graduation-cap"></i>
         <span>โครงการพัฒนาศักยภาพครูและบุคลากรทางการศึกษา</span>
@@ -602,14 +604,14 @@
 
             <!-- Subtle TWP nex Watermark -->
             <div class="cert-watermark flex items-center justify-center">
-              <img src="assets/logo.png?v=twpnex" alt="TWP nex Watermark" class="w-80 h-auto object-contain opacity-[0.05]">
+              <img src="assets/logo.png?v=twpnex2" alt="TWP nex Watermark" class="w-80 h-auto object-contain opacity-[0.05]">
             </div>
 
             <!-- CERTIFICATE HEADER -->
             <div class="text-center relative z-10 space-y-1">
               <!-- TWP nex Official Brand Logo -->
               <div class="flex items-center justify-center gap-2 mb-1">
-                <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-12 w-auto object-contain mx-auto drop-shadow-sm">
+                <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-12 w-auto object-contain mx-auto drop-shadow-sm">
               </div>
 
               <!-- Main Publisher Headline -->
@@ -684,7 +686,7 @@
               <!-- Center: Elegant TWP Crest / Seal (NO 'OFFICIAL' text, subtle and refined) -->
               <div class="text-center flex flex-col items-center justify-center space-y-1">
                 <div class="px-3 py-1.5 rounded-full bg-gradient-to-tr from-amber-50 via-yellow-50 to-amber-100 flex items-center justify-center border border-amber-300/80 shadow-2xs">
-                  <img src="assets/logo.png?v=twpnex" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
+                  <img src="assets/logo.png?v=twpnex2" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
                 </div>
 
               </div>
@@ -816,7 +818,7 @@
 
   <!-- Footer -->
   <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-auto bg-white">
-    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.73 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
+    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.74 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
   </footer>
 
   <script>
@@ -1216,6 +1218,9 @@
         if (found.eventId) {
           currentParticipant.eventId = String(found.eventId).trim();
         }
+        if (found.eventBranding && typeof found.eventBranding === 'object') {
+          currentParticipant.eventBranding = found.eventBranding;
+        }
         if (found.skipECert === true || found.skipECert === 'YES' || found.noECert === true) {
           currentParticipant.skipECert = true;
           applyNoCertModeIfNeeded();
@@ -1367,6 +1372,9 @@
             bar.innerHTML = '';
           }
         }
+        if (window.TWPBrandManager) {
+          TWPBrandManager.renderEventBrandingBanner('surveyEventBrandingBox', currentParticipant.eventBranding, currentParticipant.globalBranding, { theme: 'light' });
+        }
         updateCertLivePreview();
       }
 
@@ -1387,12 +1395,16 @@
         const targetEndpoint = gasEndpoint || DEFAULT_GAS_ENDPOINT;
         if (!currentParticipant.courseTitle) renderEventCardUI('loading');
 
-        // Step 1: Ultra-fast single-event lookup (GET_SURVEY_EVENT, ~1s response in v1.22.73+)
+        // Step 1: Ultra-fast single-event lookup (GET_SURVEY_EVENT, ~1s response in v1.22.74+)
         return postJsonWithTimeout(targetEndpoint, {
           action: 'GET_SURVEY_EVENT',
           payload: { eventId: urlEventId, token: surveyToken }
         }, 18000)
         .then(res => {
+          if (res && res.data && res.data.globalBranding) {
+            currentParticipant.globalBranding = res.data.globalBranding;
+            if (window.TWPBrandManager) TWPBrandManager.applyGlobalBranding(res.data.globalBranding);
+          }
           if (res && res.status === 'SUCCESS' && res.data && res.data.found && res.data.event) {
             applyFoundEvent(res.data.event);
             renderEventCardUI('ok');
@@ -1401,6 +1413,10 @@
           // Step 2: Seamless fallback to GET_INITIAL_DATA (30s timeout for cold Apps Script or v1.22.72 backend)
           return postJsonWithTimeout(targetEndpoint, { action: 'GET_INITIAL_DATA' }, 30000)
             .then(fullRes => {
+              if (fullRes && fullRes.data && fullRes.data.globalBranding) {
+                currentParticipant.globalBranding = fullRes.data.globalBranding;
+                if (window.TWPBrandManager) TWPBrandManager.applyGlobalBranding(fullRes.data.globalBranding);
+              }
               if (fullRes && fullRes.data && Array.isArray(fullRes.data.requests)) {
                 const found = findMatchingEventInList(fullRes.data.requests);
                 if (found) {
@@ -1417,6 +1433,10 @@
           console.warn('Fast survey lookup error, retrying via GET_INITIAL_DATA:', err && err.message ? err.message : err);
           return postJsonWithTimeout(targetEndpoint, { action: 'GET_INITIAL_DATA' }, 30000)
             .then(fullRes => {
+              if (fullRes && fullRes.data && fullRes.data.globalBranding) {
+                currentParticipant.globalBranding = fullRes.data.globalBranding;
+                if (window.TWPBrandManager) TWPBrandManager.applyGlobalBranding(fullRes.data.globalBranding);
+              }
               if (fullRes && fullRes.data && Array.isArray(fullRes.data.requests)) {
                 const found = findMatchingEventInList(fullRes.data.requests);
                 if (found) {
@@ -1541,7 +1561,7 @@
         <!-- Center: Subtle TWP Emblem Seal (No OFFICIAL text) -->
         <div class="text-center flex flex-col items-center justify-center space-y-1">
           <div class="px-3 py-1.5 rounded-full bg-gradient-to-tr from-amber-50 via-yellow-50 to-amber-100 flex items-center justify-center border border-amber-300/80 shadow-2xs">
-            <img src="assets/logo.png?v=twpnex" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
+            <img src="assets/logo.png?v=twpnex2" alt="TWP nex Emblem" class="h-5 w-auto object-contain">
           </div>
 
         </div>
