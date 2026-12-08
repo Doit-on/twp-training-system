@@ -394,19 +394,19 @@
   <!-- ========================================== -->
   <div id="landingPageView" class="min-h-screen flex flex-col justify-between bg-[#08539E] text-white relative overflow-hidden select-none">
     
-    <!-- Background Watermark Circles (TWP 3 Circles Pattern) -->
-    <div class="absolute inset-0 pointer-events-none opacity-10 flex items-center justify-center">
-      <div class="relative w-[700px] h-[700px]">
-        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full border-[18px] border-white"></div>
-        <div class="absolute bottom-10 left-8 w-80 h-80 rounded-full border-[18px] border-white"></div>
-        <div class="absolute bottom-10 right-8 w-80 h-80 rounded-full border-[18px] border-white"></div>
+    <!-- Background Watermark Pattern (TWP nex Modern Glow Accent) -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full bg-amber-400/10 blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-24 w-[520px] h-[520px] rounded-full bg-sky-300/10 blur-3xl"></div>
+      <div class="absolute inset-0 flex items-center justify-center opacity-[0.05]">
+        <img src="assets/logo.png?v=twpnex" alt="" class="w-[540px] max-w-[85vw] h-auto object-contain brightness-0 invert">
       </div>
     </div>
 
     <!-- Top Navigation Bar on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-5 flex items-center justify-between relative z-10">
       <div class="flex items-center space-x-3">
-        <img src="assets/logo.png" alt="TWP Logo" class="w-12 h-12 rounded-2xl shadow-xl border-2 border-white/40 object-contain bg-white p-1">
+        <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-11 w-auto rounded-2xl shadow-xl border-2 border-white/50 object-contain bg-white px-3 py-1.5">
         <div>
           <span class="font-black text-xl tracking-wider text-white drop-shadow">TWP</span>
           <span class="text-xs text-blue-200 block">Thai Wattana Panich</span>
@@ -443,7 +443,7 @@
       <!-- Logo in Center Card with Tactile Glow -->
       <div class="relative inline-block group">
         <div class="absolute -inset-4 bg-white/25 rounded-full blur-2xl animate-pulse"></div>
-        <img src="assets/logo.png" alt="Training Center TWP" class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl shadow-2xl border-4 border-white/50 object-contain bg-white p-2.5 transform group-hover:scale-105 transition-all duration-300">
+        <img src="assets/logo.png?v=twpnex" alt="Training Center TWP nex" class="relative h-24 sm:h-28 w-auto max-w-[290px] sm:max-w-[350px] rounded-3xl shadow-2xl border-4 border-white/60 object-contain bg-white px-6 py-4 transform group-hover:scale-105 transition-all duration-300">
       </div>
 
       <!-- Hero Title -->
@@ -627,7 +627,7 @@
       <div class="h-16 px-4 flex items-center justify-between border-b border-blue-900/60 sidebar-brand-container">
         <div class="flex items-center space-x-3 overflow-hidden">
           <button onclick="showLandingPage()" title="กลับสู่หน้าแรก (Landing Page)" class="shrink-0 hover:opacity-90 transition active:scale-95 cursor-pointer">
-            <img src="assets/logo.png" alt="TWP Logo" class="w-9 h-9 rounded-xl bg-white p-0.5 object-contain shadow-md border border-white/20">
+            <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-9 w-20 rounded-xl bg-white px-2 py-1 object-contain shadow-md border border-white/30">
           </button>
           <div class="sidebar-brand-text truncate">
             <div class="flex items-center space-x-1.5">
@@ -2463,7 +2463,7 @@
           <!-- Standee Visual Card (Clean, framed) -->
           <div id="standeePreviewBox" class="bg-gradient-to-b from-blue-50 to-white rounded-2xl p-5 border-2 border-dashed border-blue-300 text-center space-y-3">
             <div class="flex items-center justify-center gap-2">
-              <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm border border-slate-200 shrink-0"><img src="assets/logo.png" alt="TWP Logo" class="max-h-full max-w-full object-contain"></div>
+              <div class="h-9 px-2.5 py-1 rounded-xl bg-white flex items-center justify-center shadow-sm border border-slate-200 shrink-0"><img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-6 w-auto object-contain"></div>
               <div class="text-left leading-tight">
                 <div class="font-extrabold text-[#08539E] text-xs">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</div>
                 <div class="text-[9px] text-slate-400 font-serif">THAI WATANA PANICH</div>
@@ -15252,12 +15252,12 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
             
             <!-- Subtle Watermark -->
             <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0.04; pointer-events:none; z-index:1;">
-              <img src="assets/logo.png" style="width:230px; height:230px; object-fit:contain;">
+              <img src="assets/logo.png?v=twpnex" style="width:320px; height:auto; object-fit:contain;">
             </div>
 
             <!-- HEADER -->
             <div style="position:relative; z-index:2;">
-              <img src="assets/logo.png" alt="TWP Logo" style="height:48px; margin:0 auto 6px; display:block; object-fit:contain;">
+              <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" style="height:44px; width:auto; margin:0 auto 6px; display:block; object-fit:contain;">
               <div style="font-size:20pt; font-weight:900; color:#08539E; line-height:1.1; font-family:'Sarabun',sans-serif;">
                 สำนักพิมพ์ไทยวัฒนาพานิช
               </div>
@@ -15322,8 +15322,8 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
               <!-- Center Gold TWP Emblem Seal -->
               <div style="text-align:center; padding:0 20px;">
-                <div style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, #fef3c7, #fde68a); border:1.5px solid #d97706; display:flex; align-items:center; justify-content:center; margin:0 auto 3px; box-shadow:0 2px 6px rgba(217,119,6,0.2);">
-                  <img src="assets/logo.png" style="width:28px; height:28px; object-fit:contain; opacity:0.85;">
+                <div style="display:inline-flex; align-items:center; justify-content:center; padding:6px 14px; border-radius:999px; background:linear-gradient(135deg, #fffbeb, #fef3c7); border:1.5px solid #d97706; margin:0 auto 4px; box-shadow:0 2px 6px rgba(217,119,6,0.18);">
+                  <img src="assets/logo.png?v=twpnex" alt="TWP nex" style="height:22px; width:auto; object-fit:contain;">
                 </div>
                 <div style="font-size:7.5pt; font-weight:700; color:#94a3b8; letter-spacing:1px;">THAI WATANA PANICH</div>
               </div>
@@ -18947,7 +18947,7 @@ function openLandingRsvpModal() {
   <div class="standee-frame">
     <!-- Header -->
     <div class="space-y-2">
-      <img src="assets/logo.png" alt="TWP Logo" class="h-16 w-auto mx-auto object-contain">
+      <img src="assets/logo.png?v=twpnex" alt="TWP nex Logo" class="h-14 w-auto mx-auto object-contain">
       <div class="text-2xl font-black text-[#08539E]">สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</div>
       <div class="text-xs font-bold text-slate-500 tracking-widest uppercase">THAI WATANA PANICH PUBLISHING HOUSE</div>
       <div class="pt-3">
