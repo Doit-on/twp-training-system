@@ -1,5 +1,5 @@
 /**
- * TWP Digital Signature Manager & Anti-Placeholder Guard (v1.22.78)
+ * TWP Digital Signature Manager & Anti-Placeholder Guard (v1.22.79)
  * - Strips all legacy fake squiggle SVGs (Zero Unrequested Sample / Placeholder Rule)
  * - Compresses uploaded/drawn signature images to compact PNG (<= 50 KB) before Cloud/Drive upload
  * - Provides unified rendering & sanitization across index.html and survey.html
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.78';
+  const VERSION = '1.22.79';
   const FAKE_SVG_MARKERS = [
     'M 25 34 Q 50 10',
     'M 20 32 Q 40 8',

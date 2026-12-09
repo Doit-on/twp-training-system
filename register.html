@@ -7,28 +7,25 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     html {
-      font-size: 18.5px;
+      font-size: 15px;
       -webkit-text-size-adjust: 100%;
     }
-    @media (min-width: 640px) { html { font-size: 18.5px; } }
-    .text-\[9px\], .text-\[10px\] {
-      font-size: 14.5px !important; font-weight: 500; font-weight: 600;
-    }
-    .text-\[11px\] {
-      font-size: 13.5px !important;
-    }
-    .text-xs { font-size: 16px !important; font-weight: 500; }
-    .text-sm { font-size: 17.5px !important; }
+    @media (min-width: 640px) { html { font-size: 15.5px; } }
     body {
-      font-family: 'Sarabun', sans-serif;
+      font-family: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
       background-color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body { font-family: 'Sarabun', 'TH Sarabun New', sans-serif !important; }
     }
     .btn-touch {
       min-height: 44px;
@@ -102,7 +99,7 @@
         <button type="button" onclick="loadAttendees(true)" class="p-1 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-lg text-white text-xs transition" title="รีเฟรชข้อมูลล่าสุด">
           <i id="btnRefreshIcon" class="fa-solid fa-arrows-rotate"></i>
         </button>
-        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.78 (ล่าสุด)</span>
+        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.79 (ล่าสุด)</span>
       </div>
     </div>
   </header>
@@ -517,7 +514,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-3 text-center text-slate-400 text-xs">
     <p>สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</p>
-    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (Onsite Check-in v1.22.78)</p>
+    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (Onsite Check-in v1.22.79)</p>
   </footer>
 
   <!-- SCRIPT LOGIC -->
@@ -647,7 +644,7 @@
         btnSurvey.href = `survey.html?evt=${encodeURIComponent(currentEvent.eventId)}&topic=${encodeURIComponent(currentEvent.courseTopic)}&school=${encodeURIComponent(currentEvent.schoolName)}&speaker=${encodeURIComponent(currentEvent.speakerName)}&date=${encodeURIComponent(currentEvent.eventDate)}`;
       }
 
-      // Fast Cloud fetch for live Event Motto, Partner Logo & Global Brand (v1.22.78)
+      // Fast Cloud fetch for live Event Motto, Partner Logo & Global Brand (v1.22.79)
       if (targetEventId && !window.__regCloudBrandFetched) {
         window.__regCloudBrandFetched = true;
         const ep = gasEndpoint || DEFAULT_GAS_ENDPOINT;

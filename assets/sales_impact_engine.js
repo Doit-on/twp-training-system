@@ -1,5 +1,5 @@
 /**
- * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.78)
+ * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.79)
  * Strict Module-First & Strangler Rule (<= 500 lines):
  *  1. Auto-fetches live registrations from Cloud (GET_EVENT_REGISTRATIONS) & purges stale localStorage when Cloud is empty
  *  2. Auto-loads & caches data/TWP_Sales_Ledger_2026.xlsx in IndexedDB (avoids 5MB localStorage limit)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.78';
+  const VERSION = '1.22.79';
   const IDB_NAME = 'twp_sales_analytics_db';
   const IDB_STORE = 'ledger_cache';
   const IDB_KEY = 'sales_ledger_v1';

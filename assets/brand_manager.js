@@ -1,5 +1,5 @@
 /**
- * TWP Brand & Event Motto Manager (v1.22.78)
+ * TWP Brand & Event Motto Manager (v1.22.79)
  * - Global Brand Logo + Default Tagline (System_Settings via Google Drive)
  * - Per-Event Motto + Partner Logo + Banner (Event_Requests Col 48 via Google Drive)
  * - Client-side Canvas Auto-Compression (Zero-Storage-Bloat: never saves Base64 to Sheets)
