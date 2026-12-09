@@ -1,5 +1,5 @@
 /**
- * TWP Card Pin, Drag-and-Drop & Custom Reorder Manager (v1.22.77)
+ * TWP Card Pin, Drag-and-Drop & Custom Reorder Manager (v1.22.78)
  * - Pin important events (e.g. upcoming workshops) to the very top
  * - Reorder via Drag & Drop (desktop) OR Up/Down touch buttons (mobile/tablet)
  * - Quick Sort Modes: custom (pinned + manual order), date_asc, date_desc, budget_desc

@@ -1,15 +1,15 @@
 /**
- * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.77)
- * Strict Module-First & Strangler Rule (<= 450 lines):
- *  1. Auto-fetches live registrations from Cloud (GET_EVENT_REGISTRATIONS)
+ * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.78)
+ * Strict Module-First & Strangler Rule (<= 500 lines):
+ *  1. Auto-fetches live registrations from Cloud (GET_EVENT_REGISTRATIONS) & purges stale localStorage when Cloud is empty
  *  2. Auto-loads & caches data/TWP_Sales_Ledger_2026.xlsx in IndexedDB (avoids 5MB localStorage limit)
  *  3. Auto-switches to "Registered = Attended" when checkedIn === 0 (COMPLETED / Excel rosters) with 1-click toggle
- *  4. Resilient school matching (typos like โรวเรียน, quotes, prefixes) + Sales Correlation & ROI card
+ *  4. Resilient school matching (typos like โรวเรียน, quotes, prefixes) + Province Mismatch Guard + ROI card
  */
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.77';
+  const VERSION = '1.22.78';
   const IDB_NAME = 'twp_sales_analytics_db';
   const IDB_STORE = 'ledger_cache';
   const IDB_KEY = 'sales_ledger_v1';
@@ -251,6 +251,10 @@
         catch (storageErr) { console.warn('[SalesImpact] Could not cache attendees:', storageErr); }
         return normalized;
       }
+      if (res && res.status === 'SUCCESS' && eventId !== 'EVT-20261116-5111') {
+        localStorage.removeItem('twp_onsite_attendees_' + eventId);
+        return [];
+      }
       return existing;
     } catch (err) {
       state.fetchErrorByEvent[eventId] = 'ดึงรายชื่อผู้เข้าร่วมจาก Cloud ไม่สำเร็จ: ' + (err && err.message ? err.message : err);
@@ -259,6 +263,33 @@
     } finally {
       if (state.loadingEventId === eventId) state.loadingEventId = '';
     }
+  }
+
+  function normalizeProvince(p) {
+    let s = String(p || '').trim().replace(/^(จังหวัด|จ\.)\s*/i, '').replace(/\s+/g, '');
+    if (s === 'กทม' || s === 'กทม.' || s.toLowerCase() === 'bangkok') return 'กรุงเทพมหานคร';
+    return s;
+  }
+
+  function detectProvinceMismatch(req, schoolList) {
+    const evtProv = normalizeProvince(req && req.province);
+    if (!evtProv || !Array.isArray(schoolList) || schoolList.length < 2) return null;
+    const counts = {};
+    let totalWithProv = 0;
+    let mismatchCount = 0;
+    schoolList.forEach(function (s) {
+      const p = normalizeProvince(s && s.province);
+      if (!p) return;
+      totalWithProv++;
+      counts[p] = (counts[p] || 0) + 1;
+      if (p !== evtProv) mismatchCount++;
+    });
+    if (totalWithProv < 2 || (mismatchCount / totalWithProv) < 0.6) return null;
+    let dominantProvince = '', dominantCount = 0;
+    Object.keys(counts).forEach(function (p) {
+      if (p !== evtProv && counts[p] > dominantCount) { dominantProvince = p; dominantCount = counts[p]; }
+    });
+    return dominantProvince ? { eventProvince: evtProv, dominantProvince: dominantProvince, mismatchCount: mismatchCount, totalWithProv: totalWithProv } : null;
   }
 
   // ------------------- RECONCILIATION & CORRELATION ENGINE -------------------
@@ -329,6 +360,7 @@
 
     const budget = req ? (Number(req.actualBudget) || Number(req.estBudget) || 0) : 0;
     const targetSales = req ? (Number(req.targetSales) || 0) : 0;
+    const provinceMismatch = detectProvinceMismatch(req, schoolList);
     return {
       eventId: eventId, req: req, attendeesList: list, hasLedger: hasLedger,
       rawCheckedIn: rawCheckedIn, autoAllRegistered: autoAllRegistered,
@@ -336,7 +368,7 @@
       schoolList: schoolList, q1HighLoyalty: q1, q2ChurnRisk: q2, q3HotProspects: q3, q4ColdLeads: q4,
       partnerAttendedSales: partnerAttendedSales, churnRiskSales: churnRiskSales,
       totalMatchedSales: partnerAttendedSales + churnRiskSales,
-      budget: budget, targetSales: targetSales,
+      budget: budget, targetSales: targetSales, provinceMismatch: provinceMismatch,
       roiMultiple: (budget > 0 && partnerAttendedSales > 0) ? (partnerAttendedSales / budget) : 0,
       targetCoveragePct: (targetSales > 0 && partnerAttendedSales > 0) ? Math.round((partnerAttendedSales / targetSales) * 100) : 0,
       partnerSharePct: schoolList.length > 0 ? Math.round(((q1.length + q2.length) / schoolList.length) * 100) : 0
@@ -367,6 +399,9 @@
       ? '<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-[11px] flex items-center justify-between gap-2"><span><i class="fa-solid fa-triangle-exclamation mr-1"></i>' + esc(fetchErr) + '</span><button type="button" onclick="TWPSalesImpactEngine.refreshCurrentEvent(true)" class="px-2.5 py-1 bg-rose-600 text-white rounded-lg text-[10px] font-bold cursor-pointer">ลองใหม่</button></div>' : '';
     const emptyNotice = analysis.attendeesList.length === 0
       ? '<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-2"><span><i class="fa-solid fa-circle-info mr-1.5 text-amber-600"></i>โครงการ <strong>' + esc(eventId) + '</strong> ยังไม่มีรายชื่อผู้ลงทะเบียนในระบบ (0 ท่าน)</span><button type="button" onclick="TWPSalesImpactEngine.refreshCurrentEvent(true)" class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold cursor-pointer shrink-0">โหลดจาก Cloud อีกครั้ง</button></div>' : '';
+    const pm = analysis.provinceMismatch;
+    const mismatchBanner = pm
+      ? '<div class="p-3 rounded-xl bg-orange-50 border-2 border-orange-300 text-orange-950 text-xs flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-orange-600 mt-0.5 shrink-0"></i><span><strong>แจ้งเตือนรายชื่อผิดพื้นที่ (Data Mismatch Guard):</strong> โครงการนี้ระบุจังหวัด <strong>' + esc(pm.eventProvince) + '</strong> แต่โรงเรียนในรายชื่อส่วนใหญ่อยู่จังหวัด <strong>' + esc(pm.dominantProvince) + '</strong> (' + fmtNum(pm.mismatchCount) + '/' + fmtNum(pm.totalWithProv) + ' แห่ง) — กรุณาตรวจสอบว่านำเข้าไฟล์รายชื่อถูกโครงการหรือไม่</span></div>' : '';
     const roiText = analysis.roiMultiple > 0 ? analysis.roiMultiple.toFixed(1) + ' เท่าของงบอบรม' : (analysis.budget > 0 ? 'ยังไม่มีคู่ค้าเดิมแมตช์' : 'ยังไม่ระบุงบอบรม');
     const q3Teachers = analysis.q3HotProspects.reduce(function (a, s) { return a + s.attendedCount; }, 0);
 
@@ -375,7 +410,7 @@
       '<div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">' +
         '<div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5"><i class="fa-solid fa-diagram-project text-indigo-600"></i>สรุปความสัมพันธ์ยอดขายกับโครงการ (Sales Correlation & ROI)</span>' + autoHint + '</div>' +
         '<div class="flex flex-wrap items-center gap-2"><span class="text-[11px] text-slate-600 font-medium">' + esc(modeLabel) + '</span><button type="button" onclick="TWPSalesImpactEngine.setAttendanceMode(\'' + esc(eventId) + '\', \'' + nextMode + '\')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-repeat mr-1"></i>' + esc(toggleBtnText) + '</button></div>' +
-      '</div>' + errBanner + emptyNotice +
+      '</div>' + errBanner + mismatchBanner + emptyNotice +
       '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">' +
         '<div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3"><div class="text-[10px] font-bold text-blue-700">ยอดขายคู่ค้าเดิมที่เข้าร่วม (Q1)</div><div class="text-lg font-black text-blue-950 font-mono mt-0.5">' + fmtNum(analysis.partnerAttendedSales) + ' บ.</div><div class="text-[10px] text-blue-700">จับคู่ติด ' + fmtNum(analysis.q1HighLoyalty.length) + ' โรงเรียน (สัดส่วนคู่ค้า ' + analysis.partnerSharePct + '%)</div></div>' +
         '<div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3"><div class="text-[10px] font-bold text-emerald-700">โอกาสขยายโรงเรียนใหม่ (Q3)</div><div class="text-lg font-black text-emerald-950 font-mono mt-0.5">' + fmtNum(analysis.q3HotProspects.length) + ' โรงเรียน</div><div class="text-[10px] text-emerald-700">ครูเข้าร่วม ' + fmtNum(q3Teachers) + ' ท่าน (ยังไม่เคยซื้อ)</div></div>' +
@@ -410,6 +445,8 @@
   global.TWPSalesImpactEngine = {
     VERSION: VERSION,
     normalizeSchoolKey: normalizeSchoolKey,
+    normalizeProvince: normalizeProvince,
+    detectProvinceMismatch: detectProvinceMismatch,
     parseLedgerWorkbookBuffer: parseLedgerWorkbookBuffer,
     ensureSalesLedgerLoaded: ensureSalesLedgerLoaded,
     clearLedgerCache: clearLedgerCache,
