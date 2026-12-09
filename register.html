@@ -102,7 +102,7 @@
         <button type="button" onclick="loadAttendees(true)" class="p-1 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-lg text-white text-xs transition" title="รีเฟรชข้อมูลล่าสุด">
           <i id="btnRefreshIcon" class="fa-solid fa-arrows-rotate"></i>
         </button>
-        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.75 (ล่าสุด)</span>
+        <span class="text-[10px] bg-white/20 text-blue-100 font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300/40 bg-emerald-500 text-white font-black px-2.5 py-0.5 shadow-sm">v1.22.76 (ล่าสุด)</span>
       </div>
     </div>
   </header>
@@ -517,7 +517,7 @@
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-3 text-center text-slate-400 text-xs">
     <p>สำนักพิมพ์ไทยวัฒนาพานิช จำกัด</p>
-    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (Onsite Check-in v1.22.75)</p>
+    <p class="text-[10px] text-slate-400 mt-0.5">ระบบเช็กชื่อผู้เข้าอบรมมาตรฐานสากล (Onsite Check-in v1.22.76)</p>
   </footer>
 
   <!-- SCRIPT LOGIC -->
@@ -647,7 +647,7 @@
         btnSurvey.href = `survey.html?evt=${encodeURIComponent(currentEvent.eventId)}&topic=${encodeURIComponent(currentEvent.courseTopic)}&school=${encodeURIComponent(currentEvent.schoolName)}&speaker=${encodeURIComponent(currentEvent.speakerName)}&date=${encodeURIComponent(currentEvent.eventDate)}`;
       }
 
-      // Fast Cloud fetch for live Event Motto, Partner Logo & Global Brand (v1.22.75)
+      // Fast Cloud fetch for live Event Motto, Partner Logo & Global Brand (v1.22.76)
       if (targetEventId && !window.__regCloudBrandFetched) {
         window.__regCloudBrandFetched = true;
         const ep = gasEndpoint || DEFAULT_GAS_ENDPOINT;

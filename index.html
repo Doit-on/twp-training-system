@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.75</title>
+  <title>Training Center TWP - ระบบบริหารคำขอจัดอบรมและประเมินผล v1.22.76</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun -->
@@ -371,11 +371,12 @@
       }
     }
   </style>
-  <script src="assets/brand_manager.js?v=1.22.75" defer></script>
-  <script src="assets/card_order_manager.js?v=1.22.75" defer></script>
+  <script src="assets/brand_manager.js?v=1.22.76" defer></script>
+  <script src="assets/card_order_manager.js?v=1.22.76" defer></script>
+  <script src="assets/signature_manager.js?v=1.22.76" defer></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased">
-  <!-- Global Version Guard Banner (v1.22.75) -->
+  <!-- Global Version Guard Banner (v1.22.76) -->
   <div id="twpVersionGuardBanner" class="hidden fixed top-0 inset-x-0 z-[10000] bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white px-4 py-2.5 shadow-xl border-b border-white/25">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-2 font-bold">
@@ -412,10 +413,10 @@
       </div>
       <div class="flex items-center space-x-2 sm:space-x-3 text-xs">
         <!-- Release Notes Button on Landing -->
-        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.75">
+        <button type="button" onclick="openWhatsNewModal()" class="bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-300/40 backdrop-blur-sm font-bold flex items-center space-x-1.5 transition cursor-pointer" title="ดูรายละเอียดการอัปเดตระบบ v1.22.76">
           <i class="fa-solid fa-bullhorn text-amber-300 animate-pulse"></i>
           <span class="hidden sm:inline">อัปเดต</span>
-          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.75</span>
+          <span class="bg-emerald-500 text-white font-mono font-black text-[10px] px-1.5 py-0.2 rounded-full">v1.22.76</span>
         </button>
         <!-- Team Login Gate Button / User Badge -->
         <button id="landingLoginBtn" type="button" onclick="openSwitchProfileModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black px-3.5 py-1.5 rounded-xl shadow-md transition cursor-pointer flex items-center space-x-1.5">
@@ -458,7 +459,7 @@
       </div>
 
       <!-- Mandatory Login Gate Alert Card on Landing Page (if not logged in) -->
-      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.75) -->
+      <!-- Comprehensive Enterprise Team Sign-In Card (v1.22.76) -->
       <!-- Enterprise Sign-In Card (Standard Secure Authentication) -->
       <div id="landingLoginSection" class="max-w-xl mx-auto w-full bg-white text-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 space-y-4 text-left relative z-20 animate-fadeIn">
         
@@ -605,7 +606,7 @@
     <!-- Bottom Footer on Landing Page -->
     <div class="max-w-7xl mx-auto w-full px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-blue-200 border-t border-white/10 relative z-10 gap-2">
       <div>&copy; 2026 Training Center TWP - บริษัท ไทยวัฒนาพานิช จำกัด. All rights reserved.</div>
-      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.75 (Live Apps Script Engine)</div>
+      <div class="font-mono text-[11px] bg-white/10 px-3 py-1 rounded-full border border-white/15">EMS Enterprise Platform v1.22.76 (Live Apps Script Engine)</div>
     </div>
 
   </div>
@@ -629,7 +630,7 @@
           </button>
           <div class="sidebar-brand-text truncate">
             <div class="flex items-center space-x-1.5">
-              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.75"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.75</span></span>
+              <span onclick="openVersionReleaseModal()" class="bg-blue-400/20 hover:bg-blue-400/30 text-blue-200 text-[9px] font-mono px-1.5 py-0.5 rounded-full border border-blue-300/30 cursor-pointer transition flex items-center gap-1" title="คลิกดูรายละเอียดเวอร์ชัน v1.22.76"><i class="fa-solid fa-sparkles text-amber-300 text-[8px]"></i><span class="bg-emerald-500 text-white font-black px-2 py-0.5 rounded-full">v1.22.76</span></span>
             </div>
             <p class="text-[10px] text-blue-200 truncate">ระบบบริหารงานฝึกอบรม</p>
           </div>
@@ -905,7 +906,7 @@
       </button>
     </div>
 
-    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.75) -->
+    <!-- Role-Based Asynchronous Action Inbox Banner (v1.22.76) -->
     <div id="actionInboxBanner" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-[#08539E] text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-700/60 transition-all mb-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div class="flex items-center space-x-3">
@@ -989,7 +990,7 @@
     <!-- ========================================== -->
     <section id="view-dashboard" class="space-y-6">
 
-      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.75) -->
+      <!-- Admin Central Live Pipeline & Team A Requests Monitor (v1.22.76) -->
       <div id="adminTeamALiveMonitorCard" class="bg-white rounded-3xl border-2 border-emerald-400/80 shadow-md p-5 sm:p-6 space-y-4 animate-fadeIn">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1582,7 +1583,7 @@
         </button>
       </div>
 
-      <!-- Team A Submitted Requests Tracking Table (v1.22.75 - Top Priority View) -->
+      <!-- Team A Submitted Requests Tracking Table (v1.22.76 - Top Priority View) -->
       <div id="teamAMyRequestsCard" class="bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md p-5 space-y-4 max-w-4xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
           <div class="flex items-center space-x-3">
@@ -1657,7 +1658,7 @@
           </div>
         </div>
 
-        <!-- Orange Edit Notice Banner for Team A (v1.22.75) -->
+        <!-- Orange Edit Notice Banner for Team A (v1.22.76) -->
         <div id="teamAEditBanner" class="hidden mb-4 p-3.5 bg-amber-500/15 border border-amber-400/50 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-amber-900 animate-fadeIn">
           <div class="flex items-center space-x-2.5 text-xs">
             <i class="fa-solid fa-pen-to-square text-amber-600 text-sm"></i>
@@ -2063,8 +2064,8 @@
     <!-- ========================================== -->
     <section id="view-exec" class="hidden space-y-6">
 
-      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.75) -->
-      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.75) -->
+      <!-- Executive Annual Incident & Obstacle Ledger Widget (v1.22.76) -->
+      <!-- Executive Post-Approval Revision & Unlock Queue (v1.22.76) -->
       <div id="execRevisionQueueCard" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-amber-300/80 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
           <div class="flex items-center space-x-3">
@@ -2297,7 +2298,7 @@
 
       
       <!-- ============================================================================ -->
-      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.75)        -->
+      <!-- AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.76)        -->
       <!-- ============================================================================ -->
       <div id="aiNoShowScreeningCard" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-indigo-500/30 space-y-5">
         
@@ -3552,7 +3553,7 @@
 
   
     <!-- ========================================================================= -->
-    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.75)           -->
+    <!-- TAB 7: SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE (v1.22.76)           -->
     <!-- ========================================================================= -->
         <section id="view-salesImpact" class="hidden space-y-6">
 
@@ -4471,10 +4472,10 @@
               <i class="fa-solid fa-code-compare text-amber-300"></i>
               <span class="text-xs font-bold uppercase tracking-wider">รายละเอียดการปรับปรุงเวอร์ชัน (Version Release Notes)</span>
             </div>
-            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.75 Live</span>
+            <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">v1.22.76 Live</span>
           </div>
           <p class="text-xs text-blue-100 leading-relaxed">
-            <strong>v1.22.75 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
+            <strong>v1.22.76 (Enterprise Compact QR & Drive Standard):</strong> ปรับขนาดหน้าต่างแท่นแสดงผล QR Code ให้กะทัดรัด (Compact Responsive) รองรับโน้ตบุ๊กทุกขนาดหน้าจอ, เพิ่มปุ่มปิดหน้าต่างทั้งบน ล่าง และกด Esc/คลิกนอกกรอบเพื่อปิดได้ทันที, พร้อมกำหนด Google Drive โฟลเดอร์กลางสำหรับเก็บเอกสารโครงการ
           </p>
           <div class="pt-1 flex items-center justify-between text-[11px] text-blue-200">
             <span>ฐานข้อมูล: Google Sheets + Local Offline Cache</span>
@@ -5134,7 +5135,7 @@
         </div>
         <div class="bg-blue-50 border border-blue-200 rounded-2xl p-2.5">
           <div class="text-[10px] text-blue-700 font-bold">เวอร์ชันเครื่องนี้ / เซิร์ฟเวอร์</div>
-          <div id="modalVersionMatchBadge" class="font-mono font-black text-blue-900 text-sm mt-0.5">v1.22.75 ✓</div>
+          <div id="modalVersionMatchBadge" class="font-mono font-black text-blue-900 text-sm mt-0.5">v1.22.76 ✓</div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex items-center justify-between gap-1">
           <div>
@@ -5514,7 +5515,7 @@
   <!-- MODAL: SWITCH OPERATOR PROFILE (เลือกโปรไฟล์) -->
   <!-- ========================================== -->
   <!-- ======================================================== -->
-  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.75) -->
+  <!-- MODAL: ENTERPRISE TEAM AUTHENTICATION & LOGIN HUB (v1.22.76) -->
   <!-- ======================================================== -->
   <div id="switchProfileModal" class="hidden fixed inset-0 z-[9990] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 space-y-0">
@@ -5528,7 +5529,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Authentication Gate</span>
-              <span class="text-xs text-slate-300">v1.22.75</span>
+              <span class="text-xs text-slate-300">v1.22.76</span>
             </div>
             <h3 class="font-black text-white text-base sm:text-lg mt-0.5">เข้าสู่ระบบประจำทีม (Team Sign-In)</h3>
           </div>
@@ -6303,7 +6304,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         courseTopics: ['อบรมคศ.3-4 นวัตกรรมการเรียนรู้', 'Active Learning สู่สมรรถนะผู้เรียน', 'Coding & STEM Education', 'เทคนิคการวัดและประเมินผล', 'AI เพื่อการจัดการเรียนการสอน'],
         speakerTypes: ['อาจารย์ที่ปรึกษา', 'ทีมวิชาการภายใน', 'อาจารย์ภายนอก', 'Supplier/Partner'],
         venueTypes: ['โรงเรียน', 'โรงแรม', 'ออนไลน์ (Zoom/Meet)', 'หอประชุมประจำจังหวัด', 'สำนักงานเขตพื้นที่การศึกษา (สพป./สพม.)'],
-        teamBSpeakers: ['ศ.ดร.ประสาน ปัญญาเลิศ', 'ดร.สมเกียรติ นวัตกรรม (ทีมวิชาการ)', 'อาจารย์ที่ปรึกษา'],
+        teamBSpeakers: ['อาจารย์ที่ปรึกษา', 'วิทยากรประจำหลักสูตร'],
         transportDetails: ['รถตู้รับ-ส่งสนามบิน-โรงแรม', 'รถตู้รับ-ส่งสถานีรถไฟ-โรงเรียน', 'รถตู้บริษัทพร้อมคนขับ']
       }
     };
@@ -6313,7 +6314,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
 
     // Landing Page Navigation & Authentication Gate
     
-    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.75) -------------------
+    // ------------------- ENTERPRISE TEAM AUTHENTICATION HANDLERS (v1.22.76) -------------------
     
     
 
@@ -7597,7 +7598,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         if (epInput) epInput.value = AppState.gasEndpoint;
       }
 
-      // 1.1 Check Release Notes Popup (v1.22.75) and Mandatory Login Gate on System Enter
+      // 1.1 Check Release Notes Popup (v1.22.76) and Mandatory Login Gate on System Enter
       checkAndShowWhatsNewOnEnter();
       
       // 2. Fetch latest cloud updates asynchronously in background without blocking UI
@@ -8003,7 +8004,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     // FILE MANAGEMENT, DISPLAY & CANCELLATION CONTROLLER
     // -------------------------------------------------------------------------
 
-    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.75 Strict Per-Event Multi-File)
+    // 1. EXCEL ATTENDEE IMPORT FILE MANAGEMENT (v1.22.76 Strict Per-Event Multi-File)
     function getUploadedFilesForEvent(eventId) {
       if (!eventId) return [];
       const targetUpper = String(eventId).trim().toUpperCase();
@@ -8571,7 +8572,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- 6-Pillar Operation Readiness Checklist (v1.22.75) -->
+            <!-- 6-Pillar Operation Readiness Checklist (v1.22.76) -->
             <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 border border-indigo-100 shadow-xs space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -8611,7 +8612,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               </div>
             </div>
 
-            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.75) -->
+            <!-- On-Site Incident & Obstacle Logger Collapsible (v1.22.76) -->
             <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200/80 space-y-3">
               <div class="flex items-center justify-between cursor-pointer" onclick="document.getElementById('incBox_${req.eventId}').classList.toggle('hidden')">
                 <div class="flex items-center space-x-2 text-xs font-bold text-amber-900">
@@ -12254,7 +12255,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         '</style></head><body>' +
         '<div class="header">' +
         '<div><h2 style="margin:0; color:#08539E; font-size:16pt;">บริษัท ไทยวัฒนาพานิช จำกัด (TWP)</h2><div style="font-size:11pt; color:#475569;">รายงานสรุปการกระทบยอดงบประมาณจัดอบรมกับยอดขายจริง ประจำปี 2569</div></div>' +
-        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.75<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
+        '<div style="text-align:right; font-size:9pt; color:#64748b;">ออกโดยระบบ EMS Enterprise v1.22.76<br>วันที่พิมพ์: ' + new Date().toLocaleDateString('th-TH') + '</div>' +
         '</div>' +
         '<div style="display:flex; justify-content:space-between; background:#f8fafc; padding:8px 12px; border-radius:6px; margin-bottom:10px; font-size:10pt;">' +
         '<div>โครงการทั้งหมด: <strong>' + projects.length + ' โครงการ</strong></div>' +
@@ -13877,7 +13878,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       if (Array.isArray(req.speakers) && req.speakers.length > 0) {
         return req.speakers;
       }
-      const primaryName = req.teamBSpeaker || req.speakerType || 'ศ.ดร.ประสาน ปัญญาเลิศ';
+      const primaryName = req.teamBSpeaker || req.speakerType || '';
       const defaultRole = 'วิทยากรประจำหลักสูตร ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้';
       req.speakers = [
         {
@@ -13937,9 +13938,26 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       const req = AppState.requests.find(r => r.eventId === eventId);
       if (!req || !req.speakers || !req.speakers[index]) return;
       harvestTeamBSpeakersFromDOM(eventId);
-      req.speakers[index].signature = null;
-      if (index === 0) req.speakerSignature = null;
+      req.speakers[index].signature = '';
+      if (index === 0) req.speakerSignature = '';
       localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
+      try {
+        const cached = localStorage.getItem('twp_event_signatures_' + eventId);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (index === 0) parsed.speakerSignature = '';
+          localStorage.setItem('twp_event_signatures_' + eventId, JSON.stringify(parsed));
+        }
+      } catch (e) { console.warn('Clear local sig cache warning:', e); }
+      if (AppState.gasEndpoint) {
+        postToBackend('SAVE_EVENT_SIGNATURES', {
+          eventId: eventId,
+          speakers: req.speakers,
+          speakerName: req.teamBSpeaker || '',
+          clearSpeakerSignature: index === 0,
+          operatorName: AppState.operatorName || 'ฝ่ายวิชาการ (ทีม B)'
+        }).catch(err => console.warn('Cloud remove speaker signature warning:', err));
+      }
       renderTeamBQueue();
     }
 
@@ -14095,9 +14113,11 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       event.target.value = '';
     }
 
-    function confirmSpeakerSignatureModal() {
+    async function confirmSpeakerSignatureModal() {
       if (!currentSigningSpeakerEventId) return;
-      const req = AppState.requests.find(r => r.eventId === currentSigningSpeakerEventId);
+      const eventId = currentSigningSpeakerEventId;
+      const spkIdx = currentSigningSpeakerIndex;
+      const req = AppState.requests.find(r => r.eventId === eventId);
       if (!req) return;
 
       const spkName = document.getElementById('spkSigModalName')?.value.trim();
@@ -14109,25 +14129,55 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       } else if (hasDrawnSpkSig && spkSigCanvasElem) {
         signatureDataUrl = spkSigCanvasElem.toDataURL('image/png');
       }
+      if (signatureDataUrl && window.TWPSignatureManager) {
+        signatureDataUrl = await window.TWPSignatureManager.compressSignatureDataUrl(signatureDataUrl);
+      }
 
       if (!req.speakers) getEventSpeakers(req);
-      if (req.speakers[currentSigningSpeakerIndex]) {
-        if (spkName) req.speakers[currentSigningSpeakerIndex].name = spkName;
-        if (spkRole) req.speakers[currentSigningSpeakerIndex].role = spkRole;
+      if (req.speakers[spkIdx]) {
+        if (spkName) req.speakers[spkIdx].name = spkName;
+        if (spkRole) req.speakers[spkIdx].role = spkRole;
         if (signatureDataUrl) {
-          req.speakers[currentSigningSpeakerIndex].signature = signatureDataUrl;
+          req.speakers[spkIdx].signature = signatureDataUrl;
         }
       }
 
       req.teamBSpeaker = req.speakers.map(s => s.name).filter(Boolean).join(', ');
-      if (currentSigningSpeakerIndex === 0 && signatureDataUrl) {
+      if (spkIdx === 0 && signatureDataUrl) {
         req.speakerSignature = signatureDataUrl;
       }
 
       localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
       closeSpeakerSignatureModal();
-      showAlert('บันทึกลายเซ็นและข้อมูลวิทยากรเรียบร้อยแล้ว', 'success');
       renderTeamBQueue();
+
+      if (AppState.gasEndpoint) {
+        showAlert('กำลังอัปโหลดและซิงค์ลายเซ็นวิทยากรขึ้นฐานข้อมูลกลาง...', 'info');
+        try {
+          const res = await postToBackend('SAVE_EVENT_SIGNATURES', {
+            eventId: eventId,
+            speakerIndex: spkIdx,
+            speakerName: req.teamBSpeaker,
+            speakerRole: spkRole || (req.speakers[0] && req.speakers[0].role) || 'วิทยากรประจำหลักสูตร',
+            speakerSignature: req.speakerSignature || '',
+            speakers: req.speakers,
+            operatorName: AppState.operatorName || 'ฝ่ายวิชาการ (ทีม B)'
+          });
+          if (res && res.status === 'SUCCESS' && res.data) {
+            if (res.data.speakerSignature) req.speakerSignature = res.data.speakerSignature;
+            if (Array.isArray(res.data.speakers)) req.speakers = res.data.speakers;
+            localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
+            showAlert('บันทึกลายเซ็นวิทยากรและซิงค์ขึ้น Google Sheets / Drive สำเร็จแล้ว', 'success');
+            renderTeamBQueue();
+            return;
+          }
+          showAlert('⚠️ ซิงค์ลายเซ็นขึ้นคลาวด์ไม่สำเร็จ: ' + ((res && res.message) || 'กรุณาตรวจสอบการ Deploy Apps Script v1.22.76'), 'warning');
+        } catch (err) {
+          showAlert('⚠️ ไม่สามารถซิงค์ลายเซ็นขึ้นคลาวด์ได้: ' + (err && err.message ? err.message : err), 'warning');
+        }
+      } else {
+        showAlert('บันทึกลายเซ็นและข้อมูลวิทยากรเรียบร้อยแล้ว', 'success');
+      }
     }
 
     function syncOnsiteToTeamB(eventId) {
@@ -14170,7 +14220,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       if (choice === 'NIPON') {
         req.approvedBy = 'คุณนิพนธ์ ศรแก้ว';
         req.approverRole = 'ผู้จัดการทั่วไป';
-        req.approverSignature = TWP_EXECUTIVE_SIG_SVG;
+        req.approverSignature = '';
       } else {
         req.approvedBy = 'คุณอินทิรา บุนนาค';
         req.approverRole = 'กรรมการผู้จัดการ';
@@ -14953,24 +15003,28 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         targetSalesPerHead: targetSalesPerHead,
         approverSignature: req.approverSignature || null,
         speakerSignature: (() => {
+          const clean = (s) => window.TWPSignatureManager ? window.TWPSignatureManager.sanitizeSignatureSrc(s) : (s || '');
+          const cloudSig = clean(req.speakerSignature) || clean(Array.isArray(req.speakers) && req.speakers[0] ? req.speakers[0].signature : '');
+          if (cloudSig) return cloudSig;
           try {
             const saved = localStorage.getItem('twp_event_signatures_' + req.eventId);
             if (saved) {
               const p = JSON.parse(saved);
-              if (p.speakerSignature) return p.speakerSignature;
+              if (clean(p.speakerSignature)) return clean(p.speakerSignature);
             }
-          } catch(e) {}
-          return req.speakerSignature || (req.eventId === 'EVT-20261116-5111' ? 'assets/speaker_elaine_li_sig.png' : null);
+          } catch(e) { console.warn('Read local speakerSignature warning:', e); }
+          return (req.eventId === 'EVT-20261116-5111' ? 'assets/speaker_elaine_li_sig.png' : '');
         })(),
         speakerName: (() => {
+          if (req.teamBSpeaker) return req.teamBSpeaker;
           try {
             const saved = localStorage.getItem('twp_event_signatures_' + req.eventId);
             if (saved) {
               const p = JSON.parse(saved);
               if (p.speakerName) return p.speakerName;
             }
-          } catch(e) {}
-          return req.teamBSpeaker || (req.eventId === 'EVT-20261116-5111' ? '黎艳玲 Elaine Li' : 'ศ.ดร.ประสาน ปัญญาเลิศ');
+          } catch(e) { console.warn('Read local speakerName warning:', e); }
+          return (req.eventId === 'EVT-20261116-5111' ? '黎艳玲 Elaine Li' : '');
         })(),
         speakerRole: (() => {
           try {
@@ -14979,7 +15033,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               const p = JSON.parse(saved);
               if (p.speakerRole) return p.speakerRole;
             }
-          } catch(e) {}
+          } catch(e) { console.warn('Read local speakerRole warning:', e); }
           return req.speakerType || (req.eventId === 'EVT-20261116-5111' ? 'Academic Services Consultant' : 'วิทยากรประจำหลักสูตร');
         })(),
         speakerOrg: (req.eventId === 'EVT-20261116-5111' ? 'National Geographic Learning' : 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้'),
@@ -14987,7 +15041,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
         totalAvg: totalAvg,
         totalAvgPct: totalAvgPct,
         ratingGrade: ratingGrade,
-        teamBSpeaker: req.teamBSpeaker || 'ศ.ดร.ประสาน ปัญญาเลิศ',
+        teamBSpeaker: req.teamBSpeaker || '',
         teamBNotes: req.teamBNotes || 'หลักสูตรและวิทยากรมีความพร้อม สอดคล้องตามมาตรฐานวิชาการของบริษัทฯ',
         needAccom: needAccom,
         roomCount: req.roomCount || 0,
@@ -15041,23 +15095,30 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
     // MASTER E-CERTIFICATE RENDERER (A4 LANDSCAPE CENTRAL TEMPLATE)
     // -------------------------------------------------------------------------
     const TWP_INTIRA_BUNNAG_SIG_BASE64 = "data:image/jpeg;base64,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";
-    const TWP_EXECUTIVE_SIG_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50"><path d="M15 35 Q 35 10, 60 25 T 100 20 T 140 28 Q 160 35, 170 20" stroke="#08539E" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M45 28 Q 65 42, 85 22 T 120 32" stroke="#08539E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M75 15 L 75 38" stroke="#08539E" stroke-width="1.8" fill="none"/></svg>');
-    const TWP_SPEAKER_SIG_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50"><path d="M20 30 C 40 10, 50 40, 70 20 C 90 5, 110 35, 130 15 C 145 2, 160 25, 170 18" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M50 35 Q 80 45, 110 32" stroke="#334155" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>');
+    // Zero fake placeholder SVGs — real signatures or clean blank line only (v1.22.76)
 
     function renderA4CertificateMasterHtmlClient(d) {
+      const cleanSig = (s) => window.TWPSignatureManager ? window.TWPSignatureManager.sanitizeSignatureSrc(s) : (s && !String(s).startsWith('data:image/svg+xml') && s !== 'OFFICIAL_DIGITAL_SIGNATURE' ? String(s).trim() : '');
+      const renderSig = (s, alt, maxH) => window.TWPSignatureManager
+        ? window.TWPSignatureManager.renderSignatureImgHtml(s, alt, maxH)
+        : (cleanSig(s)
+            ? `<img src="${cleanSig(s)}" style="max-height:${maxH}px; max-width:160px; object-fit:contain; mix-blend-mode:multiply;" alt="${alt}">`
+            : `<div style="height:32px; border-bottom:1px dashed #cbd5e1; width:120px; margin:0 auto;"></div>`);
+
       const isEvt5111 = (d.eventId === 'EVT-20261116-5111');
-      const speakerName = d.speakerName || d.teamBSpeaker || (isEvt5111 ? '黎艳玲 Elaine Li' : 'ศ.ดร.ประสาน ปัญญาเลิศ');
+      const speakerName = d.speakerName || d.teamBSpeaker || (isEvt5111 ? '黎艳玲 Elaine Li' : '');
       const speakerRole = d.speakerRole || d.speakerType || (isEvt5111 ? 'Academic Services Consultant' : 'วิทยากรประจำหลักสูตร');
       const speakerOrg = d.speakerOrg || (isEvt5111 ? 'National Geographic Learning' : 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้');
-      
-      // Determine speaker signature
-      const speakerSigSrc = d.speakerSignature || (isEvt5111 ? 'assets/speaker_elaine_li_sig.png' : TWP_SPEAKER_SIG_SVG);
-      let execSigSrc = d.approverSignature;
+
+      const speakerSigSrc = cleanSig(d.speakerSignature) || (isEvt5111 ? 'assets/speaker_elaine_li_sig.png' : '');
+      let execSigSrc = cleanSig(d.approverSignature);
       const isIntira = (d.approvedBy && d.approvedBy.includes('อินทิรา')) || (d.approverRole && d.approverRole.includes('กรรมการผู้จัดการ')) || (d.eventId === 'EVT-20261116-5111');
       if (isIntira) { d.approvedBy = 'คุณอินทิรา บุนนาค'; d.approverRole = 'กรรมการผู้จัดการ'; }
-      if (!execSigSrc || execSigSrc === 'OFFICIAL_DIGITAL_SIGNATURE') {
-        execSigSrc = isIntira ? TWP_INTIRA_BUNNAG_SIG_BASE64 : TWP_EXECUTIVE_SIG_SVG;
+      if (!execSigSrc && isIntira) {
+        execSigSrc = TWP_INTIRA_BUNNAG_SIG_BASE64;
       }
+      const speakerSigHtml = renderSig(speakerSigSrc, 'ลายเซ็นวิทยากร', 42);
+      const execSigHtml = renderSig(execSigSrc, 'ลายเซ็นผู้บริหาร', 40);
 
       // Count registered attendees for this event if available
       const localStoreKey = 'twp_onsite_attendees_' + d.eventId;
@@ -15193,10 +15254,10 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               <!-- Speaker Signature Column -->
               <div style="text-align:center;">
                 <div style="height:42px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:4px;">
-                  <img src="${speakerSigSrc}" style="max-height:42px; max-width:160px; object-fit:contain; mix-blend-mode:multiply;" alt="ลายเซ็นวิทยากร">
+                  ${speakerSigHtml}
                 </div>
-                <div style="font-size:11pt; font-weight:700; color:#1e293b;">( ${speakerName} )</div>
-                <div style="font-size:9pt; color:#64748b; font-weight:600;">${speakerRole}</div>
+                <div style="font-size:11pt; font-weight:700; color:#1e293b;">${speakerName ? ('( ' + speakerName + ' )') : speakerRole}</div>
+                ${(speakerName && speakerRole !== speakerName) ? `<div style="font-size:9pt; color:#64748b; font-weight:600;">${speakerRole}</div>` : ''}
                 <div style="font-size:8.5pt; color:#08539E; font-weight:bold;">${speakerOrg}</div>
               </div>
 
@@ -15211,7 +15272,7 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
               <!-- Executive Director Signature Column -->
               <div style="text-align:center;">
                 <div style="height:42px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:4px;">
-                  <img src="${execSigSrc}" style="max-height:40px; max-width:140px; object-fit:contain;" alt="ลายเซ็นผู้บริหาร">
+                  ${execSigHtml}
                 </div>
                 <div style="font-size:11pt; font-weight:700; color:#1e293b;">( ${d.approvedBy || 'คุณอินทิรา บุนนาค'} )</div>
                 <div style="font-size:9pt; color:#64748b;">${d.approverRole || 'กรรมการผู้จัดการ'}</div>
@@ -15589,7 +15650,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:10px; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-file-contract mr-1 text-[#08539E]"></i>
-              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.75)
+              รายงานประเมินและวิเคราะห์ต้นทุนการจัดอบรม A4 • ออกโดย TWP Training Enterprise Platform (v1.22.76)
             </div>
             <div>
               หน้า 1/1 • ${d.eventId}
@@ -15768,7 +15829,7 @@ function renderA4EvalReportHtmlClient(d) {
           <div style="border-top:1px dashed #cbd5e1; margin-top:14px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#64748b;">
             <div>
               <i class="fa-solid fa-shield-halved" style="color:#08539E; margin-right:4px;"></i>
-              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.75)
+              เอกสารอิเล็กทรอนิกส์มาตรฐาน A4 ออกโดย TWP Training Enterprise Management System (EMS v1.22.76)
             </div>
             <div>
               รหัสอ้างอิง: <span style="font-family:monospace; font-weight:700; color:#0f172a;">${d.eventId}</span> | หน้า 1/1
@@ -15941,7 +16002,7 @@ function renderA4EvalReportHtmlClient(d) {
           </table>
 
           <div style="margin-top:14px; padding-top:4px; border-top:1px solid #e2e8f0; font-size:8.5pt; color:#94a3b8; text-align:center;">
-            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.75) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
+            เอกสารฉบับนี้สร้างโดยระบบ Training Center TWP (EMS Enterprise Platform v1.22.76) • ใช้สำหรับติดตามและควบคุมผลการปฏิบัติงานภายใน (PPC Standard)
           </div>
         </div>
       `;
@@ -16231,7 +16292,7 @@ function renderA4EvalReportHtmlClient(d) {
       }
       if (opInput) opInput.value = currentProfile.name;
 
-      // Update Sidebar Profile (v1.17.0 / v1.22.75)
+      // Update Sidebar Profile (v1.17.0 / v1.22.76)
       const sideName = document.getElementById('sideUserName');
       const sideRole = document.getElementById('sideUserRole');
       const sideAvatar = document.getElementById('sideUserAvatar');
@@ -16721,7 +16782,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     // ------------------- PRESENCE & COLLABORATION ENGINE -------------------
 
-    const CLIENT_APP_VERSION = 'v1.22.75';
+    const CLIENT_APP_VERSION = 'v1.22.76';
     let _detectedNewerVersion = '';
 
     function getActiveWorkingEventId() {
@@ -17267,7 +17328,7 @@ function renderA4EvalReportHtmlClient(d) {
       return p;
     }
 
-    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.75) -------------------
+    // ------------------- THAI NAME & SCHOOL CLEANING HELPERS (v1.22.76) -------------------
 
     function cleanThaiNameBackend(name) {
       if (!name) return '';
@@ -17310,7 +17371,7 @@ function renderA4EvalReportHtmlClient(d) {
 
 
     // =========================================================================
-    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.75)
+    // SALES OPPORTUNITY & CHURN THREAT INTELLIGENCE & RECONCILIATION (v1.22.76)
     // =========================================================================
 
     let currentSalesImpactEventId = 'EVT-20261116-5111';
@@ -17324,7 +17385,7 @@ function renderA4EvalReportHtmlClient(d) {
 
     
     // -------------------------------------------------------------------------
-    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.75)
+    // TEAM B PRE-REGISTRATION & RSVP STUDIO ENGINE (v1.22.76)
     // -------------------------------------------------------------------------
     let activePreRegStudioEventId = null;
 
@@ -18579,7 +18640,7 @@ function openLandingRsvpModal() {
 
 
     // ========================================================
-    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.75)
+    // ONSITE REGISTRATION & CHECK-IN MODULE (v1.22.76)
     // ========================================================
     let currentRegEventId = null;
     
@@ -19124,7 +19185,7 @@ function openLandingRsvpModal() {
     }
 
     // ============================================================================
-    // UNIVERSAL MULTI-FORMAT ATTENDEE EXCEL PARSER (v1.22.75)
+    // UNIVERSAL MULTI-FORMAT ATTENDEE EXCEL PARSER (v1.22.76)
     // Supports: Google Form Exports, Duplicate Headers (คำนำหน้าชื่อ x2),
     // Merged Registration Sheets (3-row Title Banner + Merged Prefix/Name),
     // Leading Blank Column A, & Cross-Sheet Smart Enrichment!
@@ -19724,7 +19785,7 @@ function openLandingRsvpModal() {
     }
 
     // ============================================================================
-    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.75)
+    // AI ATTENDANCE & NO-SHOW SCREENING / VENUE SIZING FORECASTER (v1.22.76)
     // ============================================================================
     function toggleSchoolReliabilityList() {
       const container = document.getElementById('containerSchoolReliabilityList');
@@ -20336,15 +20397,16 @@ function updateRegKpis() {
         if (cached) saved = JSON.parse(cached);
       } catch(e) {}
 
-      // Fallback to request fields
+      const cleanSig = (s) => window.TWPSignatureManager ? window.TWPSignatureManager.sanitizeSignatureSrc(s) : (s || '');
       const is5111 = (eventId === 'EVT-20261116-5111');
-      const speakerName = saved?.speakerName || req?.teamBSpeaker || (is5111 ? '黎艳玲 Elaine Li' : 'ศ.ดร.ประสาน ปัญญาเลิศ');
-      const speakerRole = saved?.speakerRole || (is5111 ? 'Academic Services Consultant' : 'วิทยากรประจำหลักสูตร');
-      const speakerDataUrl = saved?.speakerSignature || req?.speakerSignature || (is5111 ? 'assets/speaker_elaine_li_sig.png' : '');
+      const cloudSpkSig = cleanSig(req?.speakerSignature) || cleanSig(Array.isArray(req?.speakers) && req.speakers[0] ? req.speakers[0].signature : '');
+      const speakerName = req?.teamBSpeaker || saved?.speakerName || (is5111 ? '黎艳玲 Elaine Li' : '');
+      const speakerRole = saved?.speakerRole || (Array.isArray(req?.speakers) && req.speakers[0]?.role) || (is5111 ? 'Academic Services Consultant' : 'วิทยากรประจำหลักสูตร');
+      const speakerDataUrl = cloudSpkSig || cleanSig(saved?.speakerSignature) || (is5111 ? 'assets/speaker_elaine_li_sig.png' : '');
 
-      const execName = saved?.approvedBy || req?.approvedBy || 'คุณอินทิรา บุนนาค';
-      const execRole = saved?.approverRole || req?.approverRole || 'กรรมการผู้จัดการ';
-      const execDataUrl = saved?.approverSignature || req?.approverSignature || '';
+      const execName = req?.approvedBy || saved?.approvedBy || 'คุณอินทิรา บุนนาค';
+      const execRole = req?.approverRole || saved?.approverRole || 'กรรมการผู้จัดการ';
+      const execDataUrl = cleanSig(req?.approverSignature) || cleanSig(saved?.approverSignature) || (execName.includes('อินทิรา') ? TWP_INTIRA_BUNNAG_SIG_BASE64 : '');
 
       sigStudioState.speaker.name = speakerName;
       sigStudioState.speaker.role = speakerRole;
@@ -20520,15 +20582,18 @@ function updateRegKpis() {
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result;
+      reader.onload = async function(e) {
+        let dataUrl = e.target.result;
+        if (window.TWPSignatureManager) {
+          dataUrl = await window.TWPSignatureManager.compressSignatureDataUrl(dataUrl);
+        }
         if (type === 'SPEAKER') {
           sigStudioState.speaker.dataUrl = dataUrl;
         } else {
           sigStudioState.executive.dataUrl = dataUrl;
         }
         updateSigPreviews();
-        showAlert(`โหลดไฟล์ลายเซ็น ${file.name} สำเร็จแล้ว`, 'success');
+        showAlert(`โหลดและย่อขนาดไฟล์ลายเซ็น ${file.name} สำเร็จแล้ว (พร้อมซิงค์ขึ้น Cloud)`, 'success');
       };
       reader.readAsDataURL(file);
     }
@@ -20539,7 +20604,7 @@ function updateRegKpis() {
       const spkName = document.getElementById('speakerSigPreviewName');
       const spkRole = document.getElementById('speakerSigPreviewRole');
 
-      const currentSpkName = document.getElementById('sigStudioSpeakerName')?.value || sigStudioState.speaker.name || 'ศ.ดร.ประสาน ปัญญาเลิศ';
+      const currentSpkName = document.getElementById('sigStudioSpeakerName')?.value || sigStudioState.speaker.name || 'วิทยากรประจำหลักสูตร';
       const currentSpkRole = document.getElementById('sigStudioSpeakerRole')?.value || sigStudioState.speaker.role || 'วิทยากรประจำหลักสูตร';
 
       if (spkName) spkName.innerText = `( ${currentSpkName} )`;
@@ -20585,12 +20650,20 @@ function updateRegKpis() {
 
       try {
         if (AppState.gasEndpoint) {
-          const res = await postToBackend('GET_SIGNATURES_VAULT', { personName: name, type: type });
-          if (res && res.found && res.signatureData) {
+          const res = await postToBackend('GET_SIGNATURES_VAULT', { name: name, personName: name, signatoryType: type, type: type });
+          const payloadData = (res && res.data) ? res.data : res;
+          let foundSig = '';
+          if (payloadData && payloadData.found && payloadData.signatureData) {
+            foundSig = payloadData.signatureData;
+          } else if (Array.isArray(payloadData)) {
+            const m = payloadData.find(it => it && String(it.name || '').trim() === name);
+            if (m) foundSig = m.signatureData || (m.driveFileId ? ('https://lh3.googleusercontent.com/d/' + m.driveFileId) : '');
+          }
+          if (foundSig) {
             if (type === 'SPEAKER') {
-              sigStudioState.speaker.dataUrl = res.signatureData;
+              sigStudioState.speaker.dataUrl = foundSig;
             } else {
-              sigStudioState.executive.dataUrl = res.signatureData;
+              sigStudioState.executive.dataUrl = foundSig;
             }
             updateSigPreviews();
             if (!silent) showAlert(`ดึงลายเซ็นของ "${name}" จากคลังกลางสำเร็จแล้ว`, 'success');
@@ -20647,18 +20720,34 @@ function updateRegKpis() {
       if (AppState.gasEndpoint) {
         showAlert('กำลังส่งและจัดเก็บไฟล์ลายเซ็นไปยัง Google Drive & Sheet คลังกลาง...', 'info');
         try {
+          const compressed = window.TWPSignatureManager ? await window.TWPSignatureManager.compressSignatureDataUrl(dataUrl) : dataUrl;
           const res = await postToBackend('SAVE_SIGNATURE_TO_VAULT', {
+            name: name,
+            role: role,
+            signatoryType: type,
             personName: name,
             personRole: role,
             type: type,
-            signatureData: dataUrl
+            signatureData: compressed,
+            operatorName: AppState.operatorName || 'ฝ่ายวิชาการ (ทีม B)'
           });
-          if (res && res.success) {
+          const resData = (res && res.data) ? res.data : res;
+          if ((res && res.status === 'SUCCESS') || (resData && resData.success)) {
+            if (resData && resData.signatureData) {
+              localStorage.setItem(localVaultKey, resData.signatureData);
+              if (type === 'SPEAKER') sigStudioState.speaker.dataUrl = resData.signatureData;
+              else sigStudioState.executive.dataUrl = resData.signatureData;
+              updateSigPreviews();
+            }
             showAlert(`บันทึกลายเซ็นของ "${name}" เข้าสู่ Google Drive (TWP_Signatures_Vault) สำเร็จแล้ว`, 'success');
             return;
           }
+          showAlert('⚠️ บันทึกเข้าคลังกลางบน Cloud ไม่สำเร็จ: ' + ((res && res.message) || 'กรุณาตรวจสอบ Apps Script'), 'warning');
+          return;
         } catch(e) {
           console.warn('Backend vault error, saved locally:', e);
+          showAlert('⚠️ เชื่อมต่อ Cloud ไม่สำเร็จ (สำรองไว้ในเครื่องนี้ชั่วคราว): ' + (e && e.message ? e.message : e), 'warning');
+          return;
         }
       }
 
@@ -20692,47 +20781,80 @@ function updateRegKpis() {
         return;
       }
 
-      const speakerName = document.getElementById('sigStudioSpeakerName')?.value?.trim() || sigStudioState.speaker.name;
-      const speakerRole = document.getElementById('sigStudioSpeakerRole')?.value?.trim() || sigStudioState.speaker.role;
-      const speakerSig = sigStudioState.speaker.dataUrl;
+      const speakerName = document.getElementById('sigStudioSpeakerName')?.value?.trim() || sigStudioState.speaker.name || '';
+      const speakerRole = document.getElementById('sigStudioSpeakerRole')?.value?.trim() || sigStudioState.speaker.role || 'วิทยากรประจำหลักสูตร';
+      let speakerSig = sigStudioState.speaker.dataUrl || '';
+      if (speakerSig && window.TWPSignatureManager) {
+        speakerSig = await window.TWPSignatureManager.compressSignatureDataUrl(speakerSig);
+      }
 
-      const approvedBy = document.getElementById('sigStudioExecName')?.value?.trim() || sigStudioState.executive.name;
-      const approverRole = document.getElementById('sigStudioExecRole')?.value?.trim() || sigStudioState.executive.role;
-      const approverSig = sigStudioState.executive.dataUrl;
+      const approvedBy = document.getElementById('sigStudioExecName')?.value?.trim() || sigStudioState.executive.name || '';
+      const approverRole = document.getElementById('sigStudioExecRole')?.value?.trim() || sigStudioState.executive.role || '';
+      let approverSig = sigStudioState.executive.dataUrl || '';
+      if (approverSig && window.TWPSignatureManager) {
+        approverSig = await window.TWPSignatureManager.compressSignatureDataUrl(approverSig);
+      }
 
       const eventSigData = {
         eventId: eventId,
         speakerName: speakerName,
         speakerRole: speakerRole,
         speakerSignature: speakerSig,
+        clearSpeakerSignature: !speakerSig,
         approvedBy: approvedBy,
         approverRole: approverRole,
         approverSignature: approverSig,
+        clearApproverSignature: !approverSig,
+        operatorName: AppState.operatorName || 'ฝ่ายวิชาการ (ทีม B)',
         updatedAt: new Date().toISOString()
       };
 
-      // 1. Save to local storage for instant certificate rendering
-      localStorage.setItem('twp_event_signatures_' + eventId, JSON.stringify(eventSigData));
-
-      // 2. Update request in AppState if available
       const req = AppState.requests?.find(r => r.eventId === eventId);
-      if (req) {
-        req.teamBSpeaker = speakerName;
-        req.speakerType = speakerRole;
-        req.speakerSignature = speakerSig;
-        req.approvedBy = approvedBy;
-        req.approverRole = approverRole;
-        req.approverSignature = approverSig;
-      }
+      const applyToLocalState = (finalSpkSig, finalExecSig, finalSpeakers) => {
+        const persisted = Object.assign({}, eventSigData, {
+          speakerSignature: finalSpkSig,
+          approverSignature: finalExecSig
+        });
+        localStorage.setItem('twp_event_signatures_' + eventId, JSON.stringify(persisted));
+        if (req) {
+          req.teamBSpeaker = speakerName;
+          req.speakerType = speakerRole;
+          req.speakerSignature = finalSpkSig;
+          req.approvedBy = approvedBy;
+          req.approverRole = approverRole;
+          req.approverSignature = finalExecSig;
+          req.speakers = Array.isArray(finalSpeakers) && finalSpeakers.length > 0
+            ? finalSpeakers
+            : [{ name: speakerName, role: speakerRole, dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้', signature: finalSpkSig }];
+          localStorage.setItem('twp_requests_store', JSON.stringify(AppState.requests));
+        }
+      };
 
-      // 3. Post to backend
+      applyToLocalState(speakerSig, approverSig, req ? req.speakers : null);
+
       if (AppState.gasEndpoint) {
-        postToBackend('SAVE_EVENT_SIGNATURES', eventSigData).then(res => {
-          console.log('Event signatures synced to cloud:', res);
-        }).catch(err => console.warn('Offline event signature save'));
+        showAlert('กำลังอัปโหลดและบันทึกลายเซ็นโครงการขึ้น Google Drive & Google Sheets...', 'info');
+        try {
+          const res = await postToBackend('SAVE_EVENT_SIGNATURES', eventSigData);
+          if (res && res.status === 'SUCCESS' && res.data) {
+            const cloudSpk = res.data.speakerSignature !== undefined ? res.data.speakerSignature : speakerSig;
+            const cloudExec = res.data.approverSignature !== undefined ? res.data.approverSignature : approverSig;
+            applyToLocalState(cloudSpk, cloudExec, res.data.speakers);
+            if (typeof notifyDataUpdated === 'function') notifyDataUpdated('SAVE_EVENT_SIGNATURES');
+            showAlert(`✅ บันทึกและซิงค์ลายเซ็นโครงการ ${eventId} ขึ้นระบบกลาง (Google Sheets / Drive) สำเร็จแล้ว!`, 'success');
+            closeSignatureStudioModal();
+            return;
+          }
+          showAlert('⚠️ ซิงค์ลายเซ็นขึ้นระบบกลางไม่สำเร็จ: ' + ((res && res.message) || 'กรุณา Deploy backend_code.gs v1.22.76'), 'error');
+          return;
+        } catch (err) {
+          console.error('SAVE_EVENT_SIGNATURES error:', err);
+          showAlert('⚠️ บันทึกขึ้นระบบกลางล้มเหลว (เก็บชั่วคราวในเครื่องนี้เท่านั้น): ' + (err && err.message ? err.message : err), 'error');
+          return;
+        }
       }
 
-      showAlert(`บันทึกและอัปเดตลายเซ็นสำหรับโครงการ ${eventId} เรียบร้อยแล้ว พร้อมออกใบวุฒิบัตรทันที`, 'success');
+      showAlert(`บันทึกและอัปเดตลายเซ็นสำหรับโครงการ ${eventId} เรียบร้อยแล้ว`, 'success');
       closeSignatureStudioModal();
     }
 
@@ -21594,7 +21716,7 @@ function updateRegKpis() {
           <div>
             <div class="flex items-center space-x-2">
               <h3 class="font-bold text-slate-900 text-lg">ประวัติและการปรับปรุงระบบเวอร์ชัน (Release Notes)</h3>
-              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.75 Current</span>
+              <span class="bg-blue-100 text-[#08539E] text-xs font-bold font-mono px-2 py-0.5 rounded-full">v1.22.76 Current</span>
             </div>
             <p class="text-xs text-slate-500">บันทึกประวัติการปรับปรุงสถาปัตยกรรมและฟังก์ชันการทำงานอย่างละเอียด</p>
           </div>
@@ -21607,11 +21729,11 @@ function updateRegKpis() {
       <!-- Release Timeline List -->
       <div class="space-y-4">
         
-        <!-- v1.22.75 (Current Major Release) -->
+        <!-- v1.22.76 (Current Major Release) -->
         <div class="p-5 bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 border-2 border-emerald-400 rounded-3xl space-y-3 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.75</span>
+              <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.76</span>
               <span class="font-bold text-slate-900 text-sm">Annual Principle Plans Cloud Sync & Top Team A Ledger</span>
             </div>
             <span class="text-[11px] text-emerald-700 font-bold font-mono">2026-11-16 &bull; Current Release</span>
@@ -21624,11 +21746,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.75 -->
+        <!-- v1.22.76 -->
         <div class="p-5 bg-gradient-to-br from-slate-50 via-white to-slate-100/70 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.75</span>
+              <span class="bg-slate-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.76</span>
               <span class="font-bold text-slate-900 text-sm">Landing Page Login Gate, Release Notes Popup & Attendee Individual Edit/Delete</span>
             </div>
             <span class="text-[11px] text-slate-500 font-bold font-mono">2026-11-14</span>
@@ -21642,11 +21764,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.75 (Major Milestone) -->
+        <!-- v1.22.76 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-blue-50 via-white to-indigo-50/70 border-2 border-blue-300 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.75</span>
+              <span class="bg-blue-700 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.76</span>
               <span class="font-bold text-slate-900 text-sm">แท่น QR กะทัดรัด (Compact Responsive), มาตรฐานคลังไฟล์ Google Drive & ยกระดับการปิด Modal</span>
             </div>
             <span class="text-[11px] text-blue-700 font-bold font-mono">2026-11-11 &bull; Latest Release</span>
@@ -21659,11 +21781,11 @@ function updateRegKpis() {
           </ul>
         </div>
 
-        <!-- v1.22.75 (Major Milestone) -->
+        <!-- v1.22.76 (Major Milestone) -->
         <div class="p-5 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/60 border border-slate-200 rounded-3xl space-y-3 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="flex items-center space-x-2">
-              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.75</span>
+              <span class="bg-indigo-600 text-white text-xs font-black px-2.5 py-0.5 rounded-lg font-mono">v1.22.76</span>
               <span class="font-bold text-slate-900 text-sm">ระบบประเมิน 2 ขั้นตอน (Evaluation-First), รวมศูนย์ QR Code & Smart Expense Engine</span>
             </div>
             <span class="text-[11px] text-slate-400 font-mono">2026-11-11</span>
@@ -21801,7 +21923,7 @@ function updateRegKpis() {
 
 
 
-<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.75) -->
+<!-- Modal: Audit Revision Request (Strict Post-Approval Freeze - v1.22.76) -->
   <div id="auditRevisionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -21861,7 +21983,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: What's New Release Notes (v1.22.75) -->
+  <!-- Modal: What's New Release Notes (v1.22.76) -->
   <div id="whatsNewModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -21876,10 +21998,10 @@ function updateRegKpis() {
               <span class="text-xs bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-mono font-bold">Release Note</span>
               <span class="text-xs text-slate-300">อัปเดตระบบเวอร์ชัน 1.22.32</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.75</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">ประกาศอัปเดตระบบ Training Center TWP v1.22.76</h2>
             <div class="bg-gradient-to-r from-amber-500/20 to-blue-500/20 border border-amber-400/40 rounded-2xl p-4 text-xs space-y-2 mb-3">
               <div class="flex items-center gap-2">
-                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.75</span>
+                <span class="bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">ใหม่ v1.22.76</span>
                 <span class="text-white font-bold">สตูดิโอดิจิทัลลายเซ็น E-Cer & คลังกลาง (Vault) สำหรับทีม B</span>
               </div>
               <ul class="list-disc list-inside text-slate-200 space-y-1 text-[11px] leading-relaxed">
@@ -21901,7 +22023,7 @@ function updateRegKpis() {
       <div class="p-6 overflow-y-auto custom-scrollbar space-y-3.5 text-xs">
         <div class="p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-400 rounded-2xl space-y-2 mb-3 shadow-xs">
           <div class="flex items-center space-x-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.75</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-700 text-white">ไฮไลต์ v1.22.76</span>
             <span class="font-bold text-slate-900 text-xs sm:text-sm">ซิงค์โครงการอนุมัติหลักการประจำปี (Annual Plans) ตรงจาก Google Sheets เข้าสู่ระบบแบบอัตโนมัติ</span>
           </div>
           <p class="text-slate-700 leading-relaxed font-medium">
@@ -21911,7 +22033,7 @@ function updateRegKpis() {
           </p>
         </div>
         <p class="text-slate-600 font-medium leading-relaxed">
-          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.75)</strong>:
+          สรุปรายละเอียดการพัฒนาต่อเนื่องของระบบ <strong>Enterprise Governance & Cross-Team Real-time Sync Edition (v1.22.76)</strong>:
         </p>
 
         <!-- Feature 1 -->
@@ -22006,7 +22128,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.75) -->
+  <!-- Modal: Team Accounts & Member QR Onboarding (v1.22.76) -->
   <div id="teamAccountsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       
@@ -22142,7 +22264,7 @@ function updateRegKpis() {
 
 
 
-  <!-- Modal: Edit Individual Attendee (v1.22.75) -->
+  <!-- Modal: Edit Individual Attendee (v1.22.76) -->
   <div id="editAttendeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -22204,7 +22326,7 @@ function updateRegKpis() {
 
   
   <!-- ======================================================== -->
-  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.75)   -->
+  <!-- MODAL: TEAM B PRE-REGISTRATION & RSVP STUDIO (v1.22.76)   -->
   <!-- ======================================================== -->
   <div id="preRegStudioModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-purple-300 overflow-hidden">
@@ -22332,7 +22454,7 @@ function updateRegKpis() {
 
     </div>
   </div>
-<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.75) -->
+<!-- Modal: FY2569 TU Excel Sales Reconciliation (v1.22.76) -->
   <div id="fy2569TuExcelImportModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -22384,7 +22506,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.75) -->
+  <!-- Modal: TU FY2569 4-Quadrant Executive Summary A4 (v1.22.76) -->
   <div id="tuExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-blue-500/30 shrink-0">
@@ -22429,7 +22551,7 @@ function updateRegKpis() {
     </div>
   </div>
 
-  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.75) -->
+  <!-- Modal: Executive Sales Strategy & Action Plan A4 (v1.22.76) -->
   <div id="salesExecutiveSummaryModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 animate-fadeIn">
     <div class="bg-slate-100 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
       
@@ -22543,7 +22665,7 @@ function updateRegKpis() {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ-สกุล วิทยากร *</label>
-            <input type="text" id="sigStudioSpeakerName" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 text-xs font-bold text-slate-800 bg-white" placeholder="เช่น ศ.ดร.ประสาน ปัญญาเลิศ">
+            <input type="text" id="sigStudioSpeakerName" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 text-xs font-bold text-slate-800 bg-white" placeholder="ระบุชื่อ-สกุลวิทยากรจริงของโครงการ">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ตำแหน่งวิทยากร *</label>
@@ -22618,7 +22740,7 @@ function updateRegKpis() {
                 <img id="speakerSigPreviewImg" src="" alt="ตัวอย่างลายเซ็นวิทยากร" class="max-h-16 max-w-[180px] object-contain transition-transform">
               </div>
               <div class="border-t border-slate-200 pt-1">
-                <div id="speakerSigPreviewName" class="text-xs font-bold text-slate-800">( ศ.ดร.ประสาน ปัญญาเลิศ )</div>
+                <div id="speakerSigPreviewName" class="text-xs font-bold text-slate-800">( ยังไม่ได้ระบุชื่อวิทยากร )</div>
                 <div id="speakerSigPreviewRole" class="text-[10px] text-slate-500">วิทยากรประจำหลักสูตร</div>
                 <div class="text-[9px] text-slate-400">ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้</div>
               </div>

@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * EMS Enterprise - Training Center TWP
- * Version: v1.22.75 (Latest Production)
+ * Version: v1.22.76 (Latest Production)
  * Architecture: Google Apps Script Backend (Serverless) + Google Sheets Database
  * Security: Zero-Trust Data Isolation + Multi-Operator Stamping + Concurrency Lock
  * Features: Multi-Device Sync + Team QR Pairing + PPC Standard A4 Report Engine (PDF & Word .docx)
@@ -10,7 +10,7 @@
 
 const TWP_OFFICIAL_ROSTER_5111 = [{"regId":"REG-20261116-001","eventId":"EVT-20261116-5111","fileRowIndex":1,"prefix":"นาย","nameTh":"Bryan Ferry Doctor","prefixEn":"Mr.","nameEn":"Bryan Ferry Doctor","fullNameEn":"Mr. Bryan Ferry Doctor","school":"Pathum Thani Nanthamuni Bamrung School","province":"ปทุมธานี","phone":"0619041417","email":"bryanferry.doctor@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-002","eventId":"EVT-20261116-5111","fileRowIndex":2,"prefix":"นางสาว","nameTh":"Jeanric Bajao","prefixEn":"Ms.","nameEn":"Jeanric Bajao","fullNameEn":"Ms. Jeanric Bajao","school":"Wat Khian Khet School","province":"ปทุมธานี","phone":"0618368171","email":"jeanbajao614@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-003","eventId":"EVT-20261116-5111","fileRowIndex":3,"prefix":"นาย","nameTh":"Lordan Saura","prefixEn":"Mr.","nameEn":"Lordan Saura","fullNameEn":"Mr. Lordan Saura","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0991814507","email":"lordansaura2097@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-004","eventId":"EVT-20261116-5111","fileRowIndex":4,"prefix":"นาย","nameTh":"วิโรจน์ เอี่ยมยิ้ม","prefixEn":"Mr.","nameEn":"Wiroj Aiemyim","fullNameEn":"Mr. Wiroj Aiemyim","school":"โรงเรียนพูลเจริญวิทยาคม","province":"จังหวัดสมุทรปราการ","phone":"0656507785","email":"wiroj.a7@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-005","eventId":"EVT-20261116-5111","fileRowIndex":5,"prefix":"นางสาว","nameTh":"Lheanne Kaye E. Frugalidad","prefixEn":"Ms.","nameEn":"Lheanne Kaye E. Frugalidad","fullNameEn":"Ms. Lheanne Kaye E. Frugalidad","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0929506124","email":"lkfrugalidad@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-006","eventId":"EVT-20261116-5111","fileRowIndex":6,"prefix":"นาย","nameTh":"ศิรสิน ฟุ้งสกุล","prefixEn":"Mr.","nameEn":"Sirasin Fungsakul","fullNameEn":"Mr. Sirasin Fungsakul","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0973323993","email":"f.sirasin@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-007","eventId":"EVT-20261116-5111","fileRowIndex":7,"prefix":"นาย","nameTh":"ชนม์กระสินธ์ จรูญวัฒนไพบูลย์","prefixEn":"Mr.","nameEn":"Chonkrasin Jaroonwattanapaiboon","fullNameEn":"Mr. Chonkrasin Jaroonwattanapaiboon","school":"แอ๊ดเวนตีสเอกมัย","province":"กรุงเทพมหานคร","phone":"0877599961","email":"leng.chks@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-008","eventId":"EVT-20261116-5111","fileRowIndex":8,"prefix":"นาย","nameTh":"กิตติพัทธ์ สุขลิ้ม","prefixEn":"Mr.","nameEn":"Kittiphat Suklim","fullNameEn":"Mr. Kittiphat Suklim","school":"สารวิทยา","province":"กรุงเทพมหานคร","phone":"0946515446","email":"cb498521@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-009","eventId":"EVT-20261116-5111","fileRowIndex":9,"prefix":"นาย","nameTh":"วรกร กลิ่นเกิด","prefixEn":"Mr.","nameEn":"Worakorn Klinkerd","fullNameEn":"Mr. Worakorn Klinkerd","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0923783192","email":"whitetofukung@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-010","eventId":"EVT-20261116-5111","fileRowIndex":10,"prefix":"นาย","nameTh":"ศศิวงศ์ พงศ์วัชรปกรณ์","prefixEn":"Mr.","nameEn":"Sasiwong Pongwatcharapakorn","fullNameEn":"Mr. Sasiwong Pongwatcharapakorn","school":"โรงเรียนหอวัง","province":"กรุงเทพมหานคร","phone":"0865115591","email":"sasiwongpongwatcharapakorn@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-011","eventId":"EVT-20261116-5111","fileRowIndex":11,"prefix":"นางสาว","nameTh":"มนัสวี แก้วผลึก","prefixEn":"Miss","nameEn":"Manassawee  Kaewpluk","fullNameEn":"Miss Manassawee  Kaewpluk","school":"โรงเรียนมัธยมวัดหนองแขม","province":"กรุงเทพมหานคร","phone":"0839165491","email":"manassawee@nk.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-012","eventId":"EVT-20261116-5111","fileRowIndex":12,"prefix":"นาย","nameTh":"อมฤต จันทร์เกษร","prefixEn":"Mr.","nameEn":"Amarit Chankasorn","fullNameEn":"Mr. Amarit Chankasorn","school":"โรงเรียนสาธิตมหาวิทยาลัยรามคำแหง (ฝ่ายมัธยม)","province":"กรุงเทพมหานคร","phone":"0988245528","email":"amarit.c@ds.ru.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-013","eventId":"EVT-20261116-5111","fileRowIndex":13,"prefix":"นาย","nameTh":"ประเสริฐ  ปานเพชร","prefixEn":"Mr.","nameEn":"Prasert  Panpet","fullNameEn":"Mr. Prasert  Panpet","school":"โรงเรียนพระหฤทัยคอนแวนต์","province":"กรุงเทพมหานคร","phone":"0879752760","email":"prasert@shc.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-014","eventId":"EVT-20261116-5111","fileRowIndex":14,"prefix":"นางสาว","nameTh":"ณัฐชยา มุ่งมาตร์มิตร","prefixEn":"Miss","nameEn":"NATCHAYA MUNGMATMIT","fullNameEn":"Miss NATCHAYA MUNGMATMIT","school":"ทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0889516146","email":"natchaya.m@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-015","eventId":"EVT-20261116-5111","fileRowIndex":15,"prefix":"นางสาว","nameTh":"พิงพิชญ์ ไกรเกตุ","prefixEn":"Miss","nameEn":"Phingphit Kraiket","fullNameEn":"Miss Phingphit Kraiket","school":"โรงเรียนทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0902122139","email":"phingphit.k@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-016","eventId":"EVT-20261116-5111","fileRowIndex":16,"prefix":"นางสาว","nameTh":"ภักดิ์สุดา เจริญวงศ์","prefixEn":"Miss","nameEn":"Phaksuda  Charoenwong","fullNameEn":"Miss Phaksuda  Charoenwong","school":"โรงเรียนสีกัน (วัฒนานันท์อุปถัมภ์)","province":"กรุงเทพมหานคร","phone":"0912135331","email":"phaksuda.nanny@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-017","eventId":"EVT-20261116-5111","fileRowIndex":17,"prefix":"นางสาว","nameTh":"สกาว​ทิพย์​  ปาทา","prefixEn":"Miss","nameEn":"Sakaowtip​  Pata","fullNameEn":"Miss Sakaowtip​  Pata","school":"บดินทร​เดชา (สิงห์ สิงหเสนี)​๒​","province":"กรุงเทพมหานคร","phone":"0842323516","email":"sakaowtip@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-018","eventId":"EVT-20261116-5111","fileRowIndex":18,"prefix":"นางสาว","nameTh":"ปยุดา ภู่พงษ์","prefixEn":"Ms.","nameEn":"Payuda Phupong","fullNameEn":"Ms. Payuda Phupong","school":"โรงเรียนสตรีวัดมหาพฤฒาราม ในพระบรมราชินูปถัมภ์","province":"กรุงเทพมหานคร","phone":"0989194904","email":"payuda-pong@mps.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-019","eventId":"EVT-20261116-5111","fileRowIndex":19,"prefix":"นางสาว","nameTh":"พรรษประเวศ สัตตบุษย์วรกุล","prefixEn":"Miss","nameEn":"Passaprawes Sattabutworakul","fullNameEn":"Miss Passaprawes Sattabutworakul","school":"เตรียมอุดมศึกษา","province":"กรุงเทพมหานคร","phone":"0927414002","email":"passaprawes.sat@triamudom.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-020","eventId":"EVT-20261116-5111","fileRowIndex":20,"prefix":"นางสาว","nameTh":"วริศรา จำปา","prefixEn":"Ms.","nameEn":"WARISARA  CHAMPA","fullNameEn":"Ms. WARISARA  CHAMPA","school":"สาธิตมหาวิทยาลัยรามคำแหง","province":"กรุงเทพมหานคร","phone":"816490364","email":"berrismint@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-021","eventId":"EVT-20261116-5111","fileRowIndex":21,"prefix":"นาย","nameTh":"สุรชัย เกื้อนพกุล","prefixEn":"Mr.","nameEn":"Surachai Kuanopakul","fullNameEn":"Mr. Surachai Kuanopakul","school":"โรงเรียนธนบุรีวรเทพีพลารักษ์","province":"กรุงเทพมหานคร","phone":"0953924508","email":"popular8920@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-022","eventId":"EVT-20261116-5111","fileRowIndex":22,"prefix":"นางสาว","nameTh":"วิราณี โพธิพงศา","prefixEn":"Miss","nameEn":"Wiranee Potipongsa","fullNameEn":"Miss Wiranee Potipongsa","school":"สตรีวัดอัปสรสวรรค์","province":"กรุงเทพมหานคร","phone":"080 701 9724","email":"wiranee.po@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-023","eventId":"EVT-20261116-5111","fileRowIndex":23,"prefix":"นางสาว","nameTh":"กมลชนก ชื่นมนุษย์","prefixEn":"Ms.","nameEn":"Kamonchanok Chuenmanuse","fullNameEn":"Ms. Kamonchanok Chuenmanuse","school":"นวมินทราชินูทิศ บดินทรเดชา","province":"กรุงเทพมหานคร","phone":"0898523138","email":"kamonchanok@bodin3.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-024","eventId":"EVT-20261116-5111","fileRowIndex":24,"prefix":"นางสาว","nameTh":"ภัสนี มะรังศรี","prefixEn":"Miss","nameEn":"Pussanee Marungsri","fullNameEn":"Miss Pussanee Marungsri","school":"บดินทรเดชา (สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"0992170573","email":"pussanee@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-025","eventId":"EVT-20261116-5111","fileRowIndex":25,"prefix":"นาง","nameTh":"นางกิตติยา  ทัศนะสกุล","prefixEn":"Mrs.","nameEn":"Kittiya Tassanasakul","fullNameEn":"Mrs. Kittiya Tassanasakul","school":"รร บดินทรเดชา(สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"086-9797507","email":"kittiya3482@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-026","eventId":"EVT-20261116-5111","fileRowIndex":26,"prefix":"นาง","nameTh":"WILMA  LLANES","prefixEn":"Ms.","nameEn":"WILMA. LLANES","fullNameEn":"Ms. WILMA. LLANES","school":"WISUTTHIKASATTREE SCHOOL","province":"จังหวัดสมุทรปราการ","phone":"0929668504","email":"amwildoligaling@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-027","eventId":"EVT-20261116-5111","fileRowIndex":27,"prefix":"นาย","nameTh":"Fule, Rolf Saimon Becilles","prefixEn":"Mr.","nameEn":"Fule","fullNameEn":"Mr. Fule","school":"Watyaichaimongkol School","province":"Ayutthaya","phone":"0911557906","email":"fulerolfsaimon2012@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-028","eventId":"EVT-20261116-5111","fileRowIndex":28,"prefix":"นาง","nameTh":"โจ-แอนน์ จอย เจ. โดราโด","prefixEn":"Ms.","nameEn":"Jo-anne Joy J.  Dorado","fullNameEn":"Ms. Jo-anne Joy J.  Dorado","school":"Chetupon Commercial College","province":"Pracha Uthit , Bangkok thailand","phone":"094-597-3755","email":"joannejoydorado12@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-029","eventId":"EVT-20261116-5111","fileRowIndex":29,"prefix":"นาย","nameTh":"Roilo Barbacena","prefixEn":"Mr.","nameEn":"Roilo Barbacena","fullNameEn":"Mr. Roilo Barbacena","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0968843208","email":"barbacenaroilo21@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-030","eventId":"EVT-20261116-5111","fileRowIndex":30,"prefix":"นาง","nameTh":"AMIE G. JARA","prefixEn":"Mrs.","nameEn":"AMIE G. JARA","fullNameEn":"Mrs. AMIE G. JARA","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0984417992","email":"amiegjara@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-031","eventId":"EVT-20261116-5111","fileRowIndex":31,"prefix":"นาย","nameTh":"Froilan Japano","prefixEn":"Mr.","nameEn":"Froilan Japano","fullNameEn":"Mr. Froilan Japano","school":"Wat Khienkhet School","province":"ปทุมธานี","phone":"0652566261","email":"poohpoy@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-032","eventId":"EVT-20261116-5111","fileRowIndex":32,"prefix":"นางสาว","nameTh":"ณัฐธิดา วันแก้ว","prefixEn":"Miss","nameEn":"Nattida Wankaew","fullNameEn":"Miss Nattida Wankaew","school":"ปทุมธานีนันทมุนีบำรุง","province":"ปทุมธานี","phone":"0986291379","email":"mookklose88@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-033","eventId":"EVT-20261116-5111","fileRowIndex":33,"prefix":"นางสาว","nameTh":"มัสรินทร์ กิจพิทักษ์","prefixEn":"Ms.","nameEn":"Massarin Kitpitak","fullNameEn":"Ms. Massarin Kitpitak","school":"มัธยมสังคีตวิทยา กรุงเทพมหานคร","province":"ปทุมธานี","phone":"0979928950","email":"mkitpitak@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-034","eventId":"EVT-20261116-5111","fileRowIndex":34,"prefix":"นางสาว","nameTh":"ธีราวรรณ ถนอมไชย","prefixEn":"Miss","nameEn":"Teerawan Thanomchai","fullNameEn":"Miss Teerawan Thanomchai","school":"มัธยมสังคีตวิทยากรุงเทพมหานคร","province":"ปทุมธานี","phone":"0649588942","email":"teerawan999@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-035","eventId":"EVT-20261116-5111","fileRowIndex":35,"prefix":"นางสาว","nameTh":"วิลาศิณีย์ บัวประเสริฐ","prefixEn":"Miss","nameEn":"Wilasinee Buaprasert","fullNameEn":"Miss Wilasinee Buaprasert","school":"หอวัง ปทุมธานี","province":"ปทุมธานี","phone":"0851415634","email":"wilasinee.b@hwp.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-036","eventId":"EVT-20261116-5111","fileRowIndex":36,"prefix":"นาย","nameTh":"บริกิลโด","prefixEn":"Mr.","nameEn":"Allan Martin Brigildo","fullNameEn":"Mr. Allan Martin Brigildo","school":"Phanomsarakham Phanom Adun Withaya School","province":"Chacheongsao","phone":"0817728424","email":"sallanmartin@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-037","eventId":"EVT-20261116-5111","fileRowIndex":37,"prefix":"นาย","nameTh":"ภูดิศ อุ่นไธสง","prefixEn":"Mr.","nameEn":"Pudis Untaisong","fullNameEn":"Mr. Pudis Untaisong","school":"AUA Language Center","province":"กรุงเทพมหานคร","phone":"0814705894","email":"riwpoy01@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-038","eventId":"EVT-20261116-5111","fileRowIndex":38,"prefix":"นาย","nameTh":"Michael Armada Ranas","prefixEn":"Mr.","nameEn":"Michael Armada Ranas","fullNameEn":"Mr. Michael Armada Ranas","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0644269517","email":"r.michael@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-039","eventId":"EVT-20261116-5111","fileRowIndex":39,"prefix":"นาง","nameTh":"Joan Shamer Baltazar","prefixEn":"Mrs.","nameEn":"Joan Shamer Baltazar","fullNameEn":"Mrs. Joan Shamer Baltazar","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"092508426","email":"sw2joan@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-040","eventId":"EVT-20261116-5111","fileRowIndex":40,"prefix":"นาย","nameTh":"MARK YARE VERGARA","prefixEn":"Mr.","nameEn":"MARK YARE VERGARA","fullNameEn":"Mr. MARK YARE VERGARA","school":"BODIN DECHA SING SINGHASENI SCHOOL 4","province":"กรุงเทพมหานคร","phone":"0966609098","email":"vergaramark630@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-041","eventId":"EVT-20261116-5111","fileRowIndex":41,"prefix":"นางสาว","nameTh":"Lanelyn Madelozo Banter","prefixEn":"Mrs.","nameEn":"Lanelyn Madelozo Bantigue","fullNameEn":"Mrs. Lanelyn Madelozo Bantigue","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0982822812","email":"lanelyn.madelozo07@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-042","eventId":"EVT-20261116-5111","fileRowIndex":42,"prefix":"นาย","nameTh":"Alden Arnillo","prefixEn":"Mr.","nameEn":"Alden Arnillo","fullNameEn":"Mr. Alden Arnillo","school":"Suraosaikongdin School","province":"กรุงเทพมหานคร","phone":"0618609117","email":"arnilloa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-043","eventId":"EVT-20261116-5111","fileRowIndex":43,"prefix":"นาย","nameTh":"John Rey R. Bustillos","prefixEn":"Mr.","nameEn":"John Rey R. Bustillos","fullNameEn":"Mr. John Rey R. Bustillos","school":"Anuban Watparinayok","province":"กรุงเทพมหานคร","phone":"0981081029","email":"johnreybustillos1010@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-044","eventId":"EVT-20261116-5111","fileRowIndex":44,"prefix":"นาย","nameTh":"Mark John Escalante","prefixEn":"Mr.","nameEn":"Mark John Escalante","fullNameEn":"Mr. Mark John Escalante","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0994531421","email":"ehms.mark@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-045","eventId":"EVT-20261116-5111","fileRowIndex":45,"prefix":"นาย","nameTh":"โรซาลีโอ อเบลลาโนซา","prefixEn":"Mr.","nameEn":"Rosalio Abellanosa","fullNameEn":"Mr. Rosalio Abellanosa","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0947141786","email":"rosalioabellanosa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-046","eventId":"EVT-20261116-5111","fileRowIndex":46,"prefix":"นาย","nameTh":"Angelo B. Madelozo","prefixEn":"Mr.","nameEn":"Angelo B. Madelozo","fullNameEn":"Mr. Angelo B. Madelozo","school":"Nawamintharachinuthit Bodindecha School","province":"กรุงเทพมหานคร","phone":"0988203878","email":"angelomadelozo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-047","eventId":"EVT-20261116-5111","fileRowIndex":47,"prefix":"นางสาว","nameTh":"Vima Glenne Murcia","prefixEn":"Ms.","nameEn":"Vima Glenne Murcia","fullNameEn":"Ms. Vima Glenne Murcia","school":"Donmuang Chaturachinda School","province":"กรุงเทพมหานคร","phone":"0969240602","email":"murciavima@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-048","eventId":"EVT-20261116-5111","fileRowIndex":48,"prefix":"นาย","nameTh":"Anthony Bugto","prefixEn":"Mr.","nameEn":"Anthony Bugto","fullNameEn":"Mr. Anthony Bugto","school":"Sarasas Witaed Nimitmai","province":"กรุงเทพมหานคร","phone":"0816731929","email":"anthonybugto.teach@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-049","eventId":"EVT-20261116-5111","fileRowIndex":49,"prefix":"นาย","nameTh":"Aldy June Inocian. Bo-o","prefixEn":"Mr.","nameEn":"Aldy June Inocian. Bo-o","fullNameEn":"Mr. Aldy June Inocian. Bo-o","school":"Pan-Asia International School","province":"กรุงเทพมหานคร","phone":"0817106968","email":"aldyjuneinocian.boo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-050","eventId":"EVT-20261116-5111","fileRowIndex":50,"prefix":"นาง","nameTh":"Inggrid Lottuss O. Rojo","prefixEn":"Mrs.","nameEn":"Inggrid Lottuss O. Rojo","fullNameEn":"Mrs. Inggrid Lottuss O. Rojo","school":"Nonthaburi Witthayalai School","province":"Nonthaburi","phone":"0617167457","email":"inggridlottussrojo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-051","eventId":"EVT-20261116-5111","fileRowIndex":51,"prefix":"นาง","nameTh":"Opalyn Berco","prefixEn":"Mrs.","nameEn":"OPALYN BERCO","fullNameEn":"Mrs. OPALYN BERCO","school":"Hua Hin Vitthayalai School","province":"Prachuap Khirikhan","phone":"0972514450","email":"opalyn19@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"}];
 
-const SYSTEM_VERSION = 'v1.22.75';
+const SYSTEM_VERSION = 'v1.22.76';
 const DEFAULT_ADMIN_PASS = 'admin0000';
 // =============================================================================
 // MULTI-ACCOUNT GOOGLE SHEETS CONNECTIVITY (Cross-Account Shared Editor Access)
@@ -408,7 +408,8 @@ function doPost(e) {
     action === 'GET_SURVEY_EVENT' ||
     action === 'GET_GLOBAL_BRANDING' ||
     action === 'LIST_EVENT_BACKUP' ||
-    action === 'GET_CARD_ORDER'
+    action === 'GET_CARD_ORDER' ||
+    action === 'GET_SIGNATURES_VAULT'
   );
 
   let lock = null;
@@ -583,7 +584,7 @@ function doPost(e) {
         result = handleDeleteEventRequest(payload);
         break;
       case 'GET_SIGNATURES_VAULT':
-        result = handleGetSignaturesVault();
+        result = handleGetSignaturesVault(payload);
         break;
       case 'SAVE_SIGNATURE_TO_VAULT':
         result = handleSaveSignatureToVault(payload);
@@ -814,9 +815,18 @@ function getInitialData() {
       needCatering: r[37] || 'NO',
       needProductMedia: r[38] || 'NO',
       otherSupportDetails: r[39] || '',
-      speakerSignature: sigVal,
-      speakers: r[41] ? (function() { try { return JSON.parse(r[41]); } catch(e) { return []; } })() : [],
+      speakerSignature: sigVal || (function() { try { var arr = r[41] ? JSON.parse(r[41]) : []; return (arr[0] && arr[0].signature) ? arr[0].signature : ''; } catch(e) { return ''; } })(),
+      speakers: (function() {
+        var arr = [];
+        if (r[41]) { try { arr = JSON.parse(r[41]); } catch(e) { arr = []; } }
+        if (Array.isArray(arr) && arr.length > 0 && sigVal && !arr[0].signature) {
+          arr[0].signature = sigVal;
+        }
+        return Array.isArray(arr) ? arr : [];
+      })(),
       skipECert: (r[43] === 'YES' || r[43] === true || false),
+      approverSignature: r[44] || '',
+      executiveSignature: r[44] || '',
       operationChecklist: r[45] ? (function() { try { return JSON.parse(r[45]); } catch(e) { return {}; } })() : {},
       updatedAt: r[46] ? String(r[46]) : (r[25] || r[24] || r[23] || r[1] || ''),
       eventBranding: parseEventBranding_(r[47]),
@@ -1281,13 +1291,35 @@ function updateReviewTeamB(payload) {
     sheet.getRange(targetRow, 37).setValue(numTrainees);
     sheet.getRange(targetRow, 36).setValue(numTrainees);
   }
-  // Col 41: Speaker_Signature_Data
-  if (speakerSignature) {
-    sheet.getRange(targetRow, 41).setValue(speakerSignature);
+  // Col 41: Speaker_Signature_Data (auto-upload data:image to Drive to avoid Base64 sheet bloat)
+  let persistedSpeakerSig = speakerSignature || '';
+  if (persistedSpeakerSig && String(persistedSpeakerSig).indexOf('data:image') === 0) {
+    persistedSpeakerSig = uploadSignatureToDrive_(persistedSpeakerSig, 'SPEAKER', eventId + '_' + (teamBSpeaker || 'speaker'));
+  }
+  if (persistedSpeakerSig) {
+    sheet.getRange(targetRow, 41).setValue(persistedSpeakerSig);
   }
   // Col 42: Speakers_JSON
   if (speakers && Array.isArray(speakers) && speakers.length > 0) {
-    sheet.getRange(targetRow, 42).setValue(JSON.stringify(speakers));
+    const cleanSpeakers = speakers.map(function(sp, idx) {
+      const copy = {
+        name: String((sp && sp.name) || '').trim(),
+        role: String((sp && sp.role) || '').trim(),
+        dept: String((sp && sp.dept) || '').trim(),
+        signature: String((sp && sp.signature) || '').trim()
+      };
+      if (copy.signature && copy.signature.indexOf('data:image') === 0) {
+        copy.signature = uploadSignatureToDrive_(copy.signature, 'SPEAKER', eventId + '_' + idx + '_' + (copy.name || 'speaker'));
+      }
+      if (idx === 0 && !copy.signature && persistedSpeakerSig) {
+        copy.signature = persistedSpeakerSig;
+      }
+      return copy;
+    });
+    if (!persistedSpeakerSig && cleanSpeakers[0] && cleanSpeakers[0].signature) {
+      sheet.getRange(targetRow, 41).setValue(cleanSpeakers[0].signature);
+    }
+    sheet.getRange(targetRow, 42).setValue(JSON.stringify(cleanSpeakers));
   }
 
   logSystemAction(eventId, decision === 'RETURN_TO_A' ? 'TEAM_B_RETURN' : 'TEAM_B_CONFIRM', operator, {
@@ -1751,6 +1783,13 @@ function getSurveyEventFast(payload) {
       if (r[41]) {
         try { speakersArr = JSON.parse(r[41]); } catch (e) { speakersArr = []; }
       }
+      if (!Array.isArray(speakersArr)) speakersArr = [];
+      if (!sigVal && speakersArr.length > 0 && speakersArr[0] && speakersArr[0].signature) {
+        sigVal = speakersArr[0].signature;
+      } else if (sigVal && speakersArr.length > 0 && speakersArr[0] && !speakersArr[0].signature) {
+        speakersArr[0].signature = sigVal;
+      }
+      const approverSigVal = r[44] || '';
       return {
         found: true,
         event: {
@@ -1764,6 +1803,8 @@ function getSurveyEventFast(payload) {
           teamBSpeaker: speakerVal,
           approvedBy: r[21] || '',
           speakerSignature: sigVal,
+          approverSignature: approverSigVal,
+          executiveSignature: approverSigVal,
           speakers: speakersArr,
           skipECert: (r[43] === 'YES' || r[43] === true || false),
           eventBranding: parseEventBranding_(r[47]),
@@ -2393,9 +2434,11 @@ function handleSendECertificateEmail(payload) {
   const driveQrImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(driveUrl);
 
   // Direct Certificate Web URL: Bypasses survey Step 1 and lands directly on locked completed e-Certificate
+  const eventIdParam = String(payload.eventId || '').trim();
   const certWebUrl = 'https://doit-on.github.io/twp-training-system/survey.html'
     + '?step=2'
     + '&view=cert'
+    + (eventIdParam ? '&evt=' + encodeURIComponent(eventIdParam) : '')
     + '&cert=' + encodeURIComponent(certId)
     + '&name=' + encodeURIComponent(nameTh)
     + (nameEn ? '&nameEn=' + encodeURIComponent(nameEn) : '')
@@ -2419,9 +2462,9 @@ function handleSendECertificateEmail(payload) {
         '<!-- THE OFFICIAL E-CERTIFICATE SHEET (A4 LANDSCAPE RATIO) -->' +
         '<div style="background: #ffffff; border: 8px solid #08539E; outline: 3px solid #C5A059; outline-offset: -5px; padding: 36px 28px; text-align: center; box-shadow: 0 12px 36px rgba(0,0,0,0.35); position: relative;">' +
           
-          '<!-- TWP Official 3-Ring Logo -->' +
+          '<!-- TWP nex Official Logo -->' +
           '<div style="margin-bottom: 8px;">' +
-            '<img src="https://raw.githubusercontent.com/doit-on/twp-training-system/main/assets/logo.png" alt="TWP Logo" style="height: 60px; width: auto; display: inline-block;">' +
+            '<img src="https://doit-on.github.io/twp-training-system/assets/logo.png?v=twpnex2" alt="TWP nex Logo" style="height: 52px; width: auto; display: inline-block;">' +
           '</div>' +
 
           '<!-- Publisher Headline -->' +
@@ -3329,19 +3372,52 @@ function handleUpdateCourseTopic(payload) {
 
 
 /**
- * Save Speaker and Executive Digital Signatures permanently in Event_Requests
+ * Upload signature data:image/* to Google Drive ('TWP_Signatures_Vault') and return Direct View URL
+ * Prevents Base64 cell bloat / 50,000-char Google Sheets cell errors (Guardrail Hard Lesson #2)
+ */
+function uploadSignatureToDrive_(sigData, prefix, labelName) {
+  const raw = String(sigData || '').trim();
+  if (!raw) return '';
+  if (raw.indexOf('data:image/svg+xml') === 0) return '';
+  if (raw.indexOf('data:image') !== 0) return raw;
+
+  const m = raw.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,(.+)$/i);
+  if (!m) return raw;
+
+  const mimeType = m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase();
+  const base64Body = m[2];
+  const ext = mimeType === 'image/png' ? 'png' : (mimeType === 'image/webp' ? 'webp' : 'jpg');
+
+  const folderName = 'TWP_Signatures_Vault';
+  let folder;
+  const folders = DriveApp.getFoldersByName(folderName);
+  if (folders.hasNext()) {
+    folder = folders.next();
+  } else {
+    folder = DriveApp.createFolder(folderName);
+    try { folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+  }
+
+  const decoded = Utilities.base64Decode(base64Body);
+  const safeName = String(labelName || 'sig').replace(/[^a-zA-Z0-9_\u0E00-\u0E7F]/g, '_').slice(0, 60);
+  const fileName = 'SIG_' + String(prefix || 'SPEAKER').toUpperCase() + '_' + safeName + '_' + Date.now() + '.' + ext;
+  const blob = Utilities.newBlob(decoded, mimeType, fileName);
+  const file = folder.createFile(blob);
+  try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+  return 'https://lh3.googleusercontent.com/d/' + file.getId();
+}
+
+/**
+ * Save Speaker and Executive Digital Signatures permanently in Event_Requests (v1.22.76)
+ * Supports BOTH full Signature Studio payload ({ speakerSignature, speakerName, speakerRole,
+ * approverSignature, approvedBy, approverRole, speakers }) AND single-signatory payload
+ * ({ signatoryType, signatureData, signatoryName, signatoryRole, speakerIndex }).
  */
 function handleSaveEventSignatures(payload) {
   if (!payload || !payload.eventId) {
     throw new Error('ไม่พบข้อมูล eventId สำหรับการบันทึกลายเซ็น');
   }
   const eventId = String(payload.eventId).trim().toUpperCase();
-  const signatoryType = payload.signatoryType || 'SPEAKER'; // 'SPEAKER' or 'EXECUTIVE'
-  const sigData = payload.signatureData || '';
-  const sigName = String(payload.signatoryName || '').trim();
-  const sigRole = String(payload.signatoryRole || '').trim();
-  const speakerIndex = Number(payload.speakerIndex) || 0;
-
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Event_Requests');
@@ -3351,155 +3427,286 @@ function handleSaveEventSignatures(payload) {
   let foundRow = -1;
   for (let i = 1; i < data.length; i++) {
     if (String(data[i][0] || '').trim().toUpperCase() === eventId) {
-      foundRow = i + 1; // 1-based row index
+      foundRow = i + 1;
       break;
     }
   }
   if (foundRow === -1) throw new Error('ไม่พบรายการคำขอรหัส ' + eventId + ' ในชีต');
 
   const now = new Date().toISOString();
+  const existingRow = data[foundRow - 1];
+  let speakers = [];
+  try {
+    if (existingRow[41]) speakers = JSON.parse(existingRow[41]);
+  } catch (e) {
+    speakers = [];
+  }
+  if (!Array.isArray(speakers)) speakers = [];
 
-  if (signatoryType === 'EXECUTIVE') {
-    // Column 45 is Approver_Signature_Data
-    sheet.getRange(foundRow, 45).setValue(sigData);
-    if (sigName) sheet.getRange(foundRow, 22).setValue(sigName); // Approved_By (Col 22)
-    sheet.getRange(foundRow, 26).setValue(now); // Approved_At (Col 26)
-    sheet.getRange(foundRow, 23).setValue('ผู้บริหาร / กรรมการผู้จัดการ'); // Last_Modified_By
+  const isStudioBatchPayload = (
+    payload.speakerSignature !== undefined ||
+    payload.speakerName !== undefined ||
+    payload.approverSignature !== undefined ||
+    payload.approvedBy !== undefined ||
+    Array.isArray(payload.speakers)
+  );
 
-    handleLogAuditTrail({
-      eventId: eventId,
-      operatorName: sigName || 'กรรมการผู้จัดการ',
-      actionType: 'SAVE_EXEC_SIGNATURE',
-      details: 'บันทึกลายมือชื่อดิจิทัลของกรรมการผู้จัดการ (' + (sigName || 'คุณนิพนธ์ ศรแก้ว') + ') สำหรับ E-Cer'
-    });
-  } else {
-    // SPEAKER
-    if (speakerIndex === 0) {
-      // Column 41 is Speaker_Signature_Data
-      sheet.getRange(foundRow, 41).setValue(sigData);
+  let persistedSpeakerSig = String(existingRow[40] || '').trim();
+  let persistedApproverSig = String(existingRow[44] || '').trim();
+  let finalSpeakerName = String(existingRow[16] || '').trim();
+  let finalSpeakerRole = String(existingRow[11] || '').trim();
+  let finalApprovedBy = String(existingRow[21] || '').trim();
+
+  if (isStudioBatchPayload) {
+    const spkIdx = Number(payload.speakerIndex) || 0;
+    if (payload.speakerName !== undefined) {
+      finalSpeakerName = String(payload.speakerName || '').trim();
+    }
+    if (payload.speakerRole !== undefined) {
+      finalSpeakerRole = String(payload.speakerRole || '').trim();
     }
 
-    // Update Speakers_JSON (Column 42)
-    let speakers = [];
-    try {
-      const raw = sheet.getRange(foundRow, 42).getValue();
-      if (raw) speakers = JSON.parse(raw);
-    } catch(e) {}
-
-    if (!Array.isArray(speakers) || speakers.length === 0) {
-      speakers = [{
-        name: sigName || sheet.getRange(foundRow, 17).getValue() || 'วิทยากร',
-        role: sigRole || 'วิทยากรประจำหลักสูตร',
-        signature: sigData
-      }];
-    } else {
-      if (speakers[speakerIndex]) {
-        speakers[speakerIndex].signature = sigData;
-        if (sigName) speakers[speakerIndex].name = sigName;
-        if (sigRole) speakers[speakerIndex].role = sigRole;
+    if (Array.isArray(payload.speakers) && payload.speakers.length > 0) {
+      speakers = payload.speakers.map(function (sp, idx) {
+        const rawSig = String((sp && sp.signature) || '').trim();
+        const uploaded = rawSig ? uploadSignatureToDrive_(rawSig, 'SPEAKER', eventId + '_' + idx + '_' + ((sp && sp.name) || 'spk')) : '';
+        return {
+          name: String((sp && sp.name) || '').trim(),
+          role: String((sp && sp.role) || 'วิทยากรประจำหลักสูตร').trim(),
+          dept: String((sp && sp.dept) || 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้').trim(),
+          signature: uploaded
+        };
+      });
+      persistedSpeakerSig = (speakers[0] && speakers[0].signature) ? speakers[0].signature : (payload.clearSpeakerSignature ? '' : persistedSpeakerSig);
+      const joinedNames = speakers.map(function (s) { return s.name; }).filter(Boolean).join(', ');
+      if (joinedNames) finalSpeakerName = joinedNames;
+    } else if (payload.speakerSignature !== undefined || payload.speakerName !== undefined || payload.speakerRole !== undefined) {
+      const rawSpkSig = String(payload.speakerSignature || '').trim();
+      if (payload.clearSpeakerSignature === true) {
+        persistedSpeakerSig = '';
+      } else if (rawSpkSig) {
+        persistedSpeakerSig = uploadSignatureToDrive_(rawSpkSig, 'SPEAKER', eventId + '_' + (finalSpeakerName || 'speaker'));
+      }
+      if (speakers.length === 0) {
+        speakers = [{
+          name: finalSpeakerName,
+          role: finalSpeakerRole || 'วิทยากรประจำหลักสูตร',
+          dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+          signature: persistedSpeakerSig
+        }];
       } else {
-        speakers.push({ name: sigName, role: sigRole, signature: sigData });
+        if (!speakers[spkIdx]) {
+          speakers[spkIdx] = {
+            name: finalSpeakerName,
+            role: finalSpeakerRole || 'วิทยากรประจำหลักสูตร',
+            dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+            signature: ''
+          };
+        }
+        if (finalSpeakerName && spkIdx === 0) speakers[spkIdx].name = finalSpeakerName;
+        if (finalSpeakerRole) speakers[spkIdx].role = finalSpeakerRole;
+        if (payload.clearSpeakerSignature === true) {
+          speakers[spkIdx].signature = '';
+        } else if (rawSpkSig) {
+          speakers[spkIdx].signature = persistedSpeakerSig;
+        }
       }
     }
 
+    if (finalSpeakerName) {
+      sheet.getRange(foundRow, 17).setValue(finalSpeakerName);
+    }
+    sheet.getRange(foundRow, 41).setValue(persistedSpeakerSig);
     sheet.getRange(foundRow, 42).setValue(JSON.stringify(speakers));
-    sheet.getRange(foundRow, 23).setValue('ฝ่ายวิชาการ (ทีม B)'); // Last_Modified_By
+
+    if (payload.approvedBy !== undefined && String(payload.approvedBy || '').trim()) {
+      finalApprovedBy = String(payload.approvedBy).trim();
+      sheet.getRange(foundRow, 22).setValue(finalApprovedBy);
+    }
+    if (payload.clearApproverSignature === true) {
+      persistedApproverSig = '';
+      sheet.getRange(foundRow, 45).setValue('');
+    } else if (payload.approverSignature !== undefined) {
+      const rawExecSig = String(payload.approverSignature || '').trim();
+      if (rawExecSig) {
+        persistedApproverSig = uploadSignatureToDrive_(rawExecSig, 'EXECUTIVE', eventId + '_' + (finalApprovedBy || 'exec'));
+        sheet.getRange(foundRow, 45).setValue(persistedApproverSig);
+      }
+    }
+
+    sheet.getRange(foundRow, 23).setValue(payload.operatorName || 'ฝ่ายวิชาการ (ทีม B)');
+    sheet.getRange(foundRow, 47).setValue(now);
 
     handleLogAuditTrail({
       eventId: eventId,
-      operatorName: 'ฝ่ายวิชาการ (ทีม B)',
-      actionType: 'SAVE_SPEAKER_SIGNATURE',
-      details: 'บันทึกลายมือชื่อดิจิทัลของ ' + (sigRole || 'วิทยากร') + ' (' + (sigName || '') + ') สำหรับ E-Cer'
+      operatorName: payload.operatorName || 'ฝ่ายวิชาการ (ทีม B)',
+      actionType: 'SAVE_EVENT_SIGNATURES',
+      details: 'บันทึกลายมือชื่อดิจิทัลประจำโครงการ (วิทยากร: ' + (finalSpeakerName || '-') + ', ผู้บริหาร: ' + (finalApprovedBy || '-') + ')'
     });
+  } else {
+    const signatoryType = payload.signatoryType || 'SPEAKER';
+    const rawSig = String(payload.signatureData || '').trim();
+    const sigName = String(payload.signatoryName || '').trim();
+    const sigRole = String(payload.signatoryRole || '').trim();
+    const speakerIndex = Number(payload.speakerIndex) || 0;
+    const uploadedSig = rawSig ? uploadSignatureToDrive_(rawSig, signatoryType, eventId + '_' + (sigName || signatoryType)) : '';
+
+    if (signatoryType === 'EXECUTIVE') {
+      if (uploadedSig || payload.clearApproverSignature === true) {
+        persistedApproverSig = payload.clearApproverSignature === true ? '' : uploadedSig;
+        sheet.getRange(foundRow, 45).setValue(persistedApproverSig);
+      }
+      if (sigName) {
+        finalApprovedBy = sigName;
+        sheet.getRange(foundRow, 22).setValue(sigName);
+      }
+      sheet.getRange(foundRow, 26).setValue(now);
+      sheet.getRange(foundRow, 23).setValue('ผู้บริหาร / กรรมการผู้จัดการ');
+      sheet.getRange(foundRow, 47).setValue(now);
+
+      handleLogAuditTrail({
+        eventId: eventId,
+        operatorName: sigName || 'กรรมการผู้จัดการ',
+        actionType: 'SAVE_EXEC_SIGNATURE',
+        details: 'บันทึกลายมือชื่อดิจิทัลของผู้บริหาร (' + (sigName || '-') + ') สำหรับ E-Cer'
+      });
+    } else {
+      if (speakerIndex === 0 && (uploadedSig || payload.clearSpeakerSignature === true)) {
+        persistedSpeakerSig = payload.clearSpeakerSignature === true ? '' : uploadedSig;
+        sheet.getRange(foundRow, 41).setValue(persistedSpeakerSig);
+      }
+      if (speakers.length === 0) {
+        speakers = [{
+          name: sigName || finalSpeakerName,
+          role: sigRole || 'วิทยากรประจำหลักสูตร',
+          dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+          signature: uploadedSig
+        }];
+      } else if (speakers[speakerIndex]) {
+        if (uploadedSig || payload.clearSpeakerSignature === true) {
+          speakers[speakerIndex].signature = payload.clearSpeakerSignature === true ? '' : uploadedSig;
+        }
+        if (sigName) speakers[speakerIndex].name = sigName;
+        if (sigRole) speakers[speakerIndex].role = sigRole;
+      } else {
+        speakers.push({
+          name: sigName,
+          role: sigRole || 'วิทยากรร่วม',
+          dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+          signature: uploadedSig
+        });
+      }
+      if (sigName && speakerIndex === 0) {
+        finalSpeakerName = sigName;
+        sheet.getRange(foundRow, 17).setValue(sigName);
+      }
+      sheet.getRange(foundRow, 42).setValue(JSON.stringify(speakers));
+      sheet.getRange(foundRow, 23).setValue('ฝ่ายวิชาการ (ทีม B)');
+      sheet.getRange(foundRow, 47).setValue(now);
+
+      handleLogAuditTrail({
+        eventId: eventId,
+        operatorName: 'ฝ่ายวิชาการ (ทีม B)',
+        actionType: 'SAVE_SPEAKER_SIGNATURE',
+        details: 'บันทึกลายมือชื่อดิจิทัลของ ' + (sigRole || 'วิทยากร') + ' (' + (sigName || '') + ') สำหรับ E-Cer'
+      });
+    }
   }
 
   return {
     success: true,
     eventId: eventId,
-    signatoryType: signatoryType,
-    signatoryName: sigName,
+    speakerName: finalSpeakerName,
+    speakerRole: finalSpeakerRole,
+    speakerSignature: persistedSpeakerSig,
+    approvedBy: finalApprovedBy,
+    approverSignature: persistedApproverSig,
+    speakers: speakers,
+    updatedAt: now,
     updated: true
   };
 }
 
 
 /**
- * Retrieve all Master Signatures from Signatures_Vault
+ * Retrieve Master Signatures from Signatures_Vault (supports filtered lookup & full list)
  */
-function handleGetSignaturesVault() {
+function handleGetSignaturesVault(payload) {
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Signatures_Vault');
-  if (!sheet) return [];
+  if (!sheet) return (payload && (payload.personName || payload.name)) ? { found: false, signatureData: '', items: [] } : [];
 
   const rows = sheet.getDataRange().getValues();
   const vault = [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
     if (!r[1]) continue;
+    const driveId = String(r[5] || '').trim();
+    const rawSig = String(r[4] || '').trim();
+    const resolvedSig = (driveId && (!rawSig || rawSig.indexOf('data:image') === 0))
+      ? ('https://lh3.googleusercontent.com/d/' + driveId)
+      : (rawSig || (driveId ? ('https://lh3.googleusercontent.com/d/' + driveId) : ''));
     vault.push({
       id: r[0],
-      name: r[1],
-      role: r[2],
-      type: r[3],
-      signatureData: r[4] || '',
-      driveFileId: r[5] || '',
+      name: String(r[1] || '').trim(),
+      role: String(r[2] || '').trim(),
+      type: String(r[3] || '').trim(),
+      signatureData: resolvedSig,
+      driveFileId: driveId,
       driveFileUrl: r[6] || '',
       updatedAt: r[7] || '',
       updatedBy: r[8] || ''
     });
+  }
+
+  const queryName = String((payload && (payload.personName || payload.name)) || '').trim();
+  const queryType = String((payload && (payload.type || payload.signatoryType)) || '').trim().toUpperCase();
+  if (queryName) {
+    const match = vault.find(function (item) {
+      const sameName = item.name === queryName;
+      const sameType = !queryType || item.type.toUpperCase() === queryType;
+      return sameName && sameType;
+    }) || vault.find(function (item) { return item.name === queryName; });
+    return {
+      found: Boolean(match && match.signatureData),
+      signatureData: match ? match.signatureData : '',
+      item: match || null,
+      items: vault
+    };
   }
   return vault;
 }
 
 /**
  * Save Master Signature to Signatures_Vault and upload transparent PNG to Google Drive
+ * Accepts both { name, role, signatoryType } and { personName, personRole, type }
  */
 function handleSaveSignatureToVault(payload) {
-  if (!payload || !payload.name) {
+  const rawName = String((payload && (payload.name || payload.personName)) || '').trim();
+  if (!payload || !rawName) {
     throw new Error('ไม่พบข้อมูลชื่อผู้ลงนามสำหรับบันทึกเข้าคลัง');
   }
 
-  const name = String(payload.name).trim();
-  const role = String(payload.role || '').trim();
-  const signatoryType = payload.signatoryType || (role.includes('ผู้จัดการ') ? 'EXECUTIVE' : 'SPEAKER');
+  const name = rawName;
+  const role = String(payload.role || payload.personRole || '').trim();
+  const signatoryType = String(payload.signatoryType || payload.type || (role.includes('ผู้จัดการ') ? 'EXECUTIVE' : 'SPEAKER')).trim().toUpperCase();
   const signatureData = String(payload.signatureData || '').trim();
   const operatorName = payload.operatorName || 'ทีมวิชาการ B';
 
   let driveFileId = '';
   let driveFileUrl = '';
+  let storedSignatureUrl = signatureData;
 
-  // 1. Upload transparent PNG to Google Drive folder 'TWP_Signatures_Vault'
-  if (signatureData.startsWith('data:image')) {
-    try {
-      const folderName = 'TWP_Signatures_Vault';
-      let folder;
-      const folders = DriveApp.getFoldersByName(folderName);
-      if (folders.hasNext()) {
-        folder = folders.next();
-      } else {
-        folder = DriveApp.createFolder(folderName);
-        try { folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch(e) {}
-      }
-
-      const parts = signatureData.split(',');
-      if (parts.length > 1) {
-        const base64Data = parts[1];
-        const decoded = Utilities.base64Decode(base64Data);
-        const safeName = name.replace(/[^a-zA-Z0-9_\u0E00-\u0E7F]/g, '_');
-        const fileName = 'SIG_' + signatoryType + '_' + safeName + '.png';
-        const blob = Utilities.newBlob(decoded, 'image/png', fileName);
-        const file = folder.createFile(blob);
-        try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch(e) {}
-        driveFileId = file.getId();
-        driveFileUrl = file.getUrl();
-      }
-    } catch (err) {
-      Logger.log('Drive upload notice: ' + err.message);
+  if (signatureData.indexOf('data:image') === 0) {
+    const directUrl = uploadSignatureToDrive_(signatureData, signatoryType, name);
+    if (directUrl && directUrl.indexOf('https://lh3.googleusercontent.com/d/') === 0) {
+      driveFileId = directUrl.replace('https://lh3.googleusercontent.com/d/', '');
+      driveFileUrl = 'https://drive.google.com/file/d/' + driveFileId + '/view';
+      storedSignatureUrl = directUrl;
     }
   }
 
-  // 2. Save / Update in Signatures_Vault sheet
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Signatures_Vault');
@@ -3507,7 +3714,7 @@ function handleSaveSignatureToVault(payload) {
   let foundRow = -1;
 
   for (let i = 1; i < data.length; i++) {
-    if (String(data[i][1]).trim() === name && String(data[i][3]).trim() === signatoryType) {
+    if (String(data[i][1]).trim() === name && String(data[i][3]).trim().toUpperCase() === signatoryType) {
       foundRow = i + 1;
       break;
     }
@@ -3518,7 +3725,7 @@ function handleSaveSignatureToVault(payload) {
 
   if (foundRow > -1) {
     sheet.getRange(foundRow, 3).setValue(role);
-    if (signatureData) sheet.getRange(foundRow, 5).setValue(signatureData);
+    if (storedSignatureUrl) sheet.getRange(foundRow, 5).setValue(storedSignatureUrl);
     if (driveFileId) sheet.getRange(foundRow, 6).setValue(driveFileId);
     if (driveFileUrl) sheet.getRange(foundRow, 7).setValue(driveFileUrl);
     sheet.getRange(foundRow, 8).setValue(now);
@@ -3529,7 +3736,7 @@ function handleSaveSignatureToVault(payload) {
       name,
       role,
       signatoryType,
-      signatureData,
+      storedSignatureUrl,
       driveFileId,
       driveFileUrl,
       now,
@@ -3549,6 +3756,8 @@ function handleSaveSignatureToVault(payload) {
     name: name,
     role: role,
     signatoryType: signatoryType,
+    signatureData: storedSignatureUrl,
+    driveFileId: driveFileId,
     driveFileUrl: driveFileUrl,
     updatedAt: now
   };
