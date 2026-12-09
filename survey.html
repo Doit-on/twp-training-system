@@ -204,7 +204,7 @@
       }
     }
   </style>
-  <script src="assets/brand_manager.js?v=1.22.74" defer></script>
+  <script src="assets/brand_manager.js?v=1.22.75" defer></script>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -231,7 +231,7 @@
         
         <div class="text-[11px] bg-blue-900/80 px-2.5 py-1 rounded-full border border-blue-400/30 hidden sm:flex items-center">
           <i class="fa-solid fa-award text-amber-300 mr-1.5"></i>
-          <span>v1.22.74</span>
+          <span>v1.22.75</span>
         </div>
       </div>
     </div>
@@ -818,7 +818,7 @@
 
   <!-- Footer -->
   <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-auto bg-white">
-    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.74 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
+    EMS Enterprise Closed-Loop Feedback & e-Certificate Platform v1.22.75 &copy; 2026 สำนักพิมพ์ไทยวัฒนาพานิช จำกัด
   </footer>
 
   <script>
@@ -1395,7 +1395,7 @@
         const targetEndpoint = gasEndpoint || DEFAULT_GAS_ENDPOINT;
         if (!currentParticipant.courseTitle) renderEventCardUI('loading');
 
-        // Step 1: Ultra-fast single-event lookup (GET_SURVEY_EVENT, ~1s response in v1.22.74+)
+        // Step 1: Ultra-fast single-event lookup (GET_SURVEY_EVENT, ~1s response in v1.22.75+)
         return postJsonWithTimeout(targetEndpoint, {
           action: 'GET_SURVEY_EVENT',
           payload: { eventId: urlEventId, token: surveyToken }
