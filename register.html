@@ -887,18 +887,14 @@
           }
 
           if (serverList.length > 0) {
-            // MERGE: Preserve local checked-in attendees even if server is slightly behind
+            // MERGE: Preserve local checked-in attendees by regId or Name ONLY (NEVER by shared email/phone!)
             const localCheckedIn = (attendees || []).filter(a => a.checkinStatus === 'CHECKED_IN');
             const mergedList = serverList.map(s => {
-              const sPhone = safePhoneClean(s.phone);
-              const sEmail = safeEmailClean(s.email);
               const sName = safeThaiNameClean(s.nameTh || s.nameEn);
               const sId = String(s.regId || '').trim();
-              const localMatch = localCheckedIn.find(l => 
+              const localMatch = localCheckedIn.find(l =>
                 (sId && l.regId && sId === l.regId) ||
-                (sPhone && safePhoneClean(l.phone) === sPhone) ||
-                (sEmail && safeEmailClean(l.email) === sEmail) ||
-                (sName && safeThaiNameClean(l.nameTh || l.nameEn) === sName)
+                (sName && sName !== '-' && safeThaiNameClean(l.nameTh || l.nameEn) === sName)
               );
               if (localMatch && s.checkinStatus !== 'CHECKED_IN') {
                 return { ...s, checkinStatus: 'CHECKED_IN', checkinTime: localMatch.checkinTime || s.checkinTime };
@@ -906,12 +902,12 @@
               return s;
             });
 
-            // Also keep any local walkins that are not yet reflected on server
+            // Also keep any local walkins that are not yet reflected on server (match regId or Name ONLY)
             localCheckedIn.filter(isWalkInAttendee).forEach(lw => {
-              const existsOnServer = mergedList.some(s => 
-                s.regId === lw.regId || 
-                (safePhoneClean(s.phone) && safePhoneClean(s.phone) === safePhoneClean(lw.phone)) ||
-                (safeThaiNameClean(s.nameTh) && safeThaiNameClean(s.nameTh) === safeThaiNameClean(lw.nameTh))
+              const lwName = safeThaiNameClean(lw.nameTh || lw.nameEn);
+              const existsOnServer = mergedList.some(s =>
+                (s.regId && lw.regId && s.regId === lw.regId) ||
+                (lwName && lwName !== '-' && safeThaiNameClean(s.nameTh || s.nameEn) === lwName)
               );
               if (!existsOnServer) {
                 mergedList.push(lw);
