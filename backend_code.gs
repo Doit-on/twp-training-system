@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * EMS Enterprise - Training Center TWP
- * Version: v1.22.79 (Latest Production)
+ * Version: v1.22.80 (Latest Production)
  * Architecture: Google Apps Script Backend (Serverless) + Google Sheets Database
  * Security: Zero-Trust Data Isolation + Multi-Operator Stamping + Concurrency Lock
  * Features: Multi-Device Sync + Team QR Pairing + PPC Standard A4 Report Engine (PDF & Word .docx)
@@ -10,7 +10,7 @@
 
 const TWP_OFFICIAL_ROSTER_5111 = [{"regId":"REG-20261116-001","eventId":"EVT-20261116-5111","fileRowIndex":1,"prefix":"นาย","nameTh":"Bryan Ferry Doctor","prefixEn":"Mr.","nameEn":"Bryan Ferry Doctor","fullNameEn":"Mr. Bryan Ferry Doctor","school":"Pathum Thani Nanthamuni Bamrung School","province":"ปทุมธานี","phone":"0619041417","email":"bryanferry.doctor@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-002","eventId":"EVT-20261116-5111","fileRowIndex":2,"prefix":"นางสาว","nameTh":"Jeanric Bajao","prefixEn":"Ms.","nameEn":"Jeanric Bajao","fullNameEn":"Ms. Jeanric Bajao","school":"Wat Khian Khet School","province":"ปทุมธานี","phone":"0618368171","email":"jeanbajao614@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-003","eventId":"EVT-20261116-5111","fileRowIndex":3,"prefix":"นาย","nameTh":"Lordan Saura","prefixEn":"Mr.","nameEn":"Lordan Saura","fullNameEn":"Mr. Lordan Saura","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0991814507","email":"lordansaura2097@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-004","eventId":"EVT-20261116-5111","fileRowIndex":4,"prefix":"นาย","nameTh":"วิโรจน์ เอี่ยมยิ้ม","prefixEn":"Mr.","nameEn":"Wiroj Aiemyim","fullNameEn":"Mr. Wiroj Aiemyim","school":"โรงเรียนพูลเจริญวิทยาคม","province":"จังหวัดสมุทรปราการ","phone":"0656507785","email":"wiroj.a7@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-005","eventId":"EVT-20261116-5111","fileRowIndex":5,"prefix":"นางสาว","nameTh":"Lheanne Kaye E. Frugalidad","prefixEn":"Ms.","nameEn":"Lheanne Kaye E. Frugalidad","fullNameEn":"Ms. Lheanne Kaye E. Frugalidad","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0929506124","email":"lkfrugalidad@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-006","eventId":"EVT-20261116-5111","fileRowIndex":6,"prefix":"นาย","nameTh":"ศิรสิน ฟุ้งสกุล","prefixEn":"Mr.","nameEn":"Sirasin Fungsakul","fullNameEn":"Mr. Sirasin Fungsakul","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0973323993","email":"f.sirasin@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-007","eventId":"EVT-20261116-5111","fileRowIndex":7,"prefix":"นาย","nameTh":"ชนม์กระสินธ์ จรูญวัฒนไพบูลย์","prefixEn":"Mr.","nameEn":"Chonkrasin Jaroonwattanapaiboon","fullNameEn":"Mr. Chonkrasin Jaroonwattanapaiboon","school":"แอ๊ดเวนตีสเอกมัย","province":"กรุงเทพมหานคร","phone":"0877599961","email":"leng.chks@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-008","eventId":"EVT-20261116-5111","fileRowIndex":8,"prefix":"นาย","nameTh":"กิตติพัทธ์ สุขลิ้ม","prefixEn":"Mr.","nameEn":"Kittiphat Suklim","fullNameEn":"Mr. Kittiphat Suklim","school":"สารวิทยา","province":"กรุงเทพมหานคร","phone":"0946515446","email":"cb498521@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-009","eventId":"EVT-20261116-5111","fileRowIndex":9,"prefix":"นาย","nameTh":"วรกร กลิ่นเกิด","prefixEn":"Mr.","nameEn":"Worakorn Klinkerd","fullNameEn":"Mr. Worakorn Klinkerd","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0923783192","email":"whitetofukung@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-010","eventId":"EVT-20261116-5111","fileRowIndex":10,"prefix":"นาย","nameTh":"ศศิวงศ์ พงศ์วัชรปกรณ์","prefixEn":"Mr.","nameEn":"Sasiwong Pongwatcharapakorn","fullNameEn":"Mr. Sasiwong Pongwatcharapakorn","school":"โรงเรียนหอวัง","province":"กรุงเทพมหานคร","phone":"0865115591","email":"sasiwongpongwatcharapakorn@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-011","eventId":"EVT-20261116-5111","fileRowIndex":11,"prefix":"นางสาว","nameTh":"มนัสวี แก้วผลึก","prefixEn":"Miss","nameEn":"Manassawee  Kaewpluk","fullNameEn":"Miss Manassawee  Kaewpluk","school":"โรงเรียนมัธยมวัดหนองแขม","province":"กรุงเทพมหานคร","phone":"0839165491","email":"manassawee@nk.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-012","eventId":"EVT-20261116-5111","fileRowIndex":12,"prefix":"นาย","nameTh":"อมฤต จันทร์เกษร","prefixEn":"Mr.","nameEn":"Amarit Chankasorn","fullNameEn":"Mr. Amarit Chankasorn","school":"โรงเรียนสาธิตมหาวิทยาลัยรามคำแหง (ฝ่ายมัธยม)","province":"กรุงเทพมหานคร","phone":"0988245528","email":"amarit.c@ds.ru.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-013","eventId":"EVT-20261116-5111","fileRowIndex":13,"prefix":"นาย","nameTh":"ประเสริฐ  ปานเพชร","prefixEn":"Mr.","nameEn":"Prasert  Panpet","fullNameEn":"Mr. Prasert  Panpet","school":"โรงเรียนพระหฤทัยคอนแวนต์","province":"กรุงเทพมหานคร","phone":"0879752760","email":"prasert@shc.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-014","eventId":"EVT-20261116-5111","fileRowIndex":14,"prefix":"นางสาว","nameTh":"ณัฐชยา มุ่งมาตร์มิตร","prefixEn":"Miss","nameEn":"NATCHAYA MUNGMATMIT","fullNameEn":"Miss NATCHAYA MUNGMATMIT","school":"ทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0889516146","email":"natchaya.m@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-015","eventId":"EVT-20261116-5111","fileRowIndex":15,"prefix":"นางสาว","nameTh":"พิงพิชญ์ ไกรเกตุ","prefixEn":"Miss","nameEn":"Phingphit Kraiket","fullNameEn":"Miss Phingphit Kraiket","school":"โรงเรียนทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0902122139","email":"phingphit.k@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-016","eventId":"EVT-20261116-5111","fileRowIndex":16,"prefix":"นางสาว","nameTh":"ภักดิ์สุดา เจริญวงศ์","prefixEn":"Miss","nameEn":"Phaksuda  Charoenwong","fullNameEn":"Miss Phaksuda  Charoenwong","school":"โรงเรียนสีกัน (วัฒนานันท์อุปถัมภ์)","province":"กรุงเทพมหานคร","phone":"0912135331","email":"phaksuda.nanny@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-017","eventId":"EVT-20261116-5111","fileRowIndex":17,"prefix":"นางสาว","nameTh":"สกาว​ทิพย์​  ปาทา","prefixEn":"Miss","nameEn":"Sakaowtip​  Pata","fullNameEn":"Miss Sakaowtip​  Pata","school":"บดินทร​เดชา (สิงห์ สิงหเสนี)​๒​","province":"กรุงเทพมหานคร","phone":"0842323516","email":"sakaowtip@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-018","eventId":"EVT-20261116-5111","fileRowIndex":18,"prefix":"นางสาว","nameTh":"ปยุดา ภู่พงษ์","prefixEn":"Ms.","nameEn":"Payuda Phupong","fullNameEn":"Ms. Payuda Phupong","school":"โรงเรียนสตรีวัดมหาพฤฒาราม ในพระบรมราชินูปถัมภ์","province":"กรุงเทพมหานคร","phone":"0989194904","email":"payuda-pong@mps.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-019","eventId":"EVT-20261116-5111","fileRowIndex":19,"prefix":"นางสาว","nameTh":"พรรษประเวศ สัตตบุษย์วรกุล","prefixEn":"Miss","nameEn":"Passaprawes Sattabutworakul","fullNameEn":"Miss Passaprawes Sattabutworakul","school":"เตรียมอุดมศึกษา","province":"กรุงเทพมหานคร","phone":"0927414002","email":"passaprawes.sat@triamudom.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-020","eventId":"EVT-20261116-5111","fileRowIndex":20,"prefix":"นางสาว","nameTh":"วริศรา จำปา","prefixEn":"Ms.","nameEn":"WARISARA  CHAMPA","fullNameEn":"Ms. WARISARA  CHAMPA","school":"สาธิตมหาวิทยาลัยรามคำแหง","province":"กรุงเทพมหานคร","phone":"816490364","email":"berrismint@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-021","eventId":"EVT-20261116-5111","fileRowIndex":21,"prefix":"นาย","nameTh":"สุรชัย เกื้อนพกุล","prefixEn":"Mr.","nameEn":"Surachai Kuanopakul","fullNameEn":"Mr. Surachai Kuanopakul","school":"โรงเรียนธนบุรีวรเทพีพลารักษ์","province":"กรุงเทพมหานคร","phone":"0953924508","email":"popular8920@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-022","eventId":"EVT-20261116-5111","fileRowIndex":22,"prefix":"นางสาว","nameTh":"วิราณี โพธิพงศา","prefixEn":"Miss","nameEn":"Wiranee Potipongsa","fullNameEn":"Miss Wiranee Potipongsa","school":"สตรีวัดอัปสรสวรรค์","province":"กรุงเทพมหานคร","phone":"080 701 9724","email":"wiranee.po@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-023","eventId":"EVT-20261116-5111","fileRowIndex":23,"prefix":"นางสาว","nameTh":"กมลชนก ชื่นมนุษย์","prefixEn":"Ms.","nameEn":"Kamonchanok Chuenmanuse","fullNameEn":"Ms. Kamonchanok Chuenmanuse","school":"นวมินทราชินูทิศ บดินทรเดชา","province":"กรุงเทพมหานคร","phone":"0898523138","email":"kamonchanok@bodin3.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-024","eventId":"EVT-20261116-5111","fileRowIndex":24,"prefix":"นางสาว","nameTh":"ภัสนี มะรังศรี","prefixEn":"Miss","nameEn":"Pussanee Marungsri","fullNameEn":"Miss Pussanee Marungsri","school":"บดินทรเดชา (สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"0992170573","email":"pussanee@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-025","eventId":"EVT-20261116-5111","fileRowIndex":25,"prefix":"นาง","nameTh":"นางกิตติยา  ทัศนะสกุล","prefixEn":"Mrs.","nameEn":"Kittiya Tassanasakul","fullNameEn":"Mrs. Kittiya Tassanasakul","school":"รร บดินทรเดชา(สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"086-9797507","email":"kittiya3482@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-026","eventId":"EVT-20261116-5111","fileRowIndex":26,"prefix":"นาง","nameTh":"WILMA  LLANES","prefixEn":"Ms.","nameEn":"WILMA. LLANES","fullNameEn":"Ms. WILMA. LLANES","school":"WISUTTHIKASATTREE SCHOOL","province":"จังหวัดสมุทรปราการ","phone":"0929668504","email":"amwildoligaling@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-027","eventId":"EVT-20261116-5111","fileRowIndex":27,"prefix":"นาย","nameTh":"Fule, Rolf Saimon Becilles","prefixEn":"Mr.","nameEn":"Fule","fullNameEn":"Mr. Fule","school":"Watyaichaimongkol School","province":"Ayutthaya","phone":"0911557906","email":"fulerolfsaimon2012@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-028","eventId":"EVT-20261116-5111","fileRowIndex":28,"prefix":"นาง","nameTh":"โจ-แอนน์ จอย เจ. โดราโด","prefixEn":"Ms.","nameEn":"Jo-anne Joy J.  Dorado","fullNameEn":"Ms. Jo-anne Joy J.  Dorado","school":"Chetupon Commercial College","province":"Pracha Uthit , Bangkok thailand","phone":"094-597-3755","email":"joannejoydorado12@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-029","eventId":"EVT-20261116-5111","fileRowIndex":29,"prefix":"นาย","nameTh":"Roilo Barbacena","prefixEn":"Mr.","nameEn":"Roilo Barbacena","fullNameEn":"Mr. Roilo Barbacena","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0968843208","email":"barbacenaroilo21@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-030","eventId":"EVT-20261116-5111","fileRowIndex":30,"prefix":"นาง","nameTh":"AMIE G. JARA","prefixEn":"Mrs.","nameEn":"AMIE G. JARA","fullNameEn":"Mrs. AMIE G. JARA","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0984417992","email":"amiegjara@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-031","eventId":"EVT-20261116-5111","fileRowIndex":31,"prefix":"นาย","nameTh":"Froilan Japano","prefixEn":"Mr.","nameEn":"Froilan Japano","fullNameEn":"Mr. Froilan Japano","school":"Wat Khienkhet School","province":"ปทุมธานี","phone":"0652566261","email":"poohpoy@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-032","eventId":"EVT-20261116-5111","fileRowIndex":32,"prefix":"นางสาว","nameTh":"ณัฐธิดา วันแก้ว","prefixEn":"Miss","nameEn":"Nattida Wankaew","fullNameEn":"Miss Nattida Wankaew","school":"ปทุมธานีนันทมุนีบำรุง","province":"ปทุมธานี","phone":"0986291379","email":"mookklose88@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-033","eventId":"EVT-20261116-5111","fileRowIndex":33,"prefix":"นางสาว","nameTh":"มัสรินทร์ กิจพิทักษ์","prefixEn":"Ms.","nameEn":"Massarin Kitpitak","fullNameEn":"Ms. Massarin Kitpitak","school":"มัธยมสังคีตวิทยา กรุงเทพมหานคร","province":"ปทุมธานี","phone":"0979928950","email":"mkitpitak@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-034","eventId":"EVT-20261116-5111","fileRowIndex":34,"prefix":"นางสาว","nameTh":"ธีราวรรณ ถนอมไชย","prefixEn":"Miss","nameEn":"Teerawan Thanomchai","fullNameEn":"Miss Teerawan Thanomchai","school":"มัธยมสังคีตวิทยากรุงเทพมหานคร","province":"ปทุมธานี","phone":"0649588942","email":"teerawan999@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-035","eventId":"EVT-20261116-5111","fileRowIndex":35,"prefix":"นางสาว","nameTh":"วิลาศิณีย์ บัวประเสริฐ","prefixEn":"Miss","nameEn":"Wilasinee Buaprasert","fullNameEn":"Miss Wilasinee Buaprasert","school":"หอวัง ปทุมธานี","province":"ปทุมธานี","phone":"0851415634","email":"wilasinee.b@hwp.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-036","eventId":"EVT-20261116-5111","fileRowIndex":36,"prefix":"นาย","nameTh":"บริกิลโด","prefixEn":"Mr.","nameEn":"Allan Martin Brigildo","fullNameEn":"Mr. Allan Martin Brigildo","school":"Phanomsarakham Phanom Adun Withaya School","province":"Chacheongsao","phone":"0817728424","email":"sallanmartin@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-037","eventId":"EVT-20261116-5111","fileRowIndex":37,"prefix":"นาย","nameTh":"ภูดิศ อุ่นไธสง","prefixEn":"Mr.","nameEn":"Pudis Untaisong","fullNameEn":"Mr. Pudis Untaisong","school":"AUA Language Center","province":"กรุงเทพมหานคร","phone":"0814705894","email":"riwpoy01@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-038","eventId":"EVT-20261116-5111","fileRowIndex":38,"prefix":"นาย","nameTh":"Michael Armada Ranas","prefixEn":"Mr.","nameEn":"Michael Armada Ranas","fullNameEn":"Mr. Michael Armada Ranas","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0644269517","email":"r.michael@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-039","eventId":"EVT-20261116-5111","fileRowIndex":39,"prefix":"นาง","nameTh":"Joan Shamer Baltazar","prefixEn":"Mrs.","nameEn":"Joan Shamer Baltazar","fullNameEn":"Mrs. Joan Shamer Baltazar","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"092508426","email":"sw2joan@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-040","eventId":"EVT-20261116-5111","fileRowIndex":40,"prefix":"นาย","nameTh":"MARK YARE VERGARA","prefixEn":"Mr.","nameEn":"MARK YARE VERGARA","fullNameEn":"Mr. MARK YARE VERGARA","school":"BODIN DECHA SING SINGHASENI SCHOOL 4","province":"กรุงเทพมหานคร","phone":"0966609098","email":"vergaramark630@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-041","eventId":"EVT-20261116-5111","fileRowIndex":41,"prefix":"นางสาว","nameTh":"Lanelyn Madelozo Banter","prefixEn":"Mrs.","nameEn":"Lanelyn Madelozo Bantigue","fullNameEn":"Mrs. Lanelyn Madelozo Bantigue","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0982822812","email":"lanelyn.madelozo07@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-042","eventId":"EVT-20261116-5111","fileRowIndex":42,"prefix":"นาย","nameTh":"Alden Arnillo","prefixEn":"Mr.","nameEn":"Alden Arnillo","fullNameEn":"Mr. Alden Arnillo","school":"Suraosaikongdin School","province":"กรุงเทพมหานคร","phone":"0618609117","email":"arnilloa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-043","eventId":"EVT-20261116-5111","fileRowIndex":43,"prefix":"นาย","nameTh":"John Rey R. Bustillos","prefixEn":"Mr.","nameEn":"John Rey R. Bustillos","fullNameEn":"Mr. John Rey R. Bustillos","school":"Anuban Watparinayok","province":"กรุงเทพมหานคร","phone":"0981081029","email":"johnreybustillos1010@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-044","eventId":"EVT-20261116-5111","fileRowIndex":44,"prefix":"นาย","nameTh":"Mark John Escalante","prefixEn":"Mr.","nameEn":"Mark John Escalante","fullNameEn":"Mr. Mark John Escalante","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0994531421","email":"ehms.mark@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-045","eventId":"EVT-20261116-5111","fileRowIndex":45,"prefix":"นาย","nameTh":"โรซาลีโอ อเบลลาโนซา","prefixEn":"Mr.","nameEn":"Rosalio Abellanosa","fullNameEn":"Mr. Rosalio Abellanosa","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0947141786","email":"rosalioabellanosa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-046","eventId":"EVT-20261116-5111","fileRowIndex":46,"prefix":"นาย","nameTh":"Angelo B. Madelozo","prefixEn":"Mr.","nameEn":"Angelo B. Madelozo","fullNameEn":"Mr. Angelo B. Madelozo","school":"Nawamintharachinuthit Bodindecha School","province":"กรุงเทพมหานคร","phone":"0988203878","email":"angelomadelozo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-047","eventId":"EVT-20261116-5111","fileRowIndex":47,"prefix":"นางสาว","nameTh":"Vima Glenne Murcia","prefixEn":"Ms.","nameEn":"Vima Glenne Murcia","fullNameEn":"Ms. Vima Glenne Murcia","school":"Donmuang Chaturachinda School","province":"กรุงเทพมหานคร","phone":"0969240602","email":"murciavima@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-048","eventId":"EVT-20261116-5111","fileRowIndex":48,"prefix":"นาย","nameTh":"Anthony Bugto","prefixEn":"Mr.","nameEn":"Anthony Bugto","fullNameEn":"Mr. Anthony Bugto","school":"Sarasas Witaed Nimitmai","province":"กรุงเทพมหานคร","phone":"0816731929","email":"anthonybugto.teach@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-049","eventId":"EVT-20261116-5111","fileRowIndex":49,"prefix":"นาย","nameTh":"Aldy June Inocian. Bo-o","prefixEn":"Mr.","nameEn":"Aldy June Inocian. Bo-o","fullNameEn":"Mr. Aldy June Inocian. Bo-o","school":"Pan-Asia International School","province":"กรุงเทพมหานคร","phone":"0817106968","email":"aldyjuneinocian.boo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-050","eventId":"EVT-20261116-5111","fileRowIndex":50,"prefix":"นาง","nameTh":"Inggrid Lottuss O. Rojo","prefixEn":"Mrs.","nameEn":"Inggrid Lottuss O. Rojo","fullNameEn":"Mrs. Inggrid Lottuss O. Rojo","school":"Nonthaburi Witthayalai School","province":"Nonthaburi","phone":"0617167457","email":"inggridlottussrojo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-051","eventId":"EVT-20261116-5111","fileRowIndex":51,"prefix":"นาง","nameTh":"Opalyn Berco","prefixEn":"Mrs.","nameEn":"OPALYN BERCO","fullNameEn":"Mrs. OPALYN BERCO","school":"Hua Hin Vitthayalai School","province":"Prachuap Khirikhan","phone":"0972514450","email":"opalyn19@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"}];
 
-const SYSTEM_VERSION = 'v1.22.79';
+const SYSTEM_VERSION = 'v1.22.80';
 const DEFAULT_ADMIN_PASS = 'admin0000';
 // =============================================================================
 // MULTI-ACCOUNT GOOGLE SHEETS CONNECTIVITY (Cross-Account Shared Editor Access)
@@ -409,7 +409,8 @@ function doPost(e) {
     action === 'GET_GLOBAL_BRANDING' ||
     action === 'LIST_EVENT_BACKUP' ||
     action === 'GET_CARD_ORDER' ||
-    action === 'GET_SIGNATURES_VAULT'
+    action === 'GET_SIGNATURES_VAULT' ||
+    action === 'GET_ECERT_RESEND_PREVIEW'
   );
 
   let lock = null;
@@ -508,6 +509,12 @@ function doPost(e) {
         break;
       case 'SEND_ECERTIFICATE_EMAIL':
         result = handleSendECertificateEmail(payload);
+        break;
+      case 'GET_ECERT_RESEND_PREVIEW':
+        result = handleGetECertResendPreview(payload);
+        break;
+      case 'RESEND_EVENT_ECERTIFICATES':
+        result = handleResendEventECertificates(payload);
         break;
       case 'GET_EVENT_REGISTRATIONS':
         result = handleGetEventRegistrations(payload);
@@ -2402,9 +2409,185 @@ function sendWorkflowEmailNotification(type, data) {
 // ==========================================
 // E-CERTIFICATE PARTICIPANT EMAIL DISPATCHER
 // ==========================================
+function escapeEmailHtml_(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function toPublicCertAssetUrl_(rawSrc) {
+  const s = String(rawSrc || '').trim();
+  if (!s || s === 'OFFICIAL_DIGITAL_SIGNATURE' || s.indexOf('data:image/svg+xml') === 0) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.indexOf('assets/') === 0) {
+    return 'https://doit-on.github.io/twp-training-system/' + s;
+  }
+  return '';
+}
+
+function formatThaiCertDateSafe_(rawDate) {
+  if (!rawDate) return '';
+  const str = String(rawDate).trim();
+  if (!str) return '';
+  if (/[\u0E00-\u0E7F]/.test(str)) return str;
+  try {
+    const d = (rawDate instanceof Date) ? rawDate : new Date(str);
+    if (!isNaN(d.getTime())) {
+      const thMonths = [
+        'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+      ];
+      const bkk = Utilities.formatDate(d, 'GMT+7', 'yyyy-MM-dd').split('-');
+      const y = Number(bkk[0]) + 543;
+      const m = thMonths[Number(bkk[1]) - 1] || '';
+      const day = Number(bkk[2]);
+      if (m && day) return day + ' ' + m + ' ' + y;
+    }
+  } catch (e) {
+    Logger.log('formatThaiCertDateSafe_ warning: ' + e.message);
+  }
+  return str;
+}
+
+function resolveEventECertMeta_(ss, eventId, token) {
+  const cleanEid = String(eventId || '').trim().toUpperCase();
+  const cleanTok = String(token || '').trim();
+  const result = {
+    found: false,
+    eventId: cleanEid,
+    courseTopic: '',
+    eventDate: '',
+    schoolName: '',
+    speakerName: '',
+    speakerRole: 'วิทยากรประจำหลักสูตร',
+    speakerSignature: '',
+    speakers: [],
+    executiveName: 'คุณอินทิรา บุนนาค',
+    executiveRole: 'กรรมการผู้จัดการ',
+    executiveSignature: 'https://doit-on.github.io/twp-training-system/assets/executive_intira_bunnag_sig.jpg',
+    token: cleanTok,
+    resourceLink: ''
+  };
+  if (!ss) return result;
+
+  let targetEid = cleanEid;
+  const tokenSheet = ss.getSheetByName('QR_Tokens');
+  if (tokenSheet && (cleanEid || cleanTok)) {
+    const tRows = tokenSheet.getDataRange().getValues();
+    for (let i = 1; i < tRows.length; i++) {
+      const tId = String(tRows[i][0] || '').trim();
+      const tEvt = String(tRows[i][1] || '').trim().toUpperCase();
+      if (cleanEid && tEvt === cleanEid) {
+        if (!result.token && tId) result.token = tId;
+        break;
+      }
+      if (!targetEid && cleanTok && tId === cleanTok) {
+        targetEid = tEvt;
+        result.eventId = tEvt;
+        break;
+      }
+    }
+  }
+
+  const reqSheet = ss.getSheetByName('Event_Requests');
+  if (!reqSheet) return result;
+  const rows = reqSheet.getDataRange().getValues();
+  let row = null;
+  for (let i = 1; i < rows.length; i++) {
+    const rEid = String(rows[i][0] || '').trim().toUpperCase();
+    const rTok = String(rows[i][36] || '').trim();
+    if ((targetEid && rEid === targetEid) || (!targetEid && cleanTok && rTok === cleanTok)) {
+      row = rows[i];
+      break;
+    }
+  }
+  if (!row) return result;
+
+  const eid = String(row[0] || '').trim();
+  const is5111 = (eid.toUpperCase() === 'EVT-20261116-5111' || eid.indexOf('5111') !== -1);
+  let speakersArr = [];
+  try {
+    if (row[41]) speakersArr = JSON.parse(row[41]);
+  } catch (e) {
+    speakersArr = [];
+  }
+  if (!Array.isArray(speakersArr)) speakersArr = [];
+
+  let rawSpkSig = toPublicCertAssetUrl_(row[40]);
+  if (!rawSpkSig && speakersArr.length > 0 && speakersArr[0]) {
+    rawSpkSig = toPublicCertAssetUrl_(speakersArr[0].signature);
+  }
+  if (is5111 && !rawSpkSig) {
+    rawSpkSig = 'https://doit-on.github.io/twp-training-system/assets/speaker_elaine_li_sig.png';
+  }
+
+  let spkName = String(row[16] || '').trim();
+  if (is5111 && (!spkName || spkName.indexOf('ประสาน') !== -1)) {
+    spkName = '黎艳玲 Elaine Li';
+  }
+  const spkRole = String(row[11] || '').trim() || 'วิทยากรประจำหลักสูตร';
+
+  const normalizedSpeakers = speakersArr.length > 0
+    ? speakersArr.map(function (sp, idx) {
+        const sUrl = toPublicCertAssetUrl_(sp && sp.signature) || (idx === 0 ? rawSpkSig : '');
+        return {
+          name: String((sp && sp.name) || (idx === 0 ? spkName : '')).trim(),
+          role: String((sp && sp.role) || (idx === 0 ? spkRole : 'วิทยากรร่วม')).trim(),
+          dept: String((sp && sp.dept) || 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้').trim(),
+          signature: sUrl
+        };
+      })
+    : [{
+        name: spkName,
+        role: spkRole,
+        dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+        signature: rawSpkSig
+      }];
+
+  const joinedNames = normalizedSpeakers.map(function (s) { return s.name; }).filter(Boolean).join(', ');
+  if (joinedNames) spkName = joinedNames;
+
+  const execName = String(row[21] || '').trim() || 'คุณอินทิรา บุนนาค';
+  const execRole = execName.indexOf('นิพนธ์') !== -1 ? 'ผู้จัดการทั่วไป' : 'กรรมการผู้จัดการ';
+  let execSig = toPublicCertAssetUrl_(row[44]);
+  if (!execSig && execName.indexOf('อินทิรา') !== -1) {
+    execSig = 'https://doit-on.github.io/twp-training-system/assets/executive_intira_bunnag_sig.jpg';
+  }
+
+  result.found = true;
+  result.eventId = eid;
+  result.courseTopic = String(row[4] || '').trim();
+  result.eventDate = formatThaiCertDateSafe_(row[6]);
+  result.schoolName = String(row[10] || '').trim();
+  result.speakerName = spkName;
+  result.speakerRole = (normalizedSpeakers[0] && normalizedSpeakers[0].role) || spkRole;
+  result.speakerSignature = rawSpkSig;
+  result.speakers = normalizedSpeakers;
+  result.executiveName = execName;
+  result.executiveRole = execRole;
+  result.executiveSignature = execSig;
+  if (!result.token && row[36]) result.token = String(row[36]).trim();
+  return result;
+}
+
+function ensureECertDispatchLogsSheet_(ss) {
+  let sheet = ss.getSheetByName('ECert_Dispatch_Logs');
+  if (!sheet) {
+    sheet = ss.insertSheet('ECert_Dispatch_Logs');
+    sheet.appendRow([
+      'Log_ID', 'Event_ID', 'Batch_ID', 'Reg_ID', 'Email', 'Name_Th',
+      'Cert_ID', 'Mode', 'Status', 'Sent_By', 'Sent_At', 'Error_Detail'
+    ]);
+    sheet.getRange(1, 1, 1, 12).setFontWeight('bold').setBackground('#08539E').setFontColor('#FFFFFF');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
 function handleSendECertificateEmail(payload) {
-  // หากถูกกด "เรียกใช้" จาก Google Apps Script Editor โดยตรง (ไม่มี payload)
-  // ให้เตรียมข้อมูลจำลองสำหรับการทดสอบและขอสิทธิ์ Authorization ทันที โดยไม่ throw error
   if (!payload || !payload.email) {
     const defaultEmail = Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail() || 'admin@twp.co.th';
     payload = {
@@ -2418,26 +2601,43 @@ function handleSendECertificateEmail(payload) {
     };
   }
 
-  const recipient = (payload.email || '').trim();
-  const nameTh = payload.nameTh || 'ผู้เข้าร่วมการอบรม';
-  const nameEn = payload.nameEn || '';
-  const school = payload.school || '-';
-  const courseTopic = payload.courseTopic || 'หลักสูตรพัฒนาศักยภาพครูผู้สอน';
-  const certId = payload.certId || ('TWP-ECERT-' + Date.now());
-  const eventDate = payload.eventDate || new Date().toLocaleDateString('th-TH');
-  const token = payload.token || '';
-  const speakerName = payload.speakerName || '';
-  const driveUrl = payload.driveUrl || 'https://drive.google.com/drive/u/0/folders/1GxHFu2kMPwtl7j3PvnD6wHRb_YwlQGqk';
-  
-  // Real QR code image for Google Drive materials
+  const ss = getSpreadsheet();
+  const eventIdParam = String(payload.eventId || '').trim();
+  const tokenParam = String(payload.token || '').trim();
+  const meta = resolveEventECertMeta_(ss, eventIdParam, tokenParam);
+
+  const recipient = String(payload.email || '').trim();
+  const nameTh = String(payload.nameTh || 'ผู้เข้าร่วมการอบรม').trim();
+  const nameEn = String(payload.nameEn || '').trim();
+  const school = String(payload.school || meta.schoolName || '-').trim();
+  const courseTopic = String(payload.courseTopic || meta.courseTopic || 'หลักสูตรพัฒนาศักยภาพครูผู้สอน').trim();
+  const certId = String(payload.certId || ('TWP-ECERT-' + Date.now())).trim();
+  const eventDate = String(payload.eventDate || meta.eventDate || formatThaiCertDateSafe_(new Date())).trim();
+  const token = tokenParam || meta.token || '';
+  const resolvedEventId = eventIdParam || meta.eventId || '';
+  const isResend = Boolean(payload.isResend);
+  const isTestPreview = Boolean(payload.isTestPreview);
+
+  const speakerName = String(meta.speakerName || payload.speakerName || '').trim();
+  const speakersList = (meta.speakers && meta.speakers.length > 0)
+    ? meta.speakers
+    : [{
+        name: speakerName,
+        role: String(payload.speakerRole || meta.speakerRole || 'วิทยากรประจำหลักสูตร').trim(),
+        dept: 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้',
+        signature: toPublicCertAssetUrl_(payload.speakerSignature) || meta.speakerSignature || ''
+      }];
+  const execName = String(payload.executiveName || meta.executiveName || 'คุณอินทิรา บุนนาค').trim();
+  const execRole = String(payload.executiveRole || meta.executiveRole || 'กรรมการผู้จัดการ').trim();
+  const execSigUrl = toPublicCertAssetUrl_(payload.executiveSignature) || meta.executiveSignature || '';
+
+  const driveUrl = payload.driveUrl || meta.resourceLink || 'https://drive.google.com/drive/u/0/folders/1GxHFu2kMPwtl7j3PvnD6wHRb_YwlQGqk';
   const driveQrImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(driveUrl);
 
-  // Direct Certificate Web URL: Bypasses survey Step 1 and lands directly on locked completed e-Certificate
-  const eventIdParam = String(payload.eventId || '').trim();
   const certWebUrl = 'https://doit-on.github.io/twp-training-system/survey.html'
     + '?step=2'
     + '&view=cert'
-    + (eventIdParam ? '&evt=' + encodeURIComponent(eventIdParam) : '')
+    + (resolvedEventId ? '&evt=' + encodeURIComponent(resolvedEventId) : '')
     + '&cert=' + encodeURIComponent(certId)
     + '&name=' + encodeURIComponent(nameTh)
     + (nameEn ? '&nameEn=' + encodeURIComponent(nameEn) : '')
@@ -2447,12 +2647,45 @@ function handleSendECertificateEmail(payload) {
     + (speakerName ? '&speaker=' + encodeURIComponent(speakerName) : '')
     + '&t=' + encodeURIComponent(token);
 
-  const subject = '🏅 วุฒิบัตรการฝึกอบรม (e-Certificate): ' + nameTh + ' - สำนักพิมพ์ไทยวัฒนาพานิช จำกัด';
+  const subjectPrefix = isTestPreview
+    ? '🧪 [ทดสอบก่อนส่งจริง] '
+    : (isResend ? '🏅 [ฉบับสมบูรณ์ / อัปเดตลายเซ็น] ' : '🏅 ');
+  const subject = subjectPrefix + 'วุฒิบัตรการฝึกอบรม (e-Certificate): ' + nameTh + ' - สำนักพิมพ์ไทยวัฒนาพานิช จำกัด';
 
-  const htmlBody = 
-    '<div style="background-color: #0f172a; padding: 24px 12px; font-family: \'Sarabun\', Tahoma, Arial, sans-serif;">' +
+  // Render real signature <img> for each speaker (ZERO fake cursive placeholder!)
+  const spkColWidth = speakersList.length >= 2 ? Math.floor(38 / speakersList.length) : 35;
+  const speakerCellsHtml = speakersList.map(function (sp) {
+    const spSig = toPublicCertAssetUrl_(sp && sp.signature);
+    const spName = String((sp && sp.name) || '').trim();
+    const spRole = String((sp && sp.role) || 'วิทยากรประจำหลักสูตร').trim();
+    const spDept = String((sp && sp.dept) || 'ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้').trim();
+    const showRole = Boolean(spRole && spRole !== spName);
+    const sigGraphic = spSig
+      ? '<img src="' + escapeEmailHtml_(spSig) + '" alt="ลายเซ็นวิทยากร" style="max-height: 46px; max-width: 150px; width: auto; height: auto; display: block; margin: 0 auto;">'
+      : '<div style="height: 36px; width: 120px; border-bottom: 1.5px dashed #cbd5e1; margin: 0 auto;"></div>';
+    return '<td style="width: ' + spkColWidth + '%; text-align: center; vertical-align: bottom; padding: 0 4px;">' +
+      '<div style="height: 48px; line-height: 48px; text-align: center;">' + sigGraphic + '</div>' +
+      '<div style="font-size: 13px; font-weight: bold; color: #1e293b; margin-top: 4px;">' + escapeEmailHtml_(spName || spRole) + '</div>' +
+      (showRole ? '<div style="font-size: 11px; color: #64748b;">' + escapeEmailHtml_(spRole) + '</div>' : '') +
+      '<div style="font-size: 10px; color: #94a3b8;">' + escapeEmailHtml_(spDept) + '</div>' +
+    '</td>';
+  }).join('');
+
+  const execSigGraphic = execSigUrl
+    ? '<img src="' + escapeEmailHtml_(execSigUrl) + '" alt="ลายเซ็นผู้บริหาร" style="max-height: 46px; max-width: 150px; width: auto; height: auto; display: block; margin: 0 auto;">'
+    : '<div style="height: 36px; width: 120px; border-bottom: 1.5px dashed #cbd5e1; margin: 0 auto;"></div>';
+
+  const resendNoticeHtml = isResend
+    ? '<div style="background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; font-size: 13px; line-height: 1.55; text-align: left;">' +
+        '<strong>📌 ประกาศจัดส่งวุฒิบัตรฉบับสมบูรณ์ (อัปเดตลายเซ็นวิทยากรเรียบร้อยแล้ว):</strong><br>' +
+        'สำนักพิมพ์ไทยวัฒนาพานิช ขออภัยในความไม่สะดวกที่วุฒิบัตรฉบับก่อนหน้าแสดงลายเซ็นวิทยากรไม่ครบถ้วน จึงขอจัดส่งวุฒิบัตรฉบับสมบูรณ์นี้ทดแทนเพื่อให้ท่านนำไปใช้งานได้อย่างถูกต้องครับ' +
+      '</div>'
+    : '';
+
+  const htmlBody =
+    '<div style="background-color: #0f172a; padding: 24px 12px; font-family: Sarabun, Tahoma, Arial, sans-serif;">' +
       '<div style="max-width: 780px; margin: 0 auto;">' +
-        
+        resendNoticeHtml +
         '<!-- Verified Alert Header -->' +
         '<div style="background: #10b981; color: #ffffff; padding: 10px 16px; border-radius: 12px 12px 0 0; font-size: 13px; font-weight: bold; text-align: center; letter-spacing: 0.3px;">' +
           '✓ วุฒิบัตรการฝึกอบรมพัฒนาวิชาชีพทางการศึกษา (Official e-Certificate) • ฉบับจริงสมบูรณ์' +
@@ -2460,7 +2693,7 @@ function handleSendECertificateEmail(payload) {
 
         '<!-- THE OFFICIAL E-CERTIFICATE SHEET (A4 LANDSCAPE RATIO) -->' +
         '<div style="background: #ffffff; border: 8px solid #08539E; outline: 3px solid #C5A059; outline-offset: -5px; padding: 36px 28px; text-align: center; box-shadow: 0 12px 36px rgba(0,0,0,0.35); position: relative;">' +
-          
+
           '<!-- TWP nex Official Logo -->' +
           '<div style="margin-bottom: 8px;">' +
             '<img src="https://doit-on.github.io/twp-training-system/assets/logo.png?v=twpnex2" alt="TWP nex Logo" style="height: 52px; width: auto; display: inline-block;">' +
@@ -2484,14 +2717,14 @@ function handleSendECertificateEmail(payload) {
             'วุฒิบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า' +
           '</div>' +
 
-          '<!-- PARTICIPANT NAME (PROMINENT & VERIFIED IN CERTIFICATE) -->' +
+          '<!-- PARTICIPANT NAME -->' +
           '<div style="font-size: 28px; font-weight: 900; color: #08539E; line-height: 1.25; margin: 8px 0 4px 0;">' +
-            nameTh +
+            escapeEmailHtml_(nameTh) +
           '</div>' +
-          (nameEn ? '<div style="font-size: 16px; font-weight: bold; color: #334155; font-style: italic; margin-bottom: 4px;">' + nameEn + '</div>' : '') +
-          
+          (nameEn ? '<div style="font-size: 16px; font-weight: bold; color: #334155; font-style: italic; margin-bottom: 4px;">' + escapeEmailHtml_(nameEn) + '</div>' : '') +
+
           '<div style="font-size: 14px; font-weight: 600; color: #475569; margin-bottom: 16px;">' +
-            school +
+            escapeEmailHtml_(school) +
           '</div>' +
 
           '<!-- COURSE & ACHIEVEMENT DETAILS -->' +
@@ -2499,47 +2732,31 @@ function handleSendECertificateEmail(payload) {
             'ได้ผ่านการฝึกอบรมเชิงปฏิบัติการตามโครงการพัฒนาศักยภาพครูผู้สอน หลักสูตร:' +
           '</div>' +
           '<div style="font-size: 19px; font-weight: 900; color: #08539E; margin-bottom: 10px; line-height: 1.4; padding: 0 10px;">' +
-            '“' + courseTopic + '”' +
+            '“' + escapeEmailHtml_(courseTopic) + '”' +
           '</div>' +
           '<div style="font-size: 12.5px; color: #64748b; margin-bottom: 22px;">' +
-            'ให้ไว้ ณ วันที่ ' + eventDate +
+            'ให้ไว้ ณ วันที่ ' + escapeEmailHtml_(eventDate) +
           '</div>' +
 
-          '<!-- SIGNATURES, GOLD BADGE & VERIFICATION TABLE -->' +
+          '<!-- REAL SIGNATURES, GOLD BADGE & VERIFICATION TABLE -->' +
           '<table style="width: 100%; border-top: 1.5px solid #e2e8f0; padding-top: 16px; margin-top: 14px;" cellpadding="0" cellspacing="0">' +
             '<tr>' +
-              '<!-- Speaker Signatory -->' +
-              '<td style="width: 35%; text-align: center; vertical-align: bottom;">' +
-                '<div style="height: 38px; line-height: 38px;">' +
-                  '<span style="font-family: cursive, \'Brush Script MT\', sans-serif; font-size: 19px; color: #08539E; font-weight: bold;">' +
-                    (speakerName || '') +
-                  '</span>' +
-                '</div>' +
-                '<div style="font-size: 13px; font-weight: bold; color: #1e293b; margin-top: 4px;">' + (speakerName || '') + '</div>' +
-                '<div style="font-size: 11px; color: #64748b;">วิทยากรประจำหลักสูตร</div>' +
-                '<div style="font-size: 10px; color: #94a3b8;">ฝ่ายพัฒนาวิชาการและนวัตกรรมการเรียนรู้</div>' +
-              '</td>' +
-
+              speakerCellsHtml +
               '<!-- Center: Gold Medal Seal & Cert ID -->' +
-              '<td style="width: 30%; text-align: center; vertical-align: middle;">' +
-                '<div style="display: inline-block; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 50%; width: 56px; height: 56px; line-height: 54px; text-align: center; font-size: 26px; box-shadow: 0 2px 8px rgba(245,158,11,0.3);">' +
+              '<td style="width: 26%; text-align: center; vertical-align: middle;">' +
+                '<div style="display: inline-block; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 50%; width: 54px; height: 54px; line-height: 52px; text-align: center; font-size: 24px; box-shadow: 0 2px 8px rgba(245,158,11,0.3);">' +
                   '🏅' +
                 '</div>' +
                 '<div style="font-size: 9px; font-family: monospace; font-weight: bold; color: #08539E; margin-top: 5px;">' +
-                  'CERT NO: ' + certId +
+                  'CERT NO: ' + escapeEmailHtml_(certId) +
                 '</div>' +
               '</td>' +
-
               '<!-- Executive Signatory -->' +
-              '<td style="width: 35%; text-align: center; vertical-align: bottom;">' +
-                '<div style="height: 38px; line-height: 38px;">' +
-                  '<span style="font-family: cursive, \'Brush Script MT\', sans-serif; font-size: 20px; color: #08539E; font-weight: bold;">' +
-                    'คุณอินทิรา บุนนาค' +
-                  '</span>' +
-                '</div>' +
-                '<div style="font-size: 13px; font-weight: bold; color: #1e293b; margin-top: 4px;">คุณอินทิรา บุนนาค</div>' +
-                '<div style="font-size: 11px; color: #64748b;">กรรมการผู้จัดการ</div>' +
-                '<div style="font-size: 10px; color: #08539E; font-weight: bold;">บริษัท ไทยวัฒนาพานิช จำกัด</div>' +
+              '<td style="width: 35%; text-align: center; vertical-align: bottom; padding: 0 4px;">' +
+                '<div style="height: 48px; line-height: 48px; text-align: center;">' + execSigGraphic + '</div>' +
+                '<div style="font-size: 13px; font-weight: bold; color: #1e293b; margin-top: 4px;">( ' + escapeEmailHtml_(execName) + ' )</div>' +
+                '<div style="font-size: 11px; color: #64748b;">' + escapeEmailHtml_(execRole) + '</div>' +
+                '<div style="font-size: 10px; color: #08539E; font-weight: bold;">บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด</div>' +
               '</td>' +
             '</tr>' +
           '</table>' +
@@ -2557,10 +2774,10 @@ function handleSendECertificateEmail(payload) {
         '<!-- DIRECT ACTION: PRINT / SAVE PDF -->' +
         '<div style="text-align: center; margin: 18px 0 14px 0;">' +
           '<a href="' + certWebUrl + '" target="_blank" style="background: #08539E; color: #ffffff; padding: 13px 30px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 14.5px; display: inline-block; box-shadow: 0 4px 12px rgba(8,83,158,0.3);">' +
-            '🖨️ พิมพ์ / บันทึก PDF (A4 แนวนอน)' +
+            '🖨️ เปิดดู / พิมพ์บันทึก PDF ฉบับสมบูรณ์ (A4 แนวนอน)' +
           '</a>' +
           '<div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">' +
-            '* ท่านสามารถบันทึกภาพวุฒิบัตรด้านบนไปใช้งานได้ทันที หรือกดปุ่มนี้เพื่อเปิดพิมพ์เป็นไฟล์ PDF แนวนอน (ไม่มีการกรอกข้อมูลซ้ำ)' +
+            '* ท่านสามารถกดปุ่มด้านบนเพื่อเปิดวุฒิบัตรพร้อมลายเซ็นจริงครบถ้วน และบันทึกเป็นไฟล์ PDF แนวนอนได้ทันที' +
           '</div>' +
         '</div>' +
 
@@ -2579,8 +2796,8 @@ function handleSendECertificateEmail(payload) {
                 '<div style="font-size: 13px; color: #78350f; line-height: 1.5; margin-bottom: 12px;">' +
                   'ท่านสามารถสแกน QR Code ด้านข้าง หรือคลิกปุ่มด้านล่างเพื่อดาวน์โหลดสไลด์บรรยาย คู่มือการจัดกิจกรรม และภาพถ่ายกิจกรรมความละเอียดสูงได้ทันที' +
                 '</div>' +
-                '<a href="' + driveUrl + '" target="_blank" style="background: #d97706; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px; display: inline-block; box-shadow: 0 2px 6px rgba(217,119,6,0.3);">' +
-                  '📂 เข้าสู่ Google Drive เพื่อดาวน์โหลดไฟล์ & สื่อการสอน &raquo;' +
+                '<a href="' + escapeEmailHtml_(driveUrl) + '" target="_blank" style="background: #d97706; color: #ffffff; padding: 10px 22px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px; display: inline-block; box-shadow: 0 2px 6px rgba(217,119,6,0.3);">' +
+                  '📂 เข้าสู่ Google Drive เพื่อดาวน์โหลดไฟล์ &amp; สื่อการสอน &raquo;' +
                 '</a>' +
               '</td>' +
             '</tr>' +
@@ -2589,8 +2806,8 @@ function handleSendECertificateEmail(payload) {
 
         '<!-- Footer -->' +
         '<div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed #334155; font-size: 11.5px; color: #64748b; text-align: center;">' +
-          'บริษัท ไทยวัฒนาพานิช จำกัด • ศูนย์ฝึกอบรมและพัฒนาวิชาชีพครู (TWP Training Center)<br>' +
-          'ระบบจัดส่งวุฒิบัตรอิเล็กทรอนิกส์อัตโนมัติ (EMS Enterprise v' + SYSTEM_VERSION + ')' +
+          'บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด • ศูนย์ฝึกอบรมและพัฒนาวิชาชีพครู (TWP Training Center)<br>' +
+          'ระบบจัดส่งวุฒิบัตรอิเล็กทรอนิกส์อัตโนมัติ (EMS Enterprise ' + SYSTEM_VERSION + ')' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -2601,8 +2818,6 @@ function handleSendECertificateEmail(payload) {
     htmlBody: htmlBody,
     name: 'สำนักพิมพ์ไทยวัฒนาพานิช จำกัด (TWP Training Center)'
   };
-
-  // สามารถระบุอีเมลผู้ส่งเพิ่มเติมได้หากบัญชีได้ตั้งค่า Send As Alias ไว้ (เช่น skillboostenglish@gmail.com)
   if (payload.fromEmail) {
     mailOptions.from = payload.fromEmail;
   }
@@ -2613,7 +2828,281 @@ function handleSendECertificateEmail(payload) {
     sent: true,
     recipient: recipient,
     certId: certId,
+    eventId: resolvedEventId,
+    hasSpeakerSignature: Boolean(speakersList.some(function (s) { return Boolean(toPublicCertAssetUrl_(s && s.signature)); })),
+    hasExecutiveSignature: Boolean(execSigUrl),
     timestamp: new Date().toISOString()
+  };
+}
+
+function getResentEmailMap_(ss, eventId) {
+  const sentMap = {};
+  const sheet = ss.getSheetByName('ECert_Dispatch_Logs');
+  if (!sheet || sheet.getLastRow() <= 1) return sentMap;
+  const targetEid = String(eventId || '').trim().toUpperCase();
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const rEid = String(r[1] || '').trim().toUpperCase();
+    const rEmail = String(r[4] || '').trim().toLowerCase();
+    const rMode = String(r[7] || '').trim().toUpperCase();
+    const rStatus = String(r[8] || '').trim().toUpperCase();
+    if (rEid === targetEid && rEmail && rMode === 'BATCH_RESEND' && rStatus === 'SENT') {
+      sentMap[rEmail] = {
+        certId: String(r[6] || ''),
+        sentAt: String(r[10] || ''),
+        sentBy: String(r[9] || '')
+      };
+    }
+  }
+  return sentMap;
+}
+
+function collectEventECertTargets_(ss, eventId, checkedInOnly) {
+  const sheet = ss.getSheetByName('Onsite_Registrations');
+  if (!sheet || sheet.getLastRow() <= 1) return { all: [], targets: [], stats: { totalRegistered: 0, checkedIn: 0, checkedInWithEmail: 0, allWithEmail: 0 } };
+  const targetEid = String(eventId || '').trim().toUpperCase();
+  const rows = sheet.getDataRange().getValues();
+  const sentMap = getResentEmailMap_(ss, targetEid);
+  const all = [];
+  const targets = [];
+  let checkedIn = 0;
+  let checkedInWithEmail = 0;
+  let allWithEmail = 0;
+  const seenEmails = {};
+
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const rEid = String(r[1] || '').trim().toUpperCase();
+    if (rEid !== targetEid) continue;
+    const isCheckedIn = (String(r[8] || '').trim().toUpperCase() === 'CHECKED_IN');
+    const email = String(r[6] || '').trim();
+    const hasValidEmail = Boolean(email && email.indexOf('@') > 0 && email.indexOf('.') > 0);
+    if (isCheckedIn) checkedIn++;
+    if (hasValidEmail) allWithEmail++;
+    if (isCheckedIn && hasValidEmail) checkedInWithEmail++;
+
+    const rec = {
+      regId: String(r[0] || ('REG-' + i)).trim(),
+      nameTh: String(r[3] || '').trim() || 'ผู้เข้าร่วมการอบรม',
+      nameEn: String(r[4] || '').trim(),
+      school: String(r[5] || '').trim(),
+      email: email,
+      checkinStatus: isCheckedIn ? 'CHECKED_IN' : String(r[8] || 'PENDING').trim(),
+      alreadyResent: Boolean(hasValidEmail && sentMap[email.toLowerCase()]),
+      lastResentAt: (hasValidEmail && sentMap[email.toLowerCase()]) ? sentMap[email.toLowerCase()].sentAt : ''
+    };
+    all.push(rec);
+
+    if (!hasValidEmail) continue;
+    if (checkedInOnly && !isCheckedIn) continue;
+    const dedupeKey = email.toLowerCase() + '|' + rec.nameTh;
+    if (seenEmails[dedupeKey]) continue;
+    seenEmails[dedupeKey] = true;
+    targets.push(rec);
+  }
+
+  return {
+    all: all,
+    targets: targets,
+    stats: {
+      totalRegistered: all.length,
+      checkedIn: checkedIn,
+      checkedInWithEmail: checkedInWithEmail,
+      allWithEmail: allWithEmail
+    }
+  };
+}
+
+function handleGetECertResendPreview(payload) {
+  const p = payload || {};
+  const eventId = String(p.eventId || '').trim().toUpperCase();
+  if (!eventId) throw new Error('กรุณาระบุรหัสโครงการ (eventId)');
+  const checkedInOnly = (p.checkedInOnly !== false);
+  const ss = getSpreadsheet();
+  const meta = resolveEventECertMeta_(ss, eventId, '');
+  if (!meta.found) throw new Error('ไม่พบโครงการรหัส ' + eventId + ' ในชีต Event_Requests');
+
+  const collected = collectEventECertTargets_(ss, eventId, checkedInOnly);
+  const hasSpeakerSig = Boolean(meta.speakers && meta.speakers.some(function (s) { return Boolean(toPublicCertAssetUrl_(s && s.signature)); }));
+  const alreadyResentCount = collected.targets.filter(function (t) { return t.alreadyResent; }).length;
+  let remainingQuota = -1;
+  try {
+    remainingQuota = MailApp.getRemainingDailyQuota();
+  } catch (e) {
+    remainingQuota = -1;
+  }
+
+  return {
+    event: {
+      eventId: meta.eventId,
+      courseTopic: meta.courseTopic,
+      eventDate: meta.eventDate,
+      schoolName: meta.schoolName,
+      speakerName: meta.speakerName,
+      speakerRole: meta.speakerRole,
+      speakerSignature: meta.speakerSignature,
+      speakers: meta.speakers,
+      executiveName: meta.executiveName,
+      executiveRole: meta.executiveRole,
+      executiveSignature: meta.executiveSignature
+    },
+    readiness: {
+      hasSpeakerSignature: hasSpeakerSig,
+      hasExecutiveSignature: Boolean(meta.executiveSignature),
+      readyToDispatch: hasSpeakerSig,
+      remainingDailyQuota: remainingQuota
+    },
+    filterMode: checkedInOnly ? 'CHECKED_IN_ONLY' : 'ALL_REGISTERED',
+    stats: {
+      totalRegistered: collected.stats.totalRegistered,
+      checkedIn: collected.stats.checkedIn,
+      checkedInWithEmail: collected.stats.checkedInWithEmail,
+      allWithEmail: collected.stats.allWithEmail,
+      targetCount: collected.targets.length,
+      alreadyResentCount: alreadyResentCount,
+      pendingCount: Math.max(0, collected.targets.length - alreadyResentCount)
+    },
+    recipients: collected.targets
+  };
+}
+
+function handleResendEventECertificates(payload) {
+  const p = payload || {};
+  const eventId = String(p.eventId || '').trim().toUpperCase();
+  if (!eventId) throw new Error('กรุณาระบุรหัสโครงการ (eventId)');
+
+  const ss = getSpreadsheet();
+  const meta = resolveEventECertMeta_(ss, eventId, '');
+  if (!meta.found) throw new Error('ไม่พบโครงการรหัส ' + eventId + ' ในชีต Event_Requests');
+
+  const hasSpeakerSig = Boolean(meta.speakers && meta.speakers.some(function (s) { return Boolean(toPublicCertAssetUrl_(s && s.signature)); }));
+  if (!hasSpeakerSig && p.allowMissingSpeakerSig !== true) {
+    throw new Error('ยังไม่ได้บันทึกรูปลายเซ็นวิทยากรสำหรับโครงการ ' + eventId + ' กรุณาอัปโหลด/วาดลายเซ็นวิทยากรใน Signature Studio และบันทึกก่อนส่งอีเมลครับ');
+  }
+
+  const checkedInOnly = (p.checkedInOnly !== false);
+  const operatorName = String(p.operatorName || 'Admin').trim();
+  const testEmail = String(p.testEmail || '').trim();
+  const collected = collectEventECertTargets_(ss, eventId, checkedInOnly);
+
+  // SAFE DRY-RUN: Test 1 single preview email to Admin before touching real participants
+  if (testEmail) {
+    if (testEmail.indexOf('@') <= 0) throw new Error('รูปแบบอีเมลทดสอบไม่ถูกต้อง: ' + testEmail);
+    const sample = collected.targets[0] || {
+      regId: 'TEST-01',
+      nameTh: 'ตัวอย่างผู้เข้าอบรม (ทดสอบลายเซ็น)',
+      nameEn: 'Sample Participant (Preview)',
+      school: meta.schoolName || 'สถานศึกษาตัวอย่าง'
+    };
+    const testCertId = 'TWP-TEST-' + eventId.slice(-4) + '-' + Date.now().toString().slice(-4);
+    const sendRes = handleSendECertificateEmail({
+      email: testEmail,
+      nameTh: sample.nameTh,
+      nameEn: sample.nameEn,
+      school: sample.school || meta.schoolName,
+      courseTopic: meta.courseTopic,
+      speakerName: meta.speakerName,
+      certId: testCertId,
+      eventDate: meta.eventDate,
+      eventId: meta.eventId,
+      token: meta.token,
+      isResend: true,
+      isTestPreview: true
+    });
+    return {
+      mode: 'TEST_PREVIEW',
+      eventId: meta.eventId,
+      testEmail: testEmail,
+      sampleName: sample.nameTh,
+      sent: sendRes.sent,
+      hasSpeakerSignature: sendRes.hasSpeakerSignature,
+      hasExecutiveSignature: sendRes.hasExecutiveSignature,
+      remainingDailyQuota: MailApp.getRemainingDailyQuota()
+    };
+  }
+
+  const forceResend = Boolean(p.forceResend);
+  const limit = Math.max(1, Math.min(40, Number(p.limit) || 20));
+  const pendingTargets = collected.targets.filter(function (t) {
+    return forceResend || !t.alreadyResent;
+  });
+
+  const quotaBefore = MailApp.getRemainingDailyQuota();
+  if (quotaBefore <= 0) {
+    throw new Error('โควต้าส่งอีเมลรายวันของ Google Apps Script หมดแล้ว (คงเหลือ 0 ฉบับ) กรุณาดำเนินการใหม่ในวันถัดไปครับ');
+  }
+
+  const batchId = String(p.batchId || ('RESEND-' + Date.now())).trim();
+  const logSheet = ensureECertDispatchLogsSheet_(ss);
+  const slice = pendingTargets.slice(0, Math.min(limit, quotaBefore));
+  const results = [];
+  let sentCount = 0;
+  let failedCount = 0;
+
+  for (let i = 0; i < slice.length; i++) {
+    const rec = slice[i];
+    const cleanRegSuffix = String(rec.regId || (i + 1)).replace(/[^0-9A-Za-z]/g, '').slice(-6) || String(i + 1);
+    const certId = 'TWP-ECERT-' + eventId.slice(-4) + '-' + cleanRegSuffix;
+    const nowIso = new Date().toISOString();
+    try {
+      handleSendECertificateEmail({
+        email: rec.email,
+        nameTh: rec.nameTh,
+        nameEn: rec.nameEn,
+        school: rec.school || meta.schoolName,
+        courseTopic: meta.courseTopic,
+        speakerName: meta.speakerName,
+        certId: certId,
+        eventDate: meta.eventDate,
+        eventId: meta.eventId,
+        token: meta.token,
+        isResend: true
+      });
+      sentCount++;
+      logSheet.appendRow([
+        'EC-' + Date.now() + '-' + i, meta.eventId, batchId, rec.regId, rec.email,
+        rec.nameTh, certId, 'BATCH_RESEND', 'SENT', operatorName, nowIso, ''
+      ]);
+      results.push({ regId: rec.regId, nameTh: rec.nameTh, email: rec.email, certId: certId, status: 'SENT' });
+    } catch (sendErr) {
+      failedCount++;
+      const errMsg = String(sendErr && sendErr.message ? sendErr.message : sendErr).slice(0, 240);
+      logSheet.appendRow([
+        'EC-' + Date.now() + '-' + i, meta.eventId, batchId, rec.regId, rec.email,
+        rec.nameTh, certId, 'BATCH_RESEND', 'FAILED', operatorName, nowIso, errMsg
+      ]);
+      results.push({ regId: rec.regId, nameTh: rec.nameTh, email: rec.email, certId: certId, status: 'FAILED', error: errMsg });
+    }
+    if (i < slice.length - 1) {
+      Utilities.sleep(150);
+    }
+  }
+
+  try {
+    handleLogAuditTrail({
+      eventId: meta.eventId,
+      operatorName: operatorName,
+      actionType: 'RESEND_EVENT_ECERTIFICATES',
+      details: 'จัดส่ง e-Certificate ฉบับสมบูรณ์ซ้ำ (' + (checkedInOnly ? 'CHECKED_IN' : 'ALL') + ') สำเร็จ ' + sentCount + ' / ล้มเหลว ' + failedCount + ' (Batch: ' + batchId + ')'
+    });
+  } catch (logErr) {
+    Logger.log('Audit log warning: ' + logErr.message);
+  }
+
+  const remainingPending = Math.max(0, pendingTargets.length - slice.length);
+  return {
+    mode: 'BATCH_RESEND',
+    eventId: meta.eventId,
+    batchId: batchId,
+    filterMode: checkedInOnly ? 'CHECKED_IN_ONLY' : 'ALL_REGISTERED',
+    totalTargets: collected.targets.length,
+    processedInChunk: slice.length,
+    sentCount: sentCount,
+    failedCount: failedCount,
+    remainingPending: remainingPending,
+    remainingDailyQuota: MailApp.getRemainingDailyQuota(),
+    results: results
   };
 }
 
@@ -3407,7 +3896,7 @@ function uploadSignatureToDrive_(sigData, prefix, labelName) {
 }
 
 /**
- * Save Speaker and Executive Digital Signatures permanently in Event_Requests (v1.22.79)
+ * Save Speaker and Executive Digital Signatures permanently in Event_Requests (v1.22.80)
  * Supports BOTH full Signature Studio payload ({ speakerSignature, speakerName, speakerRole,
  * approverSignature, approvedBy, approverRole, speakers }) AND single-signatory payload
  * ({ signatoryType, signatureData, signatoryName, signatoryRole, speakerIndex }).
@@ -4857,6 +5346,7 @@ function summarizeActionLabelTh_(action, payload, result) {
     case 'UPDATE_COURSE_TOPIC': return 'แก้ไขหัวข้ออบรม' + suffix;
     case 'UPDATE_TEAM_B_ATTENDEES': return 'อัปเดตยอดผู้เข้าอบรม' + suffix;
     case 'SAVE_FY2569_TU_DATA': return 'อัปเดตข้อมูลเป้าหมาย/ยอดขาย TU ปี 2569';
+    case 'RESEND_EVENT_ECERTIFICATES': return 'จัดส่ง e-Certificate ฉบับสมบูรณ์ซ้ำเป็นชุด' + suffix;
     default: return action + suffix;
   }
 }
