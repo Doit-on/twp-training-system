@@ -1,5 +1,5 @@
 /**
- * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.85)
+ * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.86)
  * Strict Module-First & Strangler Rule (<= 500 lines):
  *  1. Ultra-fast pre-indexed JSON ledger (data/TWP_Sales_Ledger_2026.json, < 50ms) + fast SheetJS array parser
  *  2. Strict customer-code + region (พื้นที่) + school-only (กลุ่ม ลค/ลค = โรงเรียน) grouping (0 false substrings)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.85';
+  const VERSION = '1.22.86';
   const IDB_NAME = 'twp_sales_analytics_db', IDB_STORE = 'ledger_cache', IDB_KEY = 'sales_ledger_v2';
   const DEFAULT_LEDGER_JSON_URL = 'data/TWP_Sales_Ledger_2026.json?v=' + VERSION;
   const DEFAULT_LEDGER_URL = 'data/TWP_Sales_Ledger_2026.xlsx';
@@ -50,32 +50,10 @@
     return SCHOOL_ALIASES[s] || s || 'unspecified';
   }
 
-  function normalizeProvince(p) {
-    const s = String(p || '').trim().replace(/^(จังหวัด|จ\.)\s*/i, '').replace(/\s+/g, '');
-    return (s === 'กทม' || s === 'กทม.' || s.toLowerCase() === 'bangkok') ? 'กรุงเทพมหานคร' : s;
-  }
-
-  function provinceToSalesArea(province) {
-    const p = normalizeProvince(province);
-    if (!p) return '';
-    for (const area of Object.keys(PROVINCE_AREA_GROUPS)) {
-      if (PROVINCE_AREA_GROUPS[area].indexOf(p) !== -1) return area;
-    }
-    return 'ภาคกลาง';
-  }
-
-  function normalizePersonName(raw) {
-    return String(raw || '').trim().toLowerCase()
-      .replace(/^(นางสาว|น\.ส\.|นาย|นาง|ว่าที่\s*ร\.ต\.|ดร\.|ผศ\.ดร\.|รศ\.ดร\.|ศ\.ดร\.|ผศ\.|รศ\.|ศ\.|ครู|อ\.|mr\.?|mrs\.?|ms\.?|miss|dr\.?)\s*/gi, '')
-      .replace(/\s+/g, '');
-  }
-
-  function normalizePhoneDigits(raw) {
-    let d = String(raw || '').replace(/\D/g, '');
-    if (d.length === 9 && d[0] !== '0') d = '0' + d;
-    if (d.indexOf('66') === 0 && d.length === 11) d = '0' + d.slice(2);
-    return d;
-  }
+  function normalizeProvince(p) { const s = String(p || '').trim().replace(/^(จังหวัด|จ\.)\s*/i, '').replace(/\s+/g, ''); return (s === 'กทม' || s === 'กทม.' || s.toLowerCase() === 'bangkok') ? 'กรุงเทพมหานคร' : s; }
+  function provinceToSalesArea(province) { const p = normalizeProvince(province); if (!p) return ''; for (const area of Object.keys(PROVINCE_AREA_GROUPS)) if (PROVINCE_AREA_GROUPS[area].indexOf(p) !== -1) return area; return 'ภาคกลาง'; }
+  const normalizePersonName = raw => String(raw || '').trim().toLowerCase().replace(/^(นางสาว|น\.ส\.|นาย|นาง|ว่าที่\s*ร\.ต\.|ดร\.|ผศ\.ดร\.|รศ\.ดร\.|ศ\.ดร\.|ผศ\.|รศ\.|ศ\.|ครู|อ\.|mr\.?|mrs\.?|ms\.?|miss|dr\.?)\s*/gi, '').replace(/\s+/g, '');
+  function normalizePhoneDigits(raw) { let d = String(raw || '').replace(/\D/g, ''); if (d.length === 9 && d[0] !== '0') d = '0' + d; if (d.indexOf('66') === 0 && d.length === 11) d = '0' + d.slice(2); return d; }
 
   function deduplicateAttendees(list) {
     if (!Array.isArray(list) || list.length <= 1) return { list: Array.isArray(list) ? list : [], mergedCount: 0 };
@@ -444,13 +422,17 @@
     const mismatchBanner = pm ? '<div class="p-3 rounded-xl bg-orange-50 border-2 border-orange-300 text-orange-950 text-xs flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-orange-600 mt-0.5 shrink-0"></i><span><strong>แจ้งเตือนรายชื่อผิดพื้นที่ (Data Mismatch Guard):</strong> โครงการนี้ระบุจังหวัด <strong>' + esc(pm.eventProvince) + '</strong> แต่โรงเรียนในรายชื่อส่วนใหญ่อยู่จังหวัด <strong>' + esc(pm.dominantProvince) + '</strong> (' + fmtNum(pm.mismatchCount) + '/' + fmtNum(pm.totalWithProv) + ' แห่ง)</span></div>' : '';
     const roiText = analysis.roiMultiple > 0 ? analysis.roiMultiple.toFixed(1) + ' เท่าของงบอบรม' : (analysis.budget > 0 ? 'ยังไม่มีคู่ค้าเดิมแมตช์' : 'ยังไม่ระบุงบอบรม');
     const q3Teachers = analysis.q3HotProspects.reduce((a, s) => a + s.attendedCount, 0);
+    const attSum = getAttendanceSummary(eventId, analysis.req, analysis);
+    const costPerHeadTxt = (analysis.budget > 0 && attSum.costBasisCount > 0) ? (analysis.budget / attSum.costBasisCount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00';
+    const diffWarn = attSum.evalVsCheckedInDiff > 0 ? ' <span class="text-amber-700 font-bold">(แบบประเมินมากกว่ายอดเช็กชื่อ +' + fmtNum(attSum.evalVsCheckedInDiff) + ' ชุด — โปรดตรวจกลุ่ม No-Show ที่อาจลืมเช็กชื่อ)</span>' : '';
+    const crossCheckBar = '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-bold text-slate-900"><i class="fa-solid fa-scale-balanced text-indigo-600 mr-1"></i>เทียบฐานรายงานประเมิน (SSOT):</span><span>เป้าหมาย <strong>' + fmtNum(attSum.expectedTrainees) + '</strong> ท่าน</span><span>• ลงทะเบียน <strong>' + fmtNum(attSum.registeredCount) + '</strong> ท่าน</span><span>• เช็กชื่อจริง <strong>' + fmtNum(attSum.actualAttendedCount) + '</strong> ท่าน (ต้นทุน <strong>' + costPerHeadTxt + '</strong> บ./คน)</span><span>• ตอบแบบประเมิน <strong>' + fmtNum(attSum.evalCount) + '</strong> ชุด</span>' + diffWarn + '</div>';
 
     box.className = 'bg-white border border-indigo-200 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3';
     box.innerHTML =
       '<div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3 border-b border-slate-100">' +
         '<div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5"><i class="fa-solid fa-diagram-project text-indigo-600"></i>สรุปความสัมพันธ์ยอดขายกับโครงการ (Sales Correlation & ROI)</span>' + areaBadge + dedupBadge + autoHint + '</div>' +
         '<div class="flex flex-wrap items-center gap-2"><span class="text-[11px] text-slate-600 font-medium">' + esc(modeLabel) + '</span><button type="button" onclick="TWPSalesImpactEngine.setAttendanceMode(\'' + esc(eventId) + '\', \'' + nextMode + '\')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-repeat mr-1"></i>' + esc(toggleBtnText) + '</button></div>' +
-      '</div>' + errBanner + mismatchBanner + emptyNotice +
+      '</div>' + errBanner + mismatchBanner + emptyNotice + crossCheckBar +
       '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">' +
         '<div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3"><div class="text-[10px] font-bold text-blue-700">ยอดขายคู่ค้าเดิมที่เข้าร่วม (Q1)</div><div class="text-lg font-black text-blue-950 font-mono mt-0.5">' + fmtNum(analysis.partnerAttendedSales) + ' บ.</div><div class="text-[10px] text-blue-700">จับคู่ติด ' + fmtNum(analysis.q1HighLoyalty.length) + ' โรงเรียน (สัดส่วนคู่ค้า ' + analysis.partnerSharePct + '%)</div></div>' +
         '<div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3"><div class="text-[10px] font-bold text-emerald-700">โอกาสขยายโรงเรียนใหม่ (Q3)</div><div class="text-lg font-black text-emerald-950 font-mono mt-0.5">' + fmtNum(analysis.q3HotProspects.length) + ' โรงเรียน</div><div class="text-[10px] text-emerald-700">ครูเข้าร่วม ' + fmtNum(q3Teachers) + ' ท่าน (ยังไม่พบประวัติซื้อ)</div></div>' +
@@ -459,31 +441,44 @@
       '</div>';
   }
 
-  function setAttendanceMode(eventId, mode) {
-    state.modeOverrideByEvent[eventId] = mode;
-    if (typeof global.renderSalesImpactDashboard === 'function') global.renderSalesImpactDashboard(true);
+  function getAttendanceSummary(eventId, reqObj, analysisObj) {
+    const req = reqObj || ((global.AppState && Array.isArray(global.AppState.requests)) ? global.AppState.requests.find(r => r.eventId === eventId) : null) || {};
+    const expectedTrainees = Number(req.expectedTrainees) || 0, evalCount = Number(req.evalCount) || 0;
+    let registeredCount = 0, actualAttendedCount = 0, duplicateMergedCount = 0, needsRosterSync = false;
+    if (analysisObj && Array.isArray(analysisObj.attendeesList)) {
+      registeredCount = analysisObj.attendeesList.length; actualAttendedCount = analysisObj.rawCheckedIn || 0; duplicateMergedCount = analysisObj.duplicateMergedCount || 0;
+    } else {
+      const raw = getLocalAttendees(eventId);
+      if (raw.length > 0) {
+        const dedup = deduplicateAttendees(raw);
+        registeredCount = dedup.list.length; actualAttendedCount = dedup.list.filter(a => a && a.checkinStatus === 'CHECKED_IN').length; duplicateMergedCount = dedup.mergedCount;
+      } else if (Number(req.onsiteTotal) > 0 || Number(req.onsiteCheckedIn) > 0) {
+        registeredCount = Number(req.onsiteTotal) || 0; actualAttendedCount = Number(req.onsiteCheckedIn) || 0; needsRosterSync = true;
+      }
+    }
+    const costBasisCount = actualAttendedCount > 0 ? actualAttendedCount : (evalCount > 0 ? evalCount : (expectedTrainees || 1));
+    const costBasisLabel = actualAttendedCount > 0 ? 'ผู้เช็กชื่อเข้าอบรมจริง' : (evalCount > 0 ? 'ผู้ตอบแบบประเมิน' : 'เป้าหมายผู้เข้าอบรม');
+    return {
+      expectedTrainees, evalCount, registeredCount, actualAttendedCount, duplicateMergedCount, needsRosterSync,
+      costBasisCount, costBasisLabel, evalVsCheckedInDiff: (actualAttendedCount > 0 && evalCount > 0) ? (evalCount - actualAttendedCount) : 0
+    };
   }
+
+  function setAttendanceMode(eventId, mode) { state.modeOverrideByEvent[eventId] = mode; if (typeof global.renderSalesImpactDashboard === 'function') global.renderSalesImpactDashboard(true); }
 
   async function hydrateAndRefresh(eventId, forceRefresh) {
     const targetId = eventId || global.currentSalesImpactEventId || 'EVT-20261116-5111';
-    const needLedger = (!state.ledgerIndex && !state.autoLedgerAttempted) || forceRefresh;
-    const needRoster = forceRefresh || !state.fetchedEventIds.has(targetId);
+    const needLedger = (!state.ledgerIndex && !state.autoLedgerAttempted) || forceRefresh, needRoster = forceRefresh || !state.fetchedEventIds.has(targetId);
     if (!needLedger && !needRoster) return;
     renderCorrelationBanner(targetId, null, { loading: true });
-    await Promise.all([
-      needLedger ? ensureSalesLedgerLoaded(Boolean(forceRefresh)) : Promise.resolve(true),
-      needRoster ? ensureEventAttendeesLoaded(targetId, Boolean(forceRefresh)) : Promise.resolve([])
-    ]);
+    await Promise.all([needLedger ? ensureSalesLedgerLoaded(Boolean(forceRefresh)) : Promise.resolve(true), needRoster ? ensureEventAttendeesLoaded(targetId, Boolean(forceRefresh)) : Promise.resolve([])]);
     if (typeof global.renderSalesImpactDashboard === 'function') global.renderSalesImpactDashboard(true);
   }
 
-  function refreshCurrentEvent(forceRefresh) {
-    const eid = global.currentSalesImpactEventId || document.getElementById('salesImpactEventSelect')?.value || 'EVT-20261116-5111';
-    return hydrateAndRefresh(eid, forceRefresh !== false);
-  }
+  const refreshCurrentEvent = forceRefresh => hydrateAndRefresh(global.currentSalesImpactEventId || document.getElementById('salesImpactEventSelect')?.value || 'EVT-20261116-5111', forceRefresh !== false);
 
   global.TWPSalesImpactEngine = {
-    VERSION, normalizeSchoolKey, normalizeProvince, provinceToSalesArea, deduplicateAttendees,
+    VERSION, normalizeSchoolKey, normalizeProvince, provinceToSalesArea, deduplicateAttendees, getAttendanceSummary,
     detectProvinceMismatch, buildLedgerIndexFromRecords, parseLedgerWorkbookBuffer, ensureSalesLedgerLoaded,
     clearLedgerCache, ensureEventAttendeesLoaded, getLocalAttendees, analyzeEvent,
     renderCorrelationBanner, setAttendanceMode, hydrateAndRefresh, refreshCurrentEvent

@@ -1,12 +1,12 @@
 /**
- * TWP Training System — e-Certificate Batch Resend Manager (v1.22.85)
+ * TWP Training System — e-Certificate Batch Resend Manager (v1.22.86)
  * Modular Strangler Add-on: Safe, guarded re-dispatch of official e-Certificates
  * with real Drive signatures, Admin test-preview mode, CHECKED_IN filter, and CSV audit log.
  */
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.85';
+  const MODULE_VERSION = 'v1.22.86';
   const FALLBACK_GAS_URL = 'https://script.google.com/macros/s/AKfycby-D2AvgHXO_y4tVxg8wgkDP9ARBnRpiVp47-vnF7AiA1TA4AqwKGbelJTyI68tKfmx6g/exec';
 
   const state = {

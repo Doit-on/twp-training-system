@@ -1,5 +1,5 @@
 /**
- * TWP Training System — Executive A4 Report Templates (v1.22.85)
+ * TWP Training System — Executive A4 Report Templates (v1.22.86)
  * Unified TH Sarabun New / Sarabun Typography (Text + Numbers + Tables)
  * Semantic HTML Table Layout (100% compatible with PDF, Microsoft Word, and A4 Print)
  * Clean Modern Letterhead: Brand Logo (TWP nex / Brand Manager) + Company Name + Document Title
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.85';
+  const MODULE_VERSION = 'v1.22.86';
   const COMPANY_NAME = 'บริษัท พีดูเอ็ด จำกัด';
   const FONT_STACK = "'TH Sarabun New','TH Sarabun PSK','Sarabun',sans-serif";
   const DEFAULT_LOGO = 'assets/logo.png?v=twpnex2';
@@ -303,11 +303,12 @@
         ${renderSectionHeading('1. ตัวชี้วัดจำนวนผู้เข้าร่วมอบรมและการวิเคราะห์ต้นทุนต่อหัว')}
         ${renderKpiStrip([
           { label: 'เป้าหมายผู้เข้าอบรม', value: fmtInt(d.expectedTrainees) + ' คน', bg: '#f8fafc', border: '#cbd5e1', color: '#0f172a' },
-          { label: 'ผู้ตอบแบบประเมินจริง', value: fmtInt(d.evalCount) + ' คน', bg: '#f0fdf4', border: '#86efac', color: '#047857' },
+          { label: (Number(d.actualAttendedCount) > 0 ? 'เข้าอบรมจริง (เช็กชื่อ)' : 'ผู้ตอบแบบประเมินจริง'), value: fmtInt(Number(d.actualAttendedCount) > 0 ? d.actualAttendedCount : d.evalCount) + ' คน', bg: '#f0fdf4', border: '#86efac', color: '#047857' },
           { label: 'งบตัดจ่ายจริงสุทธิ', value: fmtInt(d.actualBudget) + ' บาท', bg: '#eff6ff', border: '#93c5fd', color: '#08539E' },
           { label: 'ต้นทุนเฉลี่ยต่อคน', value: fmtDec(d.costPerHead) + ' บาท', bg: '#fffbeb', border: '#fcd34d', color: '#b45309' }
         ])}
         <div style="font-size:14pt;color:#334155;margin-bottom:8px;line-height:1.45;">
+          • <strong>ฐานผู้เข้าร่วมและแบบประเมิน:</strong> ${Number(d.registeredCount) > 0 ? `ลงทะเบียน <strong>${fmtInt(d.registeredCount)} คน</strong> • เช็กชื่อเข้าอบรมจริง <strong>${fmtInt(d.actualAttendedCount)} คน</strong> (ตรงกับฐานวิเคราะห์ยอดขาย) • ` : ''}ตอบแบบประเมิน <strong>${fmtInt(d.evalCount)} ชุด</strong>${Number(d.evalVsCheckedInDiff) > 0 ? ` <em>(แบบประเมินมากกว่ายอดเช็กชื่อ +${fmtInt(d.evalVsCheckedInDiff)} ชุด — อาจมีผู้เข้าอบรมบางส่วนไม่ได้เช็กชื่อหน้างาน)</em>` : ''} | ฐานคำนวณต้นทุนต่อหัว: <strong>${esc(d.costBasisLabel || 'ผู้เช็กชื่อเข้าอบรมจริง')} (${fmtInt(d.costBasisCount || d.evalCount || d.expectedTrainees)} คน)</strong><br>
           • <strong>การบริหารงบประมาณ:</strong> งบเสนอขอ ${fmtInt(d.estBudget)} บาท → งบตัดจ่ายจริง <strong>${fmtInt(d.actualBudget)} บาท</strong> ${savedAmt > 0 ? `(ประหยัดงบประมาณได้ ${fmtInt(savedAmt)} บาท)` : ''}<br>
           • <strong>ความคุ้มค่าเชิงพาณิชย์:</strong> เป้าหมายยอดขาย ${fmtInt(d.targetSales)} บาท คิดเป็นสัดส่วนงบต่อยอดขาย (Cost-to-Sales) ร้อยละ <strong>${esc(d.costRatio)}%</strong>
         </div>
