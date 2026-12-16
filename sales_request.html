@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>พอร์ทัลขอจัดอบรมสำหรับฝ่ายขาย (Team A) v1.22.88 | บริษัท พีดูเอ็ด จำกัด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root { --twp-navy: #08539E; --twp-emerald: #047857; }
+    html { font-size: clamp(14.5px, 1.1vw + 11px, 16px); -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .btn-touch { min-height: 44px; touch-action: manipulation; }
+    .font-sarabun { font-family: 'Sarabun', 'TH Sarabun New', sans-serif; }
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #ffffff !important; font-family: 'Sarabun', 'TH Sarabun New', sans-serif !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+  <script src="assets/sales_request_portal.js?v=1.22.88" defer></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print bg-[#08539E] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain shadow-xs shrink-0">
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">พอร์ทัลแจ้งขอจัดอบรม — ฝ่ายขาย (Team A)</h1>
+          <p class="text-[11px] text-blue-200 truncate">บริษัท พีดูเอ็ด จำกัด • เชื่อมต่อระบบกลาง v1.22.88</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="healthStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] bg-white/15 border border-white/25 px-2.5 py-1 rounded-full font-semibold">
+          <i class="fa-solid fa-circle-notch fa-spin text-amber-300"></i> กำลังตรวจระบบ
+        </span>
+        <button type="button" id="btnHeaderLogout" onclick="TWPSalesRequestPortal.requestLogout()" class="hidden btn-touch px-3 py-1.5 bg-white/15 hover:bg-rose-600 text-white rounded-xl text-xs font-bold border border-white/25 transition cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i>ออก
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VERSION UPDATE SOFT PROMPT -->
+  <div id="versionUpdateBar" class="hidden no-print bg-amber-50 border-b border-amber-300 px-4 py-2.5 text-xs text-amber-950">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span><i class="fa-solid fa-sparkles text-amber-600 mr-1.5"></i>มีเวอร์ชันใหม่พร้อมใช้งาน (<strong id="latestVersionSpan">-</strong>) กรุณาบันทึกงานที่ค้างไว้แล้วกดรีเฟรช</span>
+      <button type="button" onclick="window.location.reload()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-xs cursor-pointer">อัปเดตและรีเฟรชทันที</button>
+    </div>
+  </div>
+
+  <!-- GLOBAL ALERT TOAST -->
+  <div id="portalToastBox" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden"></div>
+
+  <!-- LOGIN VIEW (Option A: Team_Accounts Strict Auth) -->
+  <main id="salesLoginSection" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-[#08539E] to-blue-800 text-white p-6 text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-briefcase text-emerald-300"></i>
+        </div>
+        <h2 class="text-lg font-bold">เข้าสู่ระบบฝ่ายขาย (Team A)</h2>
+        <p class="text-xs text-blue-100">ลงชื่อเข้าใช้ด้วยบัญชีรายบุคคลจากระบบจัดการผู้ใช้ (Team Accounts) เพื่อส่งคำขอจัดอบรมและติดตามสถานะงานของท่าน</p>
+      </div>
+
+      <form id="salesLoginForm" onsubmit="TWPSalesRequestPortal.handleLogin(event)" class="p-6 space-y-4">
+        <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"></div>
+
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold text-slate-700 mb-1">ชื่อผู้ใช้ (Username) *</label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="เช่น sale.somchai หรือรหัสพนักงาน"
+              class="btn-touch w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#08539E] focus:ring-2 focus:ring-blue-100 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน (Password) *</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="กรอกรหัสผ่านของท่าน"
+              class="btn-touch w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-3.5 py-2.5 text-sm focus:bg-white focus:border-[#08539E] focus:ring-2 focus:ring-blue-100 outline-none">
+          </div>
+        </div>
+
+        <button type="submit" id="btnLoginSubmit" class="btn-touch w-full bg-[#08539E] hover:bg-blue-900 text-white font-bold text-sm rounded-xl py-3 shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>เข้าสู่พอร์ทัลฝ่ายขาย</span>
+        </button>
+
+        <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+          <p><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>ระบบพอร์ทัลแยกเฉพาะฝ่ายขาย: ส่งคำขอตรงเข้าฝ่ายวิชาการ (ทีม B) โดยไม่กระทบข้อมูลส่วนกลาง</p>
+          <p><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>หากยังไม่มีชื่อผู้ใช้/รหัสผ่าน กรุณาติดต่อ Admin เพื่อเพิ่มบัญชีในระบบ <strong>Team Accounts</strong></p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- AUTHENTICATED SALES WORKSPACE -->
+  <main id="salesWorkspaceSection" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- USER IDENTITY & SYNC STRIP -->
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg font-bold shrink-0">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="lblLoggedInName" class="text-sm sm:text-base font-bold text-slate-900">-</h2>
+            <span id="lblLoggedInRoleBadge" class="text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold px-2 py-0.5 rounded-full">ฝ่ายขาย</span>
+          </div>
+          <p id="lblLastSyncTime" class="text-xs text-slate-500 mt-0.5">กำลังโหลดสถานะคำขอล่าสุด...</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="TWPSalesRequestPortal.pullLatestData(true)" id="btnPullLatest" class="btn-touch px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>ดึงข้อมูลล่าสุด</span>
+        </button>
+        <button type="button" onclick="TWPSalesRequestPortal.scrollToForm()" class="btn-touch px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-plus"></i>
+          <span>สร้างคำขอใหม่</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MY REQUESTS TRACKING TABLE -->
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-[#08539E]"></i>
+            <span>รายการคำขอจัดอบรมของท่าน & สถานะการอนุมัติ</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">สามารถแก้ไขได้เฉพาะคำขอของตนเองที่ยังอยู่สถานะ <strong>รอทีม B ตรวจสอบ</strong> หรือ <strong>ส่งกลับแก้ไข</strong> เท่านั้น</p>
+        </div>
+        <div id="leadScopeToggleWrap" class="hidden flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs">
+          <button type="button" id="btnScopeMine" onclick="TWPSalesRequestPortal.setScope('MINE')" class="px-3 py-1.5 rounded-lg font-bold bg-white text-[#08539E] shadow-2xs cursor-pointer">เฉพาะของฉัน</button>
+          <button type="button" id="btnScopeAll" onclick="TWPSalesRequestPortal.setScope('ALL')" class="px-3 py-1.5 rounded-lg font-bold text-slate-600 cursor-pointer">ทั้งทีมขาย</button>
+        </div>
+      </div>
+
+      <!-- SUMMARY COUNTERS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3"><span class="text-slate-500 block">คำขอทั้งหมด</span><strong id="cntMyAll" class="text-lg font-black text-slate-900">0</strong></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><span class="text-amber-800 block">รอทีม B ตรวจ</span><strong id="cntMyWaitB" class="text-lg font-black text-amber-900">0</strong></div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3"><span class="text-indigo-800 block">รอผู้บริหารอนุมัติ</span><strong id="cntMyWaitExec" class="text-lg font-black text-indigo-900">0</strong></div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><span class="text-emerald-800 block">อนุมัติ / เสร็จสิ้น</span><strong id="cntMyApproved" class="text-lg font-black text-emerald-900">0</strong></div>
+      </div>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <th class="p-3">รหัสคำขอ</th>
+              <th class="p-3">โรงเรียน / จังหวัด</th>
+              <th class="p-3">หัวข้ออบรม</th>
+              <th class="p-3 text-center">วันที่จัด</th>
+              <th class="p-3 text-right">งบเสนอ / เป้าขาย</th>
+              <th class="p-3 text-center">สถานะ</th>
+              <th class="p-3 text-center">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="myRequestsTableBody" class="divide-y divide-slate-100 bg-white">
+            <tr><td colspan="7" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TRAINING REQUEST SUBMISSION FORM -->
+    <section id="salesRequestFormCard" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-file-pen"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">แบบฟอร์มแจ้งขอจัดกิจกรรมอบรม (ฝ่ายขาย)</h3>
+            <p class="text-xs text-slate-500">ส่งตรงเข้าคิวตรวจสอบฝ่ายวิชาการ (ทีม B) พร้อมระบบบันทึกฉบับร่างอัตโนมัติ</p>
+          </div>
+        </div>
+        <span id="draftStatusPill" class="text-[11px] bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-medium">พร้อมกรอกข้อมูล</span>
+      </div>
+
+      <!-- EDIT MODE BANNER -->
+      <div id="editModeBanner" class="hidden p-3.5 bg-amber-50 border border-amber-300 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs text-amber-950">
+        <span><i class="fa-solid fa-pen-to-square text-amber-600 mr-1.5"></i>กำลังแก้ไขคำขอรหัส <strong id="editingEventIdLbl" class="font-mono">-</strong></span>
+        <button type="button" onclick="TWPSalesRequestPortal.cancelEdit()" class="px-3 py-1.5 bg-white hover:bg-amber-100 border border-amber-300 rounded-xl font-bold cursor-pointer">ยกเลิกการแก้ไข</button>
+      </div>
+
+      <form id="salesRequestForm" onsubmit="TWPSalesRequestPortal.handleSubmitRequest(event)" class="space-y-5">
+
+        <!-- 1. ANNUAL PLAN OR OUT OF PLAN -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-3">
+          <label for="srAnnualPlanSelect" class="block text-xs font-bold text-[#08539E]">
+            <i class="fa-solid fa-file-shield mr-1"></i>1. โครงการอนุมัติหลักการประจำปี (หรือขอจัดนอกแผน)
+          </label>
+          <select id="srAnnualPlanSelect" onchange="TWPSalesRequestPortal.onAnnualPlanChange(this.value)" class="btn-touch w-full rounded-xl border border-blue-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-blue-200">
+            <option value="">-- เลือกโครงการอนุมัติหลักการ (หรือกรอกรายละเอียดเองด้านล่าง) --</option>
+            <option value="OUT_OF_PLAN">⚡ ไม่อยู่ในโครงการอนุมัติหลักการประจำปี (ขอจัดนอกแผน / กรณีพิเศษ)</option>
+          </select>
+          <div id="srOutOfPlanWrap" class="hidden space-y-1.5">
+            <label for="srOutOfPlanReason" class="block text-xs font-bold text-amber-900">เหตุผลความจำเป็นในการขอจัดนอกแผน *</label>
+            <textarea id="srOutOfPlanReason" rows="2" placeholder="ระบุเหตุผลเพื่อให้ทีม B และผู้บริหารพิจารณา..." class="w-full rounded-xl border border-amber-300 bg-white p-2.5 text-xs outline-none focus:ring-2 focus:ring-amber-200"></textarea>
+          </div>
+        </div>
+
+        <!-- 2. PROVINCE, LOCKED SALESPERSON & SCHOOL WITH 2026 LEDGER LOOKUP -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-4">
+          <div class="text-xs font-bold text-slate-700"><i class="fa-solid fa-school text-[#08539E] mr-1"></i>2. ข้อมูลพื้นที่ พนักงานขาย และโรงเรียน/หน่วยงานลูกค้า</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label for="srProvince" class="block text-xs font-semibold text-slate-700 mb-1">จังหวัด *</label>
+              <select id="srProvince" required onchange="TWPSalesRequestPortal.onProvinceChange(this.value)" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+                <option value="">-- เลือกจังหวัด --</option>
+              </select>
+            </div>
+            <div>
+              <label for="srSaleName" class="block text-xs font-semibold text-slate-700 mb-1">พนักงานขายผู้รับผิดชอบ *</label>
+              <input type="text" id="srSaleName" required readonly class="btn-touch w-full rounded-xl border border-slate-300 bg-slate-100 text-slate-700 font-semibold px-3 py-2 text-sm cursor-not-allowed">
+            </div>
+            <div>
+              <label for="srSchoolName" class="block text-xs font-semibold text-slate-700 mb-1">โรงเรียน / หน่วยงานลูกค้า *</label>
+              <input type="text" id="srSchoolName" list="srSchoolsDatalist" required oninput="TWPSalesRequestPortal.onSchoolInput(this.value)" placeholder="พิมพ์ค้นหาชื่อโรงเรียน / สพม. / เทศบาล..." class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+              <datalist id="srSchoolsDatalist"></datalist>
+              <input type="hidden" id="srSchoolId" value="">
+            </div>
+          </div>
+          <!-- LIVE 2026 SALES LEDGER INTELLIGENCE BADGE -->
+          <div id="srSchoolSalesBadge" class="hidden p-3 rounded-xl text-xs border"></div>
+        </div>
+
+        <!-- 3. TRAINING DETAILS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="srActivityType" class="block text-xs font-semibold text-slate-700 mb-1">ประเภทกิจกรรม *</label>
+            <input type="text" id="srActivityType" list="srActivityTypeList" required placeholder="เช่น อบรมเชิงปฏิบัติการ / สัมมนาวิชาการ" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+            <datalist id="srActivityTypeList">
+              <option value="อบรมเชิงปฏิบัติการ (Workshop)"></option>
+              <option value="สัมมนาวิชาการ / บรรยายพิเศษ"></option>
+              <option value="แนะนำหลักสูตรและสื่อการสอน (Product Showcase)"></option>
+              <option value="อบรมขยายผลร่วมกับเขตพื้นที่การศึกษา (สพม./สพป.)"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="srCourseTopic" class="block text-xs font-semibold text-slate-700 mb-1">หัวข้อหลักสูตรอบรม *</label>
+            <input type="text" id="srCourseTopic" required placeholder="ระบุชื่อหลักสูตรหรือหัวข้อที่ลูกค้าต้องการ" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div>
+            <label for="srEventDate" class="block text-xs font-semibold text-slate-700 mb-1">วันที่จัดกิจกรรม *</label>
+            <input type="date" id="srEventDate" required class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+          </div>
+          <div>
+            <label for="srExpectedTrainees" class="block text-xs font-semibold text-slate-700 mb-1">จำนวนครูคาดการณ์ (คน) *</label>
+            <input type="number" id="srExpectedTrainees" min="1" value="50" required class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono outline-none focus:border-[#08539E]">
+          </div>
+          <div>
+            <label for="srSpeakerType" class="block text-xs font-semibold text-slate-700 mb-1">วิทยากรที่เสนอเบื้องต้น *</label>
+            <input type="text" id="srSpeakerType" required placeholder="เช่น วิทยากรฝ่ายวิชาการ / ระบุชื่อ" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+          </div>
+          <div>
+            <label for="srVenueType" class="block text-xs font-semibold text-slate-700 mb-1">สถานที่จัดงาน *</label>
+            <input type="text" id="srVenueType" required placeholder="เช่น ห้องประชุมโรงเรียน / โรงแรม..." class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#08539E]">
+          </div>
+        </div>
+
+        <div>
+          <label for="srObjective" class="block text-xs font-semibold text-slate-700 mb-1">วัตถุประสงค์เชิงกลยุทธ์ และรายละเอียดเพิ่มเติม *</label>
+          <textarea id="srObjective" rows="3" required placeholder="ระบุเป้าหมายการขาย กลุ่มสาระ/ระดับชั้น ชื่อ-เบอร์ผู้ประสานงานโรงเรียน หรือเงื่อนไขพิเศษ..." class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm outline-none focus:border-[#08539E]"></textarea>
+        </div>
+
+        <!-- 4. LOGISTICS & SUPPORT NEEDS (5 CATEGORIES) -->
+        <div class="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-bold text-indigo-950"><i class="fa-solid fa-hand-holding-heart text-indigo-600 mr-1"></i>3. ความต้องการสนับสนุนหน้างาน</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+              <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer"><input type="checkbox" id="srNeedAccom" onchange="TWPSalesRequestPortal.toggleSupportFields()" class="w-4 h-4"><span>ต้องการห้องพัก</span></label>
+              <div id="srRoomWrap" class="hidden"><input type="number" id="srRoomCount" min="1" value="1" placeholder="จำนวนห้อง" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-mono"></div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+              <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer"><input type="checkbox" id="srNeedTrans" onchange="TWPSalesRequestPortal.toggleSupportFields()" class="w-4 h-4"><span>ต้องการรถรับ-ส่ง</span></label>
+              <div id="srTransWrap" class="hidden"><input type="text" id="srTransDetails" placeholder="ระบุเส้นทาง/จุดรับ-ส่ง..." class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs"></div>
+            </div>
+            <label class="bg-white p-3 rounded-xl border border-slate-200 flex items-center gap-2 font-bold text-slate-800 cursor-pointer"><input type="checkbox" id="srNeedCatering" class="w-4 h-4"><span>ต้องการอาหารกลางวัน / เบรค</span></label>
+            <label class="bg-white p-3 rounded-xl border border-slate-200 flex items-center gap-2 font-bold text-slate-800 cursor-pointer"><input type="checkbox" id="srNeedMedia" class="w-4 h-4"><span>ต้องการสื่อสนับสนุน / แคตตาล็อกตัวอย่าง</span></label>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 sm:col-span-2 space-y-2">
+              <label class="flex items-center gap-2 font-bold text-slate-800 cursor-pointer"><input type="checkbox" id="srNeedOther" onchange="TWPSalesRequestPortal.toggleSupportFields()" class="w-4 h-4"><span>ความต้องการอื่นๆ เพิ่มเติม</span></label>
+              <div id="srOtherWrap" class="hidden"><input type="text" id="srOtherDetails" placeholder="ระบุรายละเอียดเพิ่มเติม..." class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. BUDGET & COST-TO-SALES ROI -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#08539E]"><i class="fa-solid fa-calculator mr-1"></i>4. ประมาณการงบประมาณและความคุ้มค่ายอดขาย (Cost-to-Sales ROI)</span>
+            <span id="srRoiBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">ยังไม่ระบุตัวเลข</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="srEstBudget" class="block text-xs font-semibold text-slate-700 mb-1">ประมาณการงบประมาณที่ขอ (บาท) *</label>
+              <input type="number" id="srEstBudget" min="0" required oninput="TWPSalesRequestPortal.updateRoi()" placeholder="เช่น 15000" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono outline-none focus:border-[#08539E]">
+            </div>
+            <div>
+              <label for="srTargetSales" class="block text-xs font-semibold text-slate-700 mb-1">เป้าหมายยอดขายที่อ้างอิง (บาท) *</label>
+              <input type="number" id="srTargetSales" min="0" required oninput="TWPSalesRequestPortal.updateRoi()" placeholder="เช่น 250000" class="btn-touch w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono outline-none focus:border-[#08539E]">
+            </div>
+          </div>
+          <p id="srRoiHint" class="text-[11px] text-blue-900">เกณฑ์นโยบายบริษัท: สัดส่วนงบต่อยอดขายไม่เกิน 15% (ระดับดีเยี่ยม ≤ 8%)</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="TWPSalesRequestPortal.resetForm(true)" class="btn-touch px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ล้างฟอร์ม</button>
+          <button type="submit" id="btnSubmitRequest" class="btn-touch px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>ส่งคำขอให้ฝ่ายวิชาการ (ทีม B)</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- LOGOUT CONFIRMATION MODAL (Multi-User Guardrail 6.1) -->
+  <div id="logoutConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900"><i class="fa-solid fa-right-from-bracket text-rose-600 mr-1.5"></i>ยืนยันการออกจากระบบ</h3>
+      <p id="logoutModalMsg" class="text-xs text-slate-600 leading-relaxed">ต้องการออกจากระบบฝ่ายขายใช่หรือไม่?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="TWPSalesRequestPortal.closeLogoutModal()" class="btn-touch px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer">ยกเลิก</button>
+        <button type="button" onclick="TWPSalesRequestPortal.confirmLogout()" class="btn-touch px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="no-print text-center text-[11px] text-slate-400 py-4 border-t border-slate-200 bg-white mt-auto">
+    บริษัท พีดูเอ็ด จำกัด • พอร์ทัลฝ่ายขาย (Sales Request Portal) v1.22.88 • แยกสิทธิ์ปลอดภัยจากระบบหลัก
+  </footer>
+</body>
+</html>

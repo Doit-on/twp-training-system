@@ -1,5 +1,5 @@
 /**
- * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.87)
+ * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.88)
  * Strict Module-First & Strangler Rule (<= 500 lines):
  *  1. Ultra-fast pre-indexed JSON ledger (data/TWP_Sales_Ledger_2026.json, < 50ms) + fast SheetJS array parser
  *  2. Strict customer-code + region (พื้นที่) + school-only (กลุ่ม ลค/ลค = โรงเรียน) grouping (0 false substrings)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.87';
+  const VERSION = '1.22.88';
   const IDB_NAME = 'twp_sales_analytics_db', IDB_STORE = 'ledger_cache', IDB_KEY = 'sales_ledger_v2';
   const DEFAULT_LEDGER_JSON_URL = 'data/TWP_Sales_Ledger_2026.json?v=' + VERSION;
   const DEFAULT_LEDGER_URL = 'data/TWP_Sales_Ledger_2026.xlsx';
