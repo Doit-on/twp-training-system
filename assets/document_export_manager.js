@@ -1,91 +1,95 @@
 /**
- * TWP Training System — Document Export Manager (v1.22.82)
+ * TWP Training System — Document Export Manager (v1.22.83)
  * Dual-Destination Executive Export (Local Downloads + Google Drive Archive)
  * - PDF: Authentic Sarabun High-DPI A4 via whitelisted html2pdf.js + Drive Archive (same exact PDF)
- * - Word (.doc): 100% Unified TH Sarabun New (Thai + English + Numbers) + Semantic Tables + Inline Logo
+ * - Word (.doc): True Microsoft Word Lock — Single-Font "TH Sarabun New" (zero * selector / inline mso-bidi)
+ *   + Exact Canvas-Resized Images with HTML width/height & pt sizing so logos/signatures fit A4 automatically
  * - Print A4: Unified Sarabun + Absolute Assets + Popup-safe (never auto-closes early)
  */
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.82';
+  const MODULE_VERSION = 'v1.22.83';
   const FALLBACK_BASE_URL = 'https://doit-on.github.io/twp-training-system/';
-  const WORD_FONT_CSS = "font-family:'TH Sarabun New','TH Sarabun PSK','Sarabun',sans-serif !important;mso-ascii-font-family:'TH Sarabun New';mso-fareast-font-family:'TH Sarabun New';mso-hansi-font-family:'TH Sarabun New';mso-bidi-font-family:'TH Sarabun New';";
+  const WORD_INLINE_FONT = 'font-family:"TH Sarabun New";mso-ascii-font-family:"TH Sarabun New";mso-fareast-font-family:"TH Sarabun New";mso-hansi-font-family:"TH Sarabun New";mso-bidi-font-family:"TH Sarabun New";';
 
   function escHtml(v) {
-    return String(v == null ? '' : v)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-
   function getBaseDirUrl() {
-    try {
-      const href = String(global.location && global.location.href || '');
-      if (/^https?:\/\//i.test(href)) return href.split('?')[0].replace(/[^/]*$/, '');
-    } catch (e) {}
+    try { const h = String(global.location && global.location.href || ''); if (/^https?:\/\//i.test(h)) return h.split('?')[0].replace(/[^/]*$/, ''); } catch (e) {}
     return FALLBACK_BASE_URL;
   }
-
   function getDocMeta(eventId, docType) {
     const cleanId = String(eventId || 'TWP-DOC').trim().replace(/[^A-Za-z0-9_-]/g, '_') || 'TWP-DOC';
     const dt = String(docType || 'SUMMARY').trim().toUpperCase();
-    const isLandscape = (dt === 'CERTIFICATE');
     const dateStamp = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-    const titleMap = {
-      MEMO: 'บันทึกข้อความขออนุมัติปฏิบัติงาน A4',
-      EVAL_REPORT: 'รายงานผลการประเมินและวิเคราะห์ต้นทุน A4',
-      CERTIFICATE: 'แม่แบบวุฒิบัตรกลาง A4 แนวนอน',
-      SUMMARY: 'รายงานสรุปผลการปฏิบัติงานโครงการ PPC A4'
-    };
-    const suffixMap = {
-      MEMO: 'Approval_Memo',
-      EVAL_REPORT: 'Evaluation_Report',
-      CERTIFICATE: 'Master_Certificate',
-      SUMMARY: 'PPC_Summary_Report'
-    };
+    const titleMap = { MEMO: 'บันทึกข้อความขออนุมัติปฏิบัติงาน A4', EVAL_REPORT: 'รายงานผลการประเมินและวิเคราะห์ต้นทุน A4', CERTIFICATE: 'แม่แบบวุฒิบัตรกลาง A4 แนวนอน', SUMMARY: 'รายงานสรุปผลการปฏิบัติงานโครงการ PPC A4' };
+    const suffixMap = { MEMO: 'Approval_Memo', EVAL_REPORT: 'Evaluation_Report', CERTIFICATE: 'Master_Certificate', SUMMARY: 'PPC_Summary_Report' };
+    return { eventId: String(eventId || '').trim() || 'TWP-DOC', docType: dt, isLandscape: dt === 'CERTIFICATE', docTitle: (titleMap[dt] || titleMap.SUMMARY) + ' - ' + (eventId || ''), fileBaseName: `${cleanId}_${suffixMap[dt] || 'PPC_Report'}_${dateStamp}` };
+  }
+
+  function parseCssPx(styleStr, prop) {
+    const m = new RegExp(prop + '\\s*:\\s*(\\d+(?:\\.\\d+)?)px', 'i').exec(styleStr || '');
+    return m ? Number(m[1]) : 0;
+  }
+
+  function getWordImageBox(imgEl) {
+    const alt = String(imgEl.getAttribute('alt') || '').toLowerCase();
+    const st = String(imgEl.getAttribute('style') || '');
+    if (alt.includes('qr')) return { maxW: 68, maxH: 68 };
+    if (alt.includes('ลายเซ็น') || alt.includes('sign')) return { maxW: 130, maxH: 42 };
+    if (alt.includes('twp') || alt.includes('logo') || (st.includes('height:40px') && st.includes('max-width:190px'))) {
+      return { maxW: 148, maxH: 40 };
+    }
+    const cssW = parseCssPx(st, 'max-width') || parseCssPx(st, 'width') || 520;
+    const cssH = parseCssPx(st, 'max-height') || parseCssPx(st, 'height') || 300;
+    return { maxW: Math.min(540, cssW), maxH: Math.min(400, cssH) };
+  }
+
+  function fitBox(natW, natH, maxW, maxH) {
+    if (!natW || !natH) return { w: Math.round(maxW), h: Math.round(maxH) };
+    const ratio = Math.min(maxW / natW, maxH / natH, 1);
     return {
-      eventId: String(eventId || '').trim() || 'TWP-DOC',
-      docType: dt,
-      isLandscape: isLandscape,
-      docTitle: (titleMap[dt] || titleMap.SUMMARY) + ' - ' + (eventId || ''),
-      fileBaseName: `${cleanId}_${suffixMap[dt] || 'PPC_Report'}_${dateStamp}`
+      w: Math.max(12, Math.round(natW * ratio)),
+      h: Math.max(12, Math.round(natH * ratio))
     };
   }
 
-  function imgToDataUrl(srcUrl) {
+  function processImgToDataUrl(srcUrl, wordTargetBox) {
     return new Promise(function (resolve) {
-      if (!srcUrl || srcUrl.startsWith('data:')) return resolve(srcUrl || '');
+      if (!srcUrl) return resolve({ src: '', w: 0, h: 0 });
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      const timer = setTimeout(function () { resolve(srcUrl); }, 3500);
+      const timer = setTimeout(function () { resolve({ src: srcUrl, w: 0, h: 0 }); }, 4000);
       img.onload = function () {
         clearTimeout(timer);
         try {
-          const w = img.naturalWidth || img.width;
-          const h = img.naturalHeight || img.height;
-          if (!w || !h) return resolve(srcUrl);
+          const natW = img.naturalWidth || img.width;
+          const natH = img.naturalHeight || img.height;
+          if (!natW || !natH) return resolve({ src: srcUrl, w: 0, h: 0 });
+          const target = wordTargetBox ? fitBox(natW, natH, wordTargetBox.maxW, wordTargetBox.maxH) : { w: natW, h: natH };
           const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = target.w;
+          canvas.height = target.h;
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          resolve(canvas.toDataURL('image/png'));
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, target.w, target.h);
+          resolve({ src: canvas.toDataURL('image/png'), w: target.w, h: target.h });
         } catch (e) {
-          resolve(srcUrl);
+          resolve({ src: srcUrl, w: 0, h: 0 });
         }
       };
       img.onerror = function () {
         clearTimeout(timer);
-        resolve(srcUrl);
+        resolve({ src: srcUrl, w: 0, h: 0 });
       };
       img.src = srcUrl;
     });
   }
 
-  async function clonePaperPrepared(paperId, inlineImages) {
+  async function clonePaperPrepared(paperId, inlineImages, forWord) {
     const el = document.getElementById(paperId || 'ppcReportPaper');
     if (!el) return null;
     const clone = el.cloneNode(true);
@@ -93,12 +97,15 @@
 
     clone.querySelectorAll('.no-print').forEach(function (n) { n.remove(); });
 
-    // Strip stray inline monospace/serif overrides so TH Sarabun / Sarabun is 100% unified
-    clone.querySelectorAll('[style]').forEach(function (node) {
-      const st = node.getAttribute('style') || '';
-      if (/font-family\s*:/i.test(st)) {
-        node.setAttribute('style', st.replace(/font-family\s*:[^;]+;?/gi, ''));
+    // Strip stray inline font-family overrides; for Word, stamp single-font "TH Sarabun New" inline on every text node
+    clone.querySelectorAll('*').forEach(function (node) {
+      const tag = (node.tagName || '').toUpperCase();
+      let st = String(node.getAttribute('style') || '').replace(/font-family\s*:[^;]+;?/gi, '');
+      if (forWord && /^(DIV|P|TD|TH|SPAN|STRONG|B|EM|I|LI|H1|H2|H3|H4)$/.test(tag)) {
+        st = WORD_INLINE_FONT + st;
+        node.setAttribute('lang', 'TH');
       }
+      if (st.trim()) node.setAttribute('style', st.trim());
     });
 
     const imgs = Array.from(clone.querySelectorAll('img'));
@@ -108,9 +115,20 @@
       if (!rawSrc.startsWith('data:') && !/^https?:\/\//i.test(rawSrc)) {
         try { rawSrc = new URL(rawSrc, baseDir).href; } catch (e) {}
       }
-      if (inlineImages && !rawSrc.startsWith('data:')) {
-        const dataUri = await imgToDataUrl(rawSrc);
-        img.setAttribute('src', dataUri || rawSrc);
+      if (forWord) {
+        const box = getWordImageBox(img);
+        const res = await processImgToDataUrl(rawSrc, box);
+        img.setAttribute('src', res.src || rawSrc);
+        const finalW = res.w || box.maxW;
+        const finalH = res.h || box.maxH;
+        const ptW = (finalW * 0.75).toFixed(1);
+        const ptH = (finalH * 0.75).toFixed(1);
+        img.setAttribute('width', String(finalW));
+        img.setAttribute('height', String(finalH));
+        img.setAttribute('style', `width:${ptW}pt;height:${ptH}pt;display:inline-block;border:0;`);
+      } else if (inlineImages && !rawSrc.startsWith('data:')) {
+        const res = await processImgToDataUrl(rawSrc, null);
+        img.setAttribute('src', res.src || rawSrc);
       } else {
         img.setAttribute('src', rawSrc);
       }
@@ -121,19 +139,33 @@
 
   function buildWordHtml(innerHtml, meta) {
     const pageCss = meta.isLandscape
-      ? '@page Section1 { size:841.9pt 595.3pt; mso-page-orientation:landscape; margin:24.0pt 28.0pt 24.0pt 28.0pt; }'
-      : '@page Section1 { size:595.3pt 841.9pt; margin:36.0pt 42.5pt 36.0pt 42.5pt; }';
+      ? '@page WordSection1 { size:841.9pt 595.3pt; mso-page-orientation:landscape; margin:24.0pt 28.0pt 24.0pt 28.0pt; }'
+      : '@page WordSection1 { size:595.3pt 841.9pt; margin:36.0pt 42.5pt 36.0pt 42.5pt; }';
 
-    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    return `<html lang="TH" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head>
-<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="Microsoft Word 15">
 <title>${escHtml(meta.docTitle)}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
 <style>
+@font-face {
+  font-family:"TH Sarabun New";
+  panose-1:2 11 5 0 4 2 0 2 0 3;
+  mso-font-charset:0;
+  mso-generic-font-family:swiss;
+  mso-font-pitch:variable;
+  mso-font-signature:-1593835409 1342185562 0 0 65923 0;
+}
 ${pageCss}
-div.Section1 { page:Section1; ${WORD_FONT_CSS} font-size:15pt; color:#0f172a; line-height:1.4; }
-*, body, p, div, span, strong, b, em, i, li, table, tr, td, th, h1, h2, h3, h4 { ${WORD_FONT_CSS} }
-table.layout-table { border-collapse:collapse; border:none !important; }
+div.WordSection1 { page:WordSection1; }
+body, p, p.MsoNormal, li.MsoNormal, div.MsoNormal, div, span, strong, b, em, li, table, td, th {
+  ${WORD_INLINE_FONT}
+  color:#0f172a;
+}
+body { font-size:15pt; line-height:1.4; margin:0; }
+table.layout-table { border-collapse:collapse; border:none; }
 table.layout-table td, table.layout-table th { border:none; }
 table.data-table { border-collapse:collapse; width:100%; }
 table.data-table th, table.data-table td { border:1px solid #cbd5e1; }
@@ -141,7 +173,9 @@ table.kpi-table { width:100%; }
 .avoid-break, tr { page-break-inside:avoid; }
 </style>
 </head>
-<body><div class="Section1">${innerHtml}</div></body>
+<body lang="TH" style="${WORD_INLINE_FONT}font-size:15pt;">
+<div class="WordSection1" lang="TH" style="${WORD_INLINE_FONT}">${innerHtml}</div>
+</body>
 </html>`;
   }
 
@@ -172,40 +206,23 @@ table.data-table { border-collapse:collapse; width:100%; }
   function triggerBlobDownload(blob, fileName) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () {
-      try { document.body.removeChild(a); } catch (e) {}
-      try { URL.revokeObjectURL(url); } catch (e) {}
-    }, 1500);
+    a.href = url; a.download = fileName; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
   }
-
   function blobToBase64(blob) {
     return new Promise(function (resolve, reject) {
       const reader = new FileReader();
-      reader.onloadend = function () {
-        const res = String(reader.result || '');
-        const idx = res.indexOf(',');
-        resolve(idx >= 0 ? res.slice(idx + 1) : res);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
+      reader.onloadend = function () { const r = String(reader.result || ''); const i = r.indexOf(','); resolve(i >= 0 ? r.slice(i + 1) : r); };
+      reader.onerror = reject; reader.readAsDataURL(blob);
     });
   }
-
   function base64ToBlob(base64, mimeType) {
-    const bin = atob(base64);
-    const bytes = new Uint8Array(bin.length);
+    const bin = atob(base64); const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new Blob([bytes], { type: mimeType });
   }
-
-  function notify(msg, type) {
-    if (typeof global.showAlert === 'function') global.showAlert(msg, type || 'info');
-  }
+  function notify(msg, type) { if (typeof global.showAlert === 'function') global.showAlert(msg, type || 'info'); }
 
   function renderExportStatusBanner(htmlContent, tone) {
     const modal = document.getElementById('ppcReportModal');
@@ -286,7 +303,7 @@ table.data-table { border-collapse:collapse; width:100%; }
     );
 
     try {
-      const innerHtml = await clonePaperPrepared('ppcReportPaper', true);
+      const innerHtml = await clonePaperPrepared('ppcReportPaper', true, false);
       if (!innerHtml) throw new Error('ไม่พบเนื้อหาเอกสารบนหน้าจอ');
 
       let pdfBlob = null;
@@ -297,14 +314,12 @@ table.data-table { border-collapse:collapse; width:100%; }
       }
 
       if (pdfBlob && pdfBlob.size > 500) {
-        // 1. Download authentic Sarabun PDF immediately to user's Downloads folder
         triggerBlobDownload(pdfBlob, fileName);
         renderExportStatusBanner(
           `<span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>ดาวน์โหลดไฟล์ <strong>${escHtml(fileName)}</strong> ลงโฟลเดอร์ <strong>Downloads</strong> แล้ว • <i class="fa-solid fa-spinner fa-spin ml-1 mr-1 text-blue-600"></i>กำลังสำรองไฟล์เดียวกันขึ้น Google Drive...</span>`,
           'loading'
         );
 
-        // 2. Archive the exact same Sarabun PDF to Google Drive (TWP_Exported_Documents > YYYY > MM)
         try {
           const pdfBase64 = await blobToBase64(pdfBlob);
           const data = await callBackendExport('EXPORT_PPC_REPORT_PDF', {
@@ -333,7 +348,6 @@ table.data-table { border-collapse:collapse; width:100%; }
         return;
       }
 
-      // Fallback to Backend PDF renderer if html2pdf unavailable
       const printHtml = buildPrintHtml(innerHtml, meta);
       const data = await callBackendExport('EXPORT_PPC_REPORT_PDF', {
         eventId: meta.eventId,
@@ -380,21 +394,19 @@ table.data-table { border-collapse:collapse; width:100%; }
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i>กำลังสร้าง Word...';
     }
     try {
-      const innerHtml = await clonePaperPrepared('ppcReportPaper', true);
+      const innerHtml = await clonePaperPrepared('ppcReportPaper', true, true);
       if (!innerHtml) throw new Error('ไม่พบเนื้อหาเอกสารบนหน้าจอ');
       const wordHtml = buildWordHtml(innerHtml, meta);
 
-      // 1. Instant local download to Downloads folder
       const blob = new Blob(['\uFEFF' + wordHtml], { type: 'application/msword;charset=utf-8' });
       triggerBlobDownload(blob, fileName);
       notify('✅ ดาวน์โหลดไฟล์ Word (' + fileName + ') ลงโฟลเดอร์ Downloads เรียบร้อยแล้ว กำลังสำรองขึ้น Google Drive...', 'success');
 
       renderExportStatusBanner(
-        `<span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>ดาวน์โหลดไฟล์ <strong>${escHtml(fileName)}</strong> (ฟอนต์ TH Sarabun New ทั้งชุด) ลงโฟลเดอร์ <strong>Downloads</strong> แล้ว • <i class="fa-solid fa-spinner fa-spin ml-1 mr-1 text-blue-600"></i>กำลังสำรองขึ้น Google Drive...</span>`,
+        `<span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>ดาวน์โหลดไฟล์ <strong>${escHtml(fileName)}</strong> (ฟอนต์ TH Sarabun New + โลโก้ล็อกขนาด A4) ลงโฟลเดอร์ <strong>Downloads</strong> แล้ว • <i class="fa-solid fa-spinner fa-spin ml-1 mr-1 text-blue-600"></i>กำลังสำรองขึ้น Google Drive...</span>`,
         'loading'
       );
 
-      // 2. Archive copy automatically to Google Drive
       const data = await callBackendExport('EXPORT_PPC_REPORT_DOCX', {
         eventId: meta.eventId,
         docType: meta.docType,
@@ -424,7 +436,7 @@ table.data-table { border-collapse:collapse; width:100%; }
   }
 
   async function printA4(eventId, docType) {
-    const innerHtml = await clonePaperPrepared('ppcReportPaper', false);
+    const innerHtml = await clonePaperPrepared('ppcReportPaper', false, false);
     if (!innerHtml) {
       notify('ไม่พบเนื้อหาเอกสารสำหรับสั่งพิมพ์', 'error');
       return;
@@ -452,6 +464,8 @@ table.data-table { border-collapse:collapse; width:100%; }
     version: MODULE_VERSION,
     exportPdf: exportPdf,
     exportWord: exportWord,
-    printA4: printA4
+    printA4: printA4,
+    _buildWordHtml: buildWordHtml,
+    _fitBox: fitBox
   };
 })(window);
