@@ -1,5 +1,5 @@
 /**
- * TWP Training System — Executive A4 Report Templates (v1.22.84)
+ * TWP Training System — Executive A4 Report Templates (v1.22.85)
  * Unified TH Sarabun New / Sarabun Typography (Text + Numbers + Tables)
  * Semantic HTML Table Layout (100% compatible with PDF, Microsoft Word, and A4 Print)
  * Clean Modern Letterhead: Brand Logo (TWP nex / Brand Manager) + Company Name + Document Title
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.84';
+  const MODULE_VERSION = 'v1.22.85';
   const COMPANY_NAME = 'บริษัท พีดูเอ็ด จำกัด';
   const FONT_STACK = "'TH Sarabun New','TH Sarabun PSK','Sarabun',sans-serif";
   const DEFAULT_LOGO = 'assets/logo.png?v=twpnex2';
