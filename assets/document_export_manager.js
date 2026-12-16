@@ -1,5 +1,5 @@
 /**
- * TWP Training System — Document Export Manager (v1.22.86)
+ * TWP Training System — Document Export Manager (v1.22.87)
  * Dual-Destination Executive Export (Local Downloads + Google Drive Archive)
  * - PDF: Authentic Sarabun High-DPI A4 via whitelisted html2pdf.js + Drive Archive (same exact PDF)
  * - Word (.doc): True Microsoft Word Lock — Single-Font "TH Sarabun New" (zero * selector / inline mso-bidi)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.86';
+  const MODULE_VERSION = 'v1.22.87';
   const FALLBACK_BASE_URL = 'https://doit-on.github.io/twp-training-system/';
   const WORD_INLINE_FONT = 'font-family:"TH Sarabun New";mso-ascii-font-family:"TH Sarabun New";mso-fareast-font-family:"TH Sarabun New";mso-hansi-font-family:"TH Sarabun New";mso-bidi-font-family:"TH Sarabun New";';
 
