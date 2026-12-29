@@ -1,5 +1,5 @@
 /**
- * TWP Sales Request Portal Engine (v1.22.92)
+ * TWP Sales Request Portal Engine (v1.22.93)
  * Strict Module-First & Zero-Blast-Radius Isolation (<= 500 lines):
  *  - Dedicated Team A portal authenticating against Cloud Team_Accounts (Option A)
  *  - Zero destructive operations (no DELETE), strict owner-only edit on WAITING_B / REJECTED
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.92';
+  const VERSION = '1.22.93';
   const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby-D2AvgHXO_y4tVxg8wgkDP9ARBnRpiVp47-vnF7AiA1TA4AqwKGbelJTyI68tKfmx6g/exec';
   const SESSION_KEY = 'twp_sales_portal_session_v1';
   const isAllowedRole = role => role.indexOf('TEAM_A') === 0 || role === 'SALE' || role === 'SALES' || role === 'ADMIN';
@@ -193,7 +193,7 @@
       } catch (verifyErr) {
         const msg = String((verifyErr && verifyErr.message) || verifyErr || '');
         if (msg.indexOf('ไม่พบ Action ที่ระบุ') === -1) throw verifyErr;
-        // Graceful fallback only during transition window before GAS v1.22.92 deploy
+        // Graceful fallback only during transition window before GAS v1.22.93 deploy
         const res = await postGas('GET_TEAM_ACCOUNTS', {});
         const list = Array.isArray(res && res.data && res.data.accounts) ? res.data.accounts : (Array.isArray(res && res.accounts) ? res.accounts : (Array.isArray(res && res.data) ? res.data : []));
         matched = list.find(a => String(a.username || '').trim().toLowerCase() === username && String(a.password || '').trim() === password);

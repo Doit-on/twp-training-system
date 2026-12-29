@@ -1,5 +1,5 @@
 /**
- * TWP Sales Intake & Shared Calendar Module (v1.22.92)
+ * TWP Sales Intake & Shared Calendar Module (v1.22.93)
  * Isolated Module (<= 450 lines): Unified "พนักงานขายขอจัดอบรม" + 5 Training Types + Shared Privacy-Safe Calendar
  *  - TEAM_A_MEMBER: sees ONLY own requests + shared calendar (WAITING_B/WAITING_EXEC/APPROVED/COMPLETED)
  *  - TEAM_A_LEAD (ผจก.ธุรการขาย) & ADMIN: screens WAITING_A_LEAD queue -> APPROVE_TO_B / RETURN_TO_SALE / REJECT
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.92';
+  const MODULE_VERSION = 'v1.22.93';
   const TRAINING_TYPES = ['อบรมใหญ่', 'อบรมย่อย', 'อบรมที่โรงเรียน', 'อบรมนักเรียน', 'อบรมอื่นๆ'];
   const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   const TH_DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -68,7 +68,7 @@
     if (!uiState.ledgerMap) {
       uiState.ledgerMap = new Map();
       try {
-        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.92');
+        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.93');
         const json = res.ok ? await res.json() : null;
         if (json && Array.isArray(json.records)) {
           json.records.forEach(rec => {

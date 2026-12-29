@@ -1,15 +1,16 @@
 /**
- * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.92)
- * Strict Module-First (<= 260 lines):
+ * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.93)
+ * Strict Module-First (<= 280 lines):
  *  - SSOT Session Token helper (twp_session_token_v1) for Server-Side RBAC
  *  - Numeric Semver Comparator ([SEMVER-COMPARE]: remote > local, never !==)
  *  - Sync Reminder Popup ([SYNC-REMINDER-POPUP]: zero popup when synced, triggers on online/fail/logout/overdue)
  *  - PDPA Privacy Notice Badge + Modal + 13-digit National ID input guard ([PDPA-UI-MINIMIZE])
+ *  - Automatic Accessible Show/Hide Password Eye Toggle (👁️) for all password inputs
  */
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.92';
+  const VERSION = '1.22.93';
   const RELEASE_DATE = '2026-12-29';
   const TOKEN_KEY = 'twp_session_token_v1';
   const PDPA_WARNING_TEXT = 'ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร กรุณาอย่ากรอกข้อมูลดังกล่าวลงในระบบ';
@@ -178,9 +179,58 @@
     }, true);
   }
 
+  function attachPasswordEyeToggles(root) {
+    const scope = root || document;
+    const inputs = scope.querySelectorAll('input[type="password"]');
+    inputs.forEach(function (inp) {
+      if (inp.dataset.twpEyeBound === '1') return;
+      const parent = inp.parentElement;
+      if (!parent) return;
+      if (parent.querySelector('[onclick*="togglePasswordVisibility"], [data-twp-eye-btn="1"]')) {
+        inp.dataset.twpEyeBound = '1';
+        return;
+      }
+      inp.dataset.twpEyeBound = '1';
+      let host = parent;
+      if (global.getComputedStyle(parent).position === 'static') {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative w-full';
+        parent.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        host = wrap;
+      }
+      inp.style.paddingRight = '2.85rem';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-twp-eye-btn', '1');
+      btn.setAttribute('aria-label', 'แสดงรหัสผ่าน');
+      btn.title = 'แสดง/ซ่อนรหัสผ่าน';
+      btn.className = 'absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-500 hover:text-[#08539E] hover:bg-slate-100/80 transition cursor-pointer';
+      btn.innerHTML = '<i class="fa-solid fa-eye text-sm"></i>';
+      btn.addEventListener('click', function () {
+        const showing = inp.type === 'text';
+        inp.type = showing ? 'password' : 'text';
+        btn.setAttribute('aria-label', showing ? 'แสดงรหัสผ่าน' : 'ซ่อนรหัสผ่าน');
+        btn.innerHTML = showing ? '<i class="fa-solid fa-eye text-sm"></i>' : '<i class="fa-solid fa-eye-slash text-sm text-[#08539E]"></i>';
+        inp.focus();
+      });
+      host.appendChild(btn);
+      if (inp.form && !inp.form.dataset.twpEyeMaskForm) {
+        inp.form.dataset.twpEyeMaskForm = '1';
+        inp.form.addEventListener('submit', function () {
+          inp.form.querySelectorAll('input[data-twp-eye-bound="1"]').forEach(function (el) { el.type = 'password'; });
+        });
+      }
+    });
+  }
+
   function init() {
     injectPdpaFooterBadge();
     attachSensitiveInputGuard();
+    attachPasswordEyeToggles(document);
+    document.addEventListener('focusin', function (e) {
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'password') attachPasswordEyeToggles(e.target.parentElement);
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePdpaModal(); closeSyncReminder(); } });
     global.addEventListener('online', function () {
       if (syncState.dirty || syncState.pendingCount > 0) showSyncReminder('เชื่อมต่ออินเทอร์เน็ตกลับมาแล้ว — พบข้อมูลที่รอซิงค์เข้าสู่ระบบกลาง กรุณากดซิงค์ตอนนี้');
@@ -189,10 +239,13 @@
 
   global.TWPSecurityGuard = {
     VERSION, RELEASE_DATE, escapeHtml, isRemoteVersionNewer,
-    getSessionToken, setSessionToken, clearSessionToken, openPdpaModal, closePdpaModal
+    getSessionToken, setSessionToken, clearSessionToken, openPdpaModal, closePdpaModal, attachPasswordEyeToggles
   };
   global.TWPSyncReminder = {
-    showSyncReminder, close: closeSyncReminder, setDirtyState, triggerSyncNow
+    showSyncReminder, close: closeSyncReminder, setDirtyState, triggerSyncNow,
+    markDirty: function (reason, onSyncFn) { setDirtyState(true, Math.max(1, syncState.pendingCount), onSyncFn); if (reason) syncState.lastError = reason; },
+    markSynced: function () { setDirtyState(false, 0); },
+    notifyFailure: function (msg) { setDirtyState(true, Math.max(1, syncState.pendingCount)); showSyncReminder(msg || 'ส่งข้อมูลไม่สำเร็จ กรุณากดซิงค์ใหม่อีกครั้ง'); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
