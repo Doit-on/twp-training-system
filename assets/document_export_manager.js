@@ -1,5 +1,5 @@
 /**
- * TWP Training System — Document Export Manager (v1.22.88)
+ * TWP Training System — Document Export Manager (v1.22.91)
  * Dual-Destination Executive Export (Local Downloads + Google Drive Archive)
  * - PDF: Authentic Sarabun High-DPI A4 via whitelisted html2pdf.js + Drive Archive (same exact PDF)
  * - Word (.doc): True Microsoft Word Lock — Single-Font "TH Sarabun New" (zero * selector / inline mso-bidi)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.88';
+  const MODULE_VERSION = 'v1.22.91';
   const FALLBACK_BASE_URL = 'https://doit-on.github.io/twp-training-system/';
   const WORD_INLINE_FONT = 'font-family:"TH Sarabun New";mso-ascii-font-family:"TH Sarabun New";mso-fareast-font-family:"TH Sarabun New";mso-hansi-font-family:"TH Sarabun New";mso-bidi-font-family:"TH Sarabun New";';
 
@@ -17,7 +17,7 @@
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function getBaseDirUrl() {
-    try { const h = String(global.location && global.location.href || ''); if (/^https?:\/\//i.test(h)) return h.split('?')[0].replace(/[^/]*$/, ''); } catch (e) {}
+    try { const h = String(global.location && global.location.href || ''); if (/^https?:\/\//i.test(h)) return h.split('?')[0].replace(/[^/]*$/, ''); } catch (e) { console.warn('[DocExport] baseDir fallback:', e && e.message); }
     return FALLBACK_BASE_URL;
   }
   function getDocMeta(eventId, docType) {
@@ -113,7 +113,7 @@
       let rawSrc = (img.getAttribute('src') || '').trim();
       if (!rawSrc) return;
       if (!rawSrc.startsWith('data:') && !/^https?:\/\//i.test(rawSrc)) {
-        try { rawSrc = new URL(rawSrc, baseDir).href; } catch (e) {}
+        try { rawSrc = new URL(rawSrc, baseDir).href; } catch (e) { console.warn('[DocExport] URL resolve skipped:', e && e.message); }
       }
       if (forWord) {
         const box = getWordImageBox(img);
@@ -208,7 +208,7 @@ table.data-table { border-collapse:collapse; width:100%; }
     const a = document.createElement('a');
     a.href = url; a.download = fileName; a.style.display = 'none';
     document.body.appendChild(a); a.click();
-    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) { console.warn('[DocExport] cleanup skipped:', e && e.message); } }, 1500);
   }
   function blobToBase64(blob) {
     return new Promise(function (resolve, reject) {
@@ -261,7 +261,7 @@ table.data-table { border-collapse:collapse; width:100%; }
   async function renderClientSarabunPdfBlob(innerHtml, meta) {
     if (typeof global.html2pdf !== 'function') return null;
     if (document.fonts && document.fonts.ready) {
-      try { await document.fonts.ready; } catch (e) {}
+      try { await document.fonts.ready; } catch (e) { console.warn('[DocExport] fonts.ready skipped:', e && e.message); }
     }
 
     const host = document.createElement('div');
@@ -283,7 +283,7 @@ table.data-table { border-collapse:collapse; width:100%; }
       };
       return await global.html2pdf().set(opt).from(host.querySelector('.twp-pdf-root')).outputPdf('blob');
     } finally {
-      try { document.body.removeChild(host); } catch (e) {}
+      try { document.body.removeChild(host); } catch (e) { console.warn('[DocExport] host remove skipped:', e && e.message); }
     }
   }
 
@@ -452,7 +452,7 @@ table.data-table { border-collapse:collapse; width:100%; }
     win.document.write(fullHtml);
     win.document.close();
     win.focus();
-    const triggerPrint = function () { try { win.print(); } catch (e) {} };
+    const triggerPrint = function () { try { win.print(); } catch (e) { console.warn('[DocExport] print call failed:', e && e.message); } };
     if (win.document && win.document.fonts && win.document.fonts.ready) {
       win.document.fonts.ready.then(function () { setTimeout(triggerPrint, 350); });
     } else {

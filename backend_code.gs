@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * EMS Enterprise - Training Center TWP
- * Version: v1.22.88 (Latest Production)
+ * Version: v1.22.91 (Latest Production)
  * Architecture: Google Apps Script Backend (Serverless) + Google Sheets Database
  * Security: Zero-Trust Data Isolation + Multi-Operator Stamping + Concurrency Lock
  * Features: Multi-Device Sync + Team QR Pairing + PPC Standard A4 Report Engine (PDF & Word .docx)
@@ -10,7 +10,9 @@
 
 const TWP_OFFICIAL_ROSTER_5111 = [{"regId":"REG-20261116-001","eventId":"EVT-20261116-5111","fileRowIndex":1,"prefix":"นาย","nameTh":"Bryan Ferry Doctor","prefixEn":"Mr.","nameEn":"Bryan Ferry Doctor","fullNameEn":"Mr. Bryan Ferry Doctor","school":"Pathum Thani Nanthamuni Bamrung School","province":"ปทุมธานี","phone":"0619041417","email":"bryanferry.doctor@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-002","eventId":"EVT-20261116-5111","fileRowIndex":2,"prefix":"นางสาว","nameTh":"Jeanric Bajao","prefixEn":"Ms.","nameEn":"Jeanric Bajao","fullNameEn":"Ms. Jeanric Bajao","school":"Wat Khian Khet School","province":"ปทุมธานี","phone":"0618368171","email":"jeanbajao614@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-003","eventId":"EVT-20261116-5111","fileRowIndex":3,"prefix":"นาย","nameTh":"Lordan Saura","prefixEn":"Mr.","nameEn":"Lordan Saura","fullNameEn":"Mr. Lordan Saura","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0991814507","email":"lordansaura2097@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-004","eventId":"EVT-20261116-5111","fileRowIndex":4,"prefix":"นาย","nameTh":"วิโรจน์ เอี่ยมยิ้ม","prefixEn":"Mr.","nameEn":"Wiroj Aiemyim","fullNameEn":"Mr. Wiroj Aiemyim","school":"โรงเรียนพูลเจริญวิทยาคม","province":"จังหวัดสมุทรปราการ","phone":"0656507785","email":"wiroj.a7@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-005","eventId":"EVT-20261116-5111","fileRowIndex":5,"prefix":"นางสาว","nameTh":"Lheanne Kaye E. Frugalidad","prefixEn":"Ms.","nameEn":"Lheanne Kaye E. Frugalidad","fullNameEn":"Ms. Lheanne Kaye E. Frugalidad","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0929506124","email":"lkfrugalidad@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-006","eventId":"EVT-20261116-5111","fileRowIndex":6,"prefix":"นาย","nameTh":"ศิรสิน ฟุ้งสกุล","prefixEn":"Mr.","nameEn":"Sirasin Fungsakul","fullNameEn":"Mr. Sirasin Fungsakul","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0973323993","email":"f.sirasin@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-007","eventId":"EVT-20261116-5111","fileRowIndex":7,"prefix":"นาย","nameTh":"ชนม์กระสินธ์ จรูญวัฒนไพบูลย์","prefixEn":"Mr.","nameEn":"Chonkrasin Jaroonwattanapaiboon","fullNameEn":"Mr. Chonkrasin Jaroonwattanapaiboon","school":"แอ๊ดเวนตีสเอกมัย","province":"กรุงเทพมหานคร","phone":"0877599961","email":"leng.chks@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-008","eventId":"EVT-20261116-5111","fileRowIndex":8,"prefix":"นาย","nameTh":"กิตติพัทธ์ สุขลิ้ม","prefixEn":"Mr.","nameEn":"Kittiphat Suklim","fullNameEn":"Mr. Kittiphat Suklim","school":"สารวิทยา","province":"กรุงเทพมหานคร","phone":"0946515446","email":"cb498521@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-009","eventId":"EVT-20261116-5111","fileRowIndex":9,"prefix":"นาย","nameTh":"วรกร กลิ่นเกิด","prefixEn":"Mr.","nameEn":"Worakorn Klinkerd","fullNameEn":"Mr. Worakorn Klinkerd","school":"โรงเรียนสารวิทยา","province":"กรุงเทพมหานคร","phone":"0923783192","email":"whitetofukung@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-010","eventId":"EVT-20261116-5111","fileRowIndex":10,"prefix":"นาย","nameTh":"ศศิวงศ์ พงศ์วัชรปกรณ์","prefixEn":"Mr.","nameEn":"Sasiwong Pongwatcharapakorn","fullNameEn":"Mr. Sasiwong Pongwatcharapakorn","school":"โรงเรียนหอวัง","province":"กรุงเทพมหานคร","phone":"0865115591","email":"sasiwongpongwatcharapakorn@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-011","eventId":"EVT-20261116-5111","fileRowIndex":11,"prefix":"นางสาว","nameTh":"มนัสวี แก้วผลึก","prefixEn":"Miss","nameEn":"Manassawee  Kaewpluk","fullNameEn":"Miss Manassawee  Kaewpluk","school":"โรงเรียนมัธยมวัดหนองแขม","province":"กรุงเทพมหานคร","phone":"0839165491","email":"manassawee@nk.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-012","eventId":"EVT-20261116-5111","fileRowIndex":12,"prefix":"นาย","nameTh":"อมฤต จันทร์เกษร","prefixEn":"Mr.","nameEn":"Amarit Chankasorn","fullNameEn":"Mr. Amarit Chankasorn","school":"โรงเรียนสาธิตมหาวิทยาลัยรามคำแหง (ฝ่ายมัธยม)","province":"กรุงเทพมหานคร","phone":"0988245528","email":"amarit.c@ds.ru.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-013","eventId":"EVT-20261116-5111","fileRowIndex":13,"prefix":"นาย","nameTh":"ประเสริฐ  ปานเพชร","prefixEn":"Mr.","nameEn":"Prasert  Panpet","fullNameEn":"Mr. Prasert  Panpet","school":"โรงเรียนพระหฤทัยคอนแวนต์","province":"กรุงเทพมหานคร","phone":"0879752760","email":"prasert@shc.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-014","eventId":"EVT-20261116-5111","fileRowIndex":14,"prefix":"นางสาว","nameTh":"ณัฐชยา มุ่งมาตร์มิตร","prefixEn":"Miss","nameEn":"NATCHAYA MUNGMATMIT","fullNameEn":"Miss NATCHAYA MUNGMATMIT","school":"ทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0889516146","email":"natchaya.m@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-015","eventId":"EVT-20261116-5111","fileRowIndex":15,"prefix":"นางสาว","nameTh":"พิงพิชญ์ ไกรเกตุ","prefixEn":"Miss","nameEn":"Phingphit Kraiket","fullNameEn":"Miss Phingphit Kraiket","school":"โรงเรียนทวีธาภิเศก บางขุนเทียน","province":"กรุงเทพมหานคร","phone":"0902122139","email":"phingphit.k@tpt.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-016","eventId":"EVT-20261116-5111","fileRowIndex":16,"prefix":"นางสาว","nameTh":"ภักดิ์สุดา เจริญวงศ์","prefixEn":"Miss","nameEn":"Phaksuda  Charoenwong","fullNameEn":"Miss Phaksuda  Charoenwong","school":"โรงเรียนสีกัน (วัฒนานันท์อุปถัมภ์)","province":"กรุงเทพมหานคร","phone":"0912135331","email":"phaksuda.nanny@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-017","eventId":"EVT-20261116-5111","fileRowIndex":17,"prefix":"นางสาว","nameTh":"สกาว​ทิพย์​  ปาทา","prefixEn":"Miss","nameEn":"Sakaowtip​  Pata","fullNameEn":"Miss Sakaowtip​  Pata","school":"บดินทร​เดชา (สิงห์ สิงหเสนี)​๒​","province":"กรุงเทพมหานคร","phone":"0842323516","email":"sakaowtip@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-018","eventId":"EVT-20261116-5111","fileRowIndex":18,"prefix":"นางสาว","nameTh":"ปยุดา ภู่พงษ์","prefixEn":"Ms.","nameEn":"Payuda Phupong","fullNameEn":"Ms. Payuda Phupong","school":"โรงเรียนสตรีวัดมหาพฤฒาราม ในพระบรมราชินูปถัมภ์","province":"กรุงเทพมหานคร","phone":"0989194904","email":"payuda-pong@mps.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-019","eventId":"EVT-20261116-5111","fileRowIndex":19,"prefix":"นางสาว","nameTh":"พรรษประเวศ สัตตบุษย์วรกุล","prefixEn":"Miss","nameEn":"Passaprawes Sattabutworakul","fullNameEn":"Miss Passaprawes Sattabutworakul","school":"เตรียมอุดมศึกษา","province":"กรุงเทพมหานคร","phone":"0927414002","email":"passaprawes.sat@triamudom.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-020","eventId":"EVT-20261116-5111","fileRowIndex":20,"prefix":"นางสาว","nameTh":"วริศรา จำปา","prefixEn":"Ms.","nameEn":"WARISARA  CHAMPA","fullNameEn":"Ms. WARISARA  CHAMPA","school":"สาธิตมหาวิทยาลัยรามคำแหง","province":"กรุงเทพมหานคร","phone":"816490364","email":"berrismint@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-021","eventId":"EVT-20261116-5111","fileRowIndex":21,"prefix":"นาย","nameTh":"สุรชัย เกื้อนพกุล","prefixEn":"Mr.","nameEn":"Surachai Kuanopakul","fullNameEn":"Mr. Surachai Kuanopakul","school":"โรงเรียนธนบุรีวรเทพีพลารักษ์","province":"กรุงเทพมหานคร","phone":"0953924508","email":"popular8920@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-022","eventId":"EVT-20261116-5111","fileRowIndex":22,"prefix":"นางสาว","nameTh":"วิราณี โพธิพงศา","prefixEn":"Miss","nameEn":"Wiranee Potipongsa","fullNameEn":"Miss Wiranee Potipongsa","school":"สตรีวัดอัปสรสวรรค์","province":"กรุงเทพมหานคร","phone":"080 701 9724","email":"wiranee.po@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-023","eventId":"EVT-20261116-5111","fileRowIndex":23,"prefix":"นางสาว","nameTh":"กมลชนก ชื่นมนุษย์","prefixEn":"Ms.","nameEn":"Kamonchanok Chuenmanuse","fullNameEn":"Ms. Kamonchanok Chuenmanuse","school":"นวมินทราชินูทิศ บดินทรเดชา","province":"กรุงเทพมหานคร","phone":"0898523138","email":"kamonchanok@bodin3.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-024","eventId":"EVT-20261116-5111","fileRowIndex":24,"prefix":"นางสาว","nameTh":"ภัสนี มะรังศรี","prefixEn":"Miss","nameEn":"Pussanee Marungsri","fullNameEn":"Miss Pussanee Marungsri","school":"บดินทรเดชา (สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"0992170573","email":"pussanee@bodin2.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-025","eventId":"EVT-20261116-5111","fileRowIndex":25,"prefix":"นาง","nameTh":"นางกิตติยา  ทัศนะสกุล","prefixEn":"Mrs.","nameEn":"Kittiya Tassanasakul","fullNameEn":"Mrs. Kittiya Tassanasakul","school":"รร บดินทรเดชา(สิงห์ สิงหเสนี)๒","province":"กรุงเทพมหานคร","phone":"086-9797507","email":"kittiya3482@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-026","eventId":"EVT-20261116-5111","fileRowIndex":26,"prefix":"นาง","nameTh":"WILMA  LLANES","prefixEn":"Ms.","nameEn":"WILMA. LLANES","fullNameEn":"Ms. WILMA. LLANES","school":"WISUTTHIKASATTREE SCHOOL","province":"จังหวัดสมุทรปราการ","phone":"0929668504","email":"amwildoligaling@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-027","eventId":"EVT-20261116-5111","fileRowIndex":27,"prefix":"นาย","nameTh":"Fule, Rolf Saimon Becilles","prefixEn":"Mr.","nameEn":"Fule","fullNameEn":"Mr. Fule","school":"Watyaichaimongkol School","province":"Ayutthaya","phone":"0911557906","email":"fulerolfsaimon2012@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-028","eventId":"EVT-20261116-5111","fileRowIndex":28,"prefix":"นาง","nameTh":"โจ-แอนน์ จอย เจ. โดราโด","prefixEn":"Ms.","nameEn":"Jo-anne Joy J.  Dorado","fullNameEn":"Ms. Jo-anne Joy J.  Dorado","school":"Chetupon Commercial College","province":"Pracha Uthit , Bangkok thailand","phone":"094-597-3755","email":"joannejoydorado12@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-029","eventId":"EVT-20261116-5111","fileRowIndex":29,"prefix":"นาย","nameTh":"Roilo Barbacena","prefixEn":"Mr.","nameEn":"Roilo Barbacena","fullNameEn":"Mr. Roilo Barbacena","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0968843208","email":"barbacenaroilo21@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-030","eventId":"EVT-20261116-5111","fileRowIndex":30,"prefix":"นาง","nameTh":"AMIE G. JARA","prefixEn":"Mrs.","nameEn":"AMIE G. JARA","fullNameEn":"Mrs. AMIE G. JARA","school":"Wat Khien Khet School","province":"ปทุมธานี","phone":"0984417992","email":"amiegjara@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-031","eventId":"EVT-20261116-5111","fileRowIndex":31,"prefix":"นาย","nameTh":"Froilan Japano","prefixEn":"Mr.","nameEn":"Froilan Japano","fullNameEn":"Mr. Froilan Japano","school":"Wat Khienkhet School","province":"ปทุมธานี","phone":"0652566261","email":"poohpoy@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-032","eventId":"EVT-20261116-5111","fileRowIndex":32,"prefix":"นางสาว","nameTh":"ณัฐธิดา วันแก้ว","prefixEn":"Miss","nameEn":"Nattida Wankaew","fullNameEn":"Miss Nattida Wankaew","school":"ปทุมธานีนันทมุนีบำรุง","province":"ปทุมธานี","phone":"0986291379","email":"mookklose88@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-033","eventId":"EVT-20261116-5111","fileRowIndex":33,"prefix":"นางสาว","nameTh":"มัสรินทร์ กิจพิทักษ์","prefixEn":"Ms.","nameEn":"Massarin Kitpitak","fullNameEn":"Ms. Massarin Kitpitak","school":"มัธยมสังคีตวิทยา กรุงเทพมหานคร","province":"ปทุมธานี","phone":"0979928950","email":"mkitpitak@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-034","eventId":"EVT-20261116-5111","fileRowIndex":34,"prefix":"นางสาว","nameTh":"ธีราวรรณ ถนอมไชย","prefixEn":"Miss","nameEn":"Teerawan Thanomchai","fullNameEn":"Miss Teerawan Thanomchai","school":"มัธยมสังคีตวิทยากรุงเทพมหานคร","province":"ปทุมธานี","phone":"0649588942","email":"teerawan999@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-035","eventId":"EVT-20261116-5111","fileRowIndex":35,"prefix":"นางสาว","nameTh":"วิลาศิณีย์ บัวประเสริฐ","prefixEn":"Miss","nameEn":"Wilasinee Buaprasert","fullNameEn":"Miss Wilasinee Buaprasert","school":"หอวัง ปทุมธานี","province":"ปทุมธานี","phone":"0851415634","email":"wilasinee.b@hwp.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-036","eventId":"EVT-20261116-5111","fileRowIndex":36,"prefix":"นาย","nameTh":"บริกิลโด","prefixEn":"Mr.","nameEn":"Allan Martin Brigildo","fullNameEn":"Mr. Allan Martin Brigildo","school":"Phanomsarakham Phanom Adun Withaya School","province":"Chacheongsao","phone":"0817728424","email":"sallanmartin@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-037","eventId":"EVT-20261116-5111","fileRowIndex":37,"prefix":"นาย","nameTh":"ภูดิศ อุ่นไธสง","prefixEn":"Mr.","nameEn":"Pudis Untaisong","fullNameEn":"Mr. Pudis Untaisong","school":"AUA Language Center","province":"กรุงเทพมหานคร","phone":"0814705894","email":"riwpoy01@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-038","eventId":"EVT-20261116-5111","fileRowIndex":38,"prefix":"นาย","nameTh":"Michael Armada Ranas","prefixEn":"Mr.","nameEn":"Michael Armada Ranas","fullNameEn":"Mr. Michael Armada Ranas","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0644269517","email":"r.michael@srv.ac.th","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-039","eventId":"EVT-20261116-5111","fileRowIndex":39,"prefix":"นาง","nameTh":"Joan Shamer Baltazar","prefixEn":"Mrs.","nameEn":"Joan Shamer Baltazar","fullNameEn":"Mrs. Joan Shamer Baltazar","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"092508426","email":"sw2joan@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-040","eventId":"EVT-20261116-5111","fileRowIndex":40,"prefix":"นาย","nameTh":"MARK YARE VERGARA","prefixEn":"Mr.","nameEn":"MARK YARE VERGARA","fullNameEn":"Mr. MARK YARE VERGARA","school":"BODIN DECHA SING SINGHASENI SCHOOL 4","province":"กรุงเทพมหานคร","phone":"0966609098","email":"vergaramark630@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-041","eventId":"EVT-20261116-5111","fileRowIndex":41,"prefix":"นางสาว","nameTh":"Lanelyn Madelozo Banter","prefixEn":"Mrs.","nameEn":"Lanelyn Madelozo Bantigue","fullNameEn":"Mrs. Lanelyn Madelozo Bantigue","school":"Sarawittaya School","province":"กรุงเทพมหานคร","phone":"0982822812","email":"lanelyn.madelozo07@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-042","eventId":"EVT-20261116-5111","fileRowIndex":42,"prefix":"นาย","nameTh":"Alden Arnillo","prefixEn":"Mr.","nameEn":"Alden Arnillo","fullNameEn":"Mr. Alden Arnillo","school":"Suraosaikongdin School","province":"กรุงเทพมหานคร","phone":"0618609117","email":"arnilloa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-043","eventId":"EVT-20261116-5111","fileRowIndex":43,"prefix":"นาย","nameTh":"John Rey R. Bustillos","prefixEn":"Mr.","nameEn":"John Rey R. Bustillos","fullNameEn":"Mr. John Rey R. Bustillos","school":"Anuban Watparinayok","province":"กรุงเทพมหานคร","phone":"0981081029","email":"johnreybustillos1010@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-044","eventId":"EVT-20261116-5111","fileRowIndex":44,"prefix":"นาย","nameTh":"Mark John Escalante","prefixEn":"Mr.","nameEn":"Mark John Escalante","fullNameEn":"Mr. Mark John Escalante","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0994531421","email":"ehms.mark@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-045","eventId":"EVT-20261116-5111","fileRowIndex":45,"prefix":"นาย","nameTh":"โรซาลีโอ อเบลลาโนซา","prefixEn":"Mr.","nameEn":"Rosalio Abellanosa","fullNameEn":"Mr. Rosalio Abellanosa","school":"Rajinibon School","province":"กรุงเทพมหานคร","phone":"0947141786","email":"rosalioabellanosa@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-046","eventId":"EVT-20261116-5111","fileRowIndex":46,"prefix":"นาย","nameTh":"Angelo B. Madelozo","prefixEn":"Mr.","nameEn":"Angelo B. Madelozo","fullNameEn":"Mr. Angelo B. Madelozo","school":"Nawamintharachinuthit Bodindecha School","province":"กรุงเทพมหานคร","phone":"0988203878","email":"angelomadelozo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-047","eventId":"EVT-20261116-5111","fileRowIndex":47,"prefix":"นางสาว","nameTh":"Vima Glenne Murcia","prefixEn":"Ms.","nameEn":"Vima Glenne Murcia","fullNameEn":"Ms. Vima Glenne Murcia","school":"Donmuang Chaturachinda School","province":"กรุงเทพมหานคร","phone":"0969240602","email":"murciavima@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-048","eventId":"EVT-20261116-5111","fileRowIndex":48,"prefix":"นาย","nameTh":"Anthony Bugto","prefixEn":"Mr.","nameEn":"Anthony Bugto","fullNameEn":"Mr. Anthony Bugto","school":"Sarasas Witaed Nimitmai","province":"กรุงเทพมหานคร","phone":"0816731929","email":"anthonybugto.teach@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-049","eventId":"EVT-20261116-5111","fileRowIndex":49,"prefix":"นาย","nameTh":"Aldy June Inocian. Bo-o","prefixEn":"Mr.","nameEn":"Aldy June Inocian. Bo-o","fullNameEn":"Mr. Aldy June Inocian. Bo-o","school":"Pan-Asia International School","province":"กรุงเทพมหานคร","phone":"0817106968","email":"aldyjuneinocian.boo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-050","eventId":"EVT-20261116-5111","fileRowIndex":50,"prefix":"นาง","nameTh":"Inggrid Lottuss O. Rojo","prefixEn":"Mrs.","nameEn":"Inggrid Lottuss O. Rojo","fullNameEn":"Mrs. Inggrid Lottuss O. Rojo","school":"Nonthaburi Witthayalai School","province":"Nonthaburi","phone":"0617167457","email":"inggridlottussrojo@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"},{"regId":"REG-20261116-051","eventId":"EVT-20261116-5111","fileRowIndex":51,"prefix":"นาง","nameTh":"Opalyn Berco","prefixEn":"Mrs.","nameEn":"OPALYN BERCO","fullNameEn":"Mrs. OPALYN BERCO","school":"Hua Hin Vitthayalai School","province":"Prachuap Khirikhan","phone":"0972514450","email":"opalyn19@gmail.com","checkinStatus":"PENDING","checkinTime":"","regType":"PRE"}];
 
-const SYSTEM_VERSION = 'v1.22.88';
+const SYSTEM_VERSION = 'v1.22.91';
+const SYSTEM_RELEASE_DATE = '2026-12-29';
+const ENTITY_ID = 'ENT-TWP';
 const DEFAULT_ADMIN_PASS = 'admin0000';
 // =============================================================================
 // MULTI-ACCOUNT GOOGLE SHEETS CONNECTIVITY (Cross-Account Shared Editor Access)
@@ -176,13 +178,315 @@ function handleUpdateOperationChecklist(payload) {
 
 
 // -----------------------------------------------------------------------------
-// V1.21.0: TEAM ACCOUNTS & EXECUTIVE UNLOCK HANDLERS
+// V1.22.91: ENTERPRISE SECURITY LAYER (SESSION TOKENS, RBAC, SHA-256, LOCKOUT, FORMULA GUARD)
 // -----------------------------------------------------------------------------
+const SESSION_CACHE_PREFIX = 'twp_sess_v1_';
+const SESSION_TTL_SEC = 21600; // 6 hours (GAS CacheService max)
+const LOCKOUT_CACHE_PREFIX = 'twp_login_fail_';
+const LOCKOUT_MAX_ATTEMPTS = 5;
+const LOCKOUT_TTL_SEC = 900; // 15 minutes
+const WRITE_RATE_LIMIT_MAX = 30; // max write ops per 60s per actor
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_UPLOAD_MIME_ = {
+  'image/png': true, 'image/jpeg': true, 'image/webp': true,
+  'application/pdf': true, 'text/csv': true,
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': true
+};
+const BLOCKED_UPLOAD_EXT_RE_ = /\.(html?|svg|js|mjs|cjs|exe|bat|cmd|ps1|sh|php|jsp|asp)$/i;
+
+function validateUploadPayload_(mimeType, fileName, byteSize) {
+  const mime = String(mimeType || '').trim().toLowerCase();
+  const fname = String(fileName || '').trim();
+  if (fname && BLOCKED_UPLOAD_EXT_RE_.test(fname)) {
+    logSecurityEvent_('UPLOAD_BLOCKED', 'upload', 'UPLOAD', 'DENIED', 'Blocked extension: ' + fname.slice(0, 40));
+    throw new Error('ERR_UPLOAD_BLOCKED: ชนิดไฟล์นี้ไม่อนุญาตให้อัปโหลดเพื่อความปลอดภัย');
+  }
+  if (!ALLOWED_UPLOAD_MIME_[mime]) {
+    logSecurityEvent_('UPLOAD_BLOCKED', 'upload', 'UPLOAD', 'DENIED', 'Blocked MIME: ' + mime.slice(0, 40));
+    throw new Error('ERR_UPLOAD_MIME_DENIED: รองรับเฉพาะไฟล์ PNG, JPEG, WebP, PDF, XLSX หรือ CSV เท่านั้น');
+  }
+  if (Number(byteSize) > MAX_UPLOAD_BYTES) {
+    throw new Error('ERR_UPLOAD_TOO_LARGE: ขนาดไฟล์เกินขีดจำกัด 5 MB');
+  }
+  return true;
+}
+
+function checkRateLimit_(bucketKey, maxHits, windowSec) {
+  const cache = CacheService.getScriptCache();
+  const key = 'RL_' + String(bucketKey || 'anon').slice(0, 64);
+  const hits = Number(cache.get(key) || '0') + 1;
+  cache.put(key, String(hits), windowSec || 60);
+  return hits <= (maxHits || WRITE_RATE_LIMIT_MAX);
+}
+
+function isSystemLocked_() {
+  try {
+    return PropertiesService.getScriptProperties().getProperty('SYSTEM_LOCKDOWN') === 'true';
+  } catch (err) {
+    Logger.log('[LockdownReadErr] ' + err);
+    return false;
+  }
+}
+
+function logSecurityEvent_(eventType, actorMasked, actionName, status, detail) {
+  try {
+    const ss = getSpreadsheet();
+    let secSheet = ss.getSheetByName('Security_Audit_Log');
+    if (!secSheet) {
+      secSheet = ss.insertSheet('Security_Audit_Log');
+      secSheet.appendRow(['timestamp', 'event_type', 'actor_masked', 'entity_id', 'action', 'status', 'detail']);
+    }
+    const safeActor = String(actorMasked || 'anon').replace(/[0-9]{9,13}/g, '***').slice(0, 48);
+    const safeDetail = sanitizeSheetCell_(String(detail || '').replace(/password|token|sha256\$[^\s]+/gi, '[REDACTED]').slice(0, 200));
+    secSheet.appendRow([new Date().toISOString(), String(eventType || 'INFO'), sanitizeSheetCell_(safeActor), ENTITY_ID, String(actionName || ''), String(status || ''), safeDetail]);
+  } catch (err) {
+    Logger.log('[SecurityLogSkip] ' + err);
+  }
+}
+
+function alertAdminSecurity_(eventType, summary) {
+  try {
+    const cache = CacheService.getScriptCache();
+    const throttleKey = 'SEC_ALERT_' + String(eventType || 'GEN');
+    if (cache.get(throttleKey)) return;
+    cache.put(throttleKey, '1', 300);
+    const adminEmail = PropertiesService.getScriptProperties().getProperty('ADMIN_ALERT_EMAIL') || '';
+    if (!adminEmail || adminEmail.indexOf('@') === -1) return;
+    MailApp.sendEmail({
+      to: adminEmail,
+      subject: '[SECURITY ALERT - ' + ENTITY_ID + '] ' + eventType,
+      body: 'ระบบ TWP Training System (' + SYSTEM_VERSION + ') ตรวจพบเหตุการณ์ความปลอดภัย:\n' +
+            'ประเภท: ' + eventType + '\nเวลา: ' + new Date().toISOString() + '\nรายละเอียด: ' + String(summary || '-')
+    });
+  } catch (err) {
+    Logger.log('[SecurityAlertSkip] ' + err);
+  }
+}
+
+function activateEmergencyLockdown(reason) {
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty('SYSTEM_LOCKDOWN', 'true');
+  props.setProperty('SESSION_SECRET', Utilities.getUuid());
+  const msg = String(reason || 'Emergency Lockdown activated by Admin');
+  logSecurityEvent_('SYSTEM_LOCKDOWN', 'ADMIN', 'ACTIVATE_LOCKDOWN', 'LOCKED', msg);
+  alertAdminSecurity_('SYSTEM_LOCKDOWN', msg);
+  return { success: true, locked: true, message: 'เปิดโหมดฉุกเฉิน SYSTEM_LOCKDOWN และเพิกถอน Session ทั้งหมดเรียบร้อยแล้ว' };
+}
+
+function deactivateEmergencyLockdown() {
+  PropertiesService.getScriptProperties().setProperty('SYSTEM_LOCKDOWN', 'false');
+  logSecurityEvent_('SYSTEM_LOCKDOWN', 'ADMIN', 'DEACTIVATE_LOCKDOWN', 'UNLOCKED', 'Normal operation restored by Admin');
+  return { success: true, locked: false, message: 'ปลดล็อก SYSTEM_LOCKDOWN กลับสู่สถานะทำงานปกติแล้ว' };
+}
+
+function nightlyBackupSheets() {
+  const ss = getSpreadsheet();
+  const rootName = '99_System_Backups';
+  const monthName = Utilities.formatDate(new Date(), 'GMT+7', 'yyyy-MM');
+  const stamp = Utilities.formatDate(new Date(), 'GMT+7', 'yyyyMMdd');
+  const rootIt = DriveApp.getFoldersByName(rootName);
+  const rootFolder = rootIt.hasNext() ? rootIt.next() : DriveApp.createFolder(rootName);
+  try { rootFolder.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (e) { Logger.log('[BackupShareSkip] ' + e); }
+  const monIt = rootFolder.getFoldersByName(monthName);
+  const monFolder = monIt.hasNext() ? monIt.next() : rootFolder.createFolder(monthName);
+  const copyName = ss.getName() + '_BAK_' + stamp;
+  const copied = DriveApp.getFileById(ss.getId()).makeCopy(copyName, monFolder);
+  try { copied.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (e) { Logger.log('[BackupFileShareSkip] ' + e); }
+  logSecurityEvent_('NIGHTLY_BACKUP', 'WATCHDOG', 'nightlyBackupSheets', 'OK', 'Snapshot: ' + copyName);
+  return { success: true, fileId: copied.getId(), fileName: copyName };
+}
+
+function nightlySecurityWatchdog() {
+  const ss = getSpreadsheet();
+  const file = DriveApp.getFileById(ss.getId());
+  const access = file.getSharingAccess();
+  if (access !== DriveApp.Access.PRIVATE) {
+    file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+    logSecurityEvent_('PERMISSION_DRIFT', 'WATCHDOG', 'nightlySecurityWatchdog', 'REVERTED', 'Reverted non-PRIVATE access back to PRIVATE');
+    alertAdminSecurity_('PERMISSION_DRIFT', 'ตรวจพบสิทธิ์แชร์ชีตหลักไม่ใช่ PRIVATE ระบบปรับกลับเป็น PRIVATE อัตโนมัติแล้ว');
+  }
+  const reqSheet = ss.getSheetByName('Event_Requests');
+  const curRows = reqSheet ? reqSheet.getLastRow() : 0;
+  const props = PropertiesService.getScriptProperties();
+  const prevRows = Number(props.getProperty('WATCHDOG_PREV_REQ_ROWS') || '0');
+  if (prevRows > 10 && curRows < Math.floor(prevRows * 0.9)) {
+    logSecurityEvent_('ROW_DROP_ANOMALY', 'WATCHDOG', 'nightlySecurityWatchdog', 'CRITICAL', 'Event_Requests dropped ' + prevRows + ' -> ' + curRows);
+    alertAdminSecurity_('ROW_DROP_ANOMALY', 'จำนวนแถว Event_Requests ลดลงผิดปกติจาก ' + prevRows + ' เหลือ ' + curRows);
+  }
+  props.setProperty('WATCHDOG_PREV_REQ_ROWS', String(curRows));
+  return { success: true, checkedRows: curRows };
+}
+
+function sanitizeSheetCell_(val) {
+  if (val === null || val === undefined) return '';
+  if (typeof val === 'number' || typeof val === 'boolean') return val;
+  const str = String(val);
+  if (/^[=+\-@\t\r]/.test(str) && !/^-\d+(\.\d+)?$/.test(str.trim())) {
+    return "'" + str;
+  }
+  return str;
+}
+
+function maskEmailForPublic_(email) {
+  const s = String(email || '').trim();
+  if (!s || s.indexOf('@') === -1) return '';
+  const parts = s.split('@');
+  const local = parts[0];
+  return (local.length <= 2 ? local[0] + '*' : local.slice(0, 2) + '***') + '@' + parts[1];
+}
+
+function maskPhoneForPublic_(phone) {
+  const d = String(phone || '').replace(/\D/g, '');
+  if (d.length < 7) return d ? '***' : '';
+  return d.slice(0, 3) + '-xxx-' + d.slice(-4);
+}
+
+function bytesToHex_(bytes) {
+  return bytes.map(function (b) { return ('0' + (b & 0xFF).toString(16)).slice(-2); }).join('');
+}
+
+function hashPassword_(salt, password) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(salt) + ':' + String(password), Utilities.Charset.UTF_8);
+  return bytesToHex_(digest);
+}
+
+function createHashedPassword_(password) {
+  const salt = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+  return 'sha256$' + salt + '$' + hashPassword_(salt, password);
+}
+
+function verifyPasswordHash_(stored, input) {
+  const s = String(stored || '').trim();
+  const p = String(input || '').trim();
+  if (!s || !p) return { valid: false, needsUpgrade: false };
+  if (s.indexOf('sha256$') === 0) {
+    const parts = s.split('$');
+    if (parts.length !== 3) return { valid: false, needsUpgrade: false };
+    return { valid: hashPassword_(parts[1], p) === parts[2], needsUpgrade: false };
+  }
+  return { valid: s === p, needsUpgrade: s === p };
+}
+
+function checkLoginLockout_(username) {
+  const key = LOCKOUT_CACHE_PREFIX + String(username || 'unknown').trim().toLowerCase();
+  const raw = CacheService.getScriptCache().get(key);
+  const count = Number(raw) || 0;
+  if (count >= LOCKOUT_MAX_ATTEMPTS) {
+    throw new Error('ERR_LOCKED_OUT: บัญชีถูกล็อกชั่วคราว 15 นาทีเนื่องจากใส่รหัสผ่านผิดเกิน ' + LOCKOUT_MAX_ATTEMPTS + ' ครั้ง กรุณารอหรือติดต่อ Admin เพื่อปลดล็อก');
+  }
+}
+
+function recordLoginFailure_(username) {
+  const key = LOCKOUT_CACHE_PREFIX + String(username || 'unknown').trim().toLowerCase();
+  const cache = CacheService.getScriptCache();
+  const next = (Number(cache.get(key)) || 0) + 1;
+  cache.put(key, String(next), LOCKOUT_TTL_SEC);
+  logSecurityEvent_(next >= LOCKOUT_MAX_ATTEMPTS ? 'LOCKOUT_TRIGGERED' : 'LOGIN_FAIL', username, 'VERIFY_USER_LOGIN', 'FAIL', 'Attempt ' + next + '/' + LOCKOUT_MAX_ATTEMPTS);
+  if (next >= LOCKOUT_MAX_ATTEMPTS) {
+    alertAdminSecurity_('LOCKOUT_TRIGGERED', 'บัญชี ' + username + ' ถูกล็อกชั่วคราว 15 นาทีจากการใส่รหัสผ่านผิดครบ ' + LOCKOUT_MAX_ATTEMPTS + ' ครั้ง');
+  }
+  return next;
+}
+
+function clearLoginFailures_(username) {
+  const key = LOCKOUT_CACHE_PREFIX + String(username || 'unknown').trim().toLowerCase();
+  try { CacheService.getScriptCache().remove(key); } catch (e) { Logger.log('[ClearLockSkip] ' + e); }
+}
+
+function resetAuthLockout(username) {
+  if (!username) throw new Error('กรุณาระบุ username ที่ต้องการปลดล็อก');
+  clearLoginFailures_(username);
+  return { success: true, unlockedUsername: String(username).trim().toLowerCase(), message: 'ปลดล็อกบัญชี ' + username + ' เรียบร้อยแล้ว' };
+}
+
+function createSessionToken_(userObj) {
+  const secretVer = PropertiesService.getScriptProperties().getProperty('SESSION_SECRET') || 'v1';
+  const token = Utilities.getUuid() + '-' + Utilities.getUuid();
+  const record = {
+    userId: userObj.userId || '',
+    username: userObj.username || '',
+    fullName: userObj.fullName || '',
+    teamRole: String(userObj.teamRole || '').toUpperCase(),
+    assignedZone: userObj.assignedZone || 'ALL',
+    secretVer: secretVer,
+    issuedAt: new Date().toISOString()
+  };
+  CacheService.getScriptCache().put(SESSION_CACHE_PREFIX + token, JSON.stringify(record), SESSION_TTL_SEC);
+  return token;
+}
+
+function getSessionFromToken_(token) {
+  const clean = String(token || '').trim();
+  if (!clean || clean.length < 32) return null;
+  try {
+    const raw = CacheService.getScriptCache().get(SESSION_CACHE_PREFIX + clean);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const activeSecret = PropertiesService.getScriptProperties().getProperty('SESSION_SECRET') || 'v1';
+    if (parsed.secretVer && parsed.secretVer !== activeSecret) return null;
+    return parsed;
+  } catch (e) {
+    Logger.log('[SessionReadSkip] ' + e);
+    return null;
+  }
+}
+
+function revokeSessionToken_(token) {
+  const clean = String(token || '').trim();
+  if (!clean) return { success: true };
+  try { CacheService.getScriptCache().remove(SESSION_CACHE_PREFIX + clean); } catch (e) { Logger.log('[SessionRevokeSkip] ' + e); }
+  return { success: true, message: 'ออกจากระบบเรียบร้อยแล้ว' };
+}
+
+const PUBLIC_NO_AUTH_ACTIONS_ = {
+  PING: true, VERIFY_USER_LOGIN: true, ADMIN_LOGIN: true, LOGOUT_SESSION: true,
+  GET_SURVEY_EVENT: true, GET_GLOBAL_BRANDING: true, SUBMIT_EVALUATION: true,
+  SEND_ECERTIFICATE_EMAIL: true, GET_EVENT_REGISTRATIONS: true,
+  CHECKIN_PARTICIPANT: true, CANCEL_CHECKIN: true, REGISTER_WALKIN: true, UPDATE_REGISTRATION: true
+};
+const ADMIN_ONLY_ACTIONS_ = {
+  ADMIN_INIT_SHEETS: true, ADMIN_GET_LOGS: true, ADMIN_RESET_LOCKOUT: true, ADMIN_TOGGLE_LOCKDOWN: true,
+  SAVE_TEAM_ACCOUNT: true, DELETE_TEAM_MEMBER: true, PURGE_DEMO_TEAM_MEMBERS: true,
+  RESTORE_EVENTS_FROM_BACKUP: true, MIGRATE_EVENTS_TO_FY2569_TU: true,
+  CLEAR_EVENT_ROSTER_BATCH: true, DELETE_ANNUAL_PLAN: true
+};
+const EXEC_OR_ADMIN_ACTIONS_ = {
+  EXEC_DECISION: true, APPROVE_REVISION_UNLOCK: true, UNLOCK_EXECUTIVE: true, SAVE_ANNUAL_PLAN: true
+};
+const TEAM_B_UP_ACTIONS_ = {
+  TEAM_B_PICK_JOB: true, UPDATE_REVIEW_B: true, SAVE_EXPENSES: true, SAVE_EVENT_SIGNATURES: true,
+  SAVE_GLOBAL_BRANDING: true, SAVE_EVENT_BRANDING: true, UPLOAD_BRAND_IMAGE: true,
+  RESEND_EVENT_ECERTIFICATES: true, GET_ECERT_RESEND_PREVIEW: true,
+  EXPORT_PPC_PDF: true, EXPORT_PPC_DOCX: true, SAVE_CARD_ORDER: true,
+  DELETE_REGISTRATION: true, IMPORT_ROSTER_BATCH: true, SAVE_TEAM_MEMBERS: true,
+  ADD_TEAM_MEMBER: true, SAVE_FY2569_TU_DATA: true
+};
+
+function authorizeAction_(action, session) {
+  if (PUBLIC_NO_AUTH_ACTIONS_[action]) return true;
+  if (!session || !session.teamRole) {
+    throw new Error('ERR_AUTH_REQUIRED: กรุณาเข้าสู่ระบบก่อนใช้งานคำสั่ง ' + action);
+  }
+  const role = String(session.teamRole).toUpperCase();
+  if (role === 'ADMIN') return true;
+  if (ADMIN_ONLY_ACTIONS_[action]) {
+    throw new Error('ERR_FORBIDDEN: คำสั่ง ' + action + ' สงวนสิทธิ์เฉพาะผู้ดูแลระบบ (Admin) เท่านั้น');
+  }
+  if (EXEC_OR_ADMIN_ACTIONS_[action] && role !== 'EXEC') {
+    throw new Error('ERR_FORBIDDEN: คำสั่ง ' + action + ' สงวนสิทธิ์เฉพาะผู้บริหาร (EXEC) หรือ Admin เท่านั้น');
+  }
+  if (TEAM_B_UP_ACTIONS_[action] && role !== 'EXEC' && role.indexOf('TEAM_B') !== 0) {
+    throw new Error('ERR_FORBIDDEN: คำสั่ง ' + action + ' สงวนสิทธิ์เฉพาะฝ่ายวิชาการ (Team B) / ผู้บริหาร / Admin เท่านั้น');
+  }
+  return true;
+}
+
 function handleGetTeamAccounts() {
   const ss = getSpreadsheet();
-  ensureRequiredSheets(ss);
   const accSheet = ss.getSheetByName('Team_Accounts');
-  const rows = accSheet ? accSheet.getDataRange().getValues() : [];
+  if (!accSheet) { ensureRequiredSheets(ss); }
+  const sheet = ss.getSheetByName('Team_Accounts');
+  const rows = sheet ? sheet.getDataRange().getValues() : [];
   const accounts = [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -190,7 +494,8 @@ function handleGetTeamAccounts() {
       accounts.push({
         userId: String(r[0]),
         username: String(r[1]),
-        password: String(r[2]),
+        hasPassword: Boolean(r[2]),
+        isHashed: String(r[2] || '').indexOf('sha256$') === 0,
         fullName: String(r[3]),
         teamRole: String(r[4]),
         assignedZone: String(r[5] || 'ALL'),
@@ -199,6 +504,50 @@ function handleGetTeamAccounts() {
     }
   }
   return accounts;
+}
+
+function handleVerifyUserLogin(payload) {
+  const username = String((payload && payload.username) || '').trim().toLowerCase();
+  const password = String((payload && payload.password) || '').trim();
+  if (!username || !password) throw new Error('กรุณาระบุชื่อผู้ใช้และรหัสผ่าน');
+  checkLoginLockout_(username);
+  const ss = getSpreadsheet();
+  let accSheet = ss.getSheetByName('Team_Accounts');
+  if (!accSheet) {
+    ensureRequiredSheets(ss);
+    accSheet = ss.getSheetByName('Team_Accounts');
+  }
+  const rows = accSheet ? accSheet.getDataRange().getValues() : [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const rowUser = String(r[1] || '').trim().toLowerCase();
+    const rowPass = String(r[2] || '').trim();
+    const rowStatus = String(r[6] || 'ACTIVE').trim().toUpperCase();
+    if (rowUser === username && rowStatus !== 'INACTIVE') {
+      const verified = verifyPasswordHash_(rowPass, password);
+      if (verified.valid) {
+        clearLoginFailures_(username);
+        if (verified.needsUpgrade) {
+          try { accSheet.getRange(i + 1, 3).setValue(createHashedPassword_(password)); } catch (upErr) { Logger.log('[HashUpgradeSkip] ' + upErr); }
+        }
+        const userObj = {
+          userId: String(r[0] || ''),
+          username: String(r[1] || ''),
+          fullName: String(r[3] || r[1] || ''),
+          teamRole: String(r[4] || 'TEAM_A_MEMBER'),
+          assignedZone: String(r[5] || 'ALL'),
+          status: rowStatus
+        };
+        const sessionToken = createSessionToken_(userObj);
+        return { authenticated: true, sessionToken: sessionToken, user: userObj };
+      }
+      const attempts = recordLoginFailure_(username);
+      const remain = Math.max(0, LOCKOUT_MAX_ATTEMPTS - attempts);
+      throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (เหลือโอกาสอีก ' + remain + ' ครั้ง)');
+    }
+  }
+  recordLoginFailure_(username);
+  throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
 }
 
 function handleSaveTeamAccount(payload) {
@@ -219,22 +568,23 @@ function handleSaveTeamAccount(payload) {
   }
 
   if (existingRow > -1) {
-    if (password) accSheet.getRange(existingRow, 3).setValue(password);
-    if (fullName) accSheet.getRange(existingRow, 4).setValue(fullName);
-    if (teamRole) accSheet.getRange(existingRow, 5).setValue(teamRole);
-    if (assignedZone) accSheet.getRange(existingRow, 6).setValue(assignedZone);
-    if (status) accSheet.getRange(existingRow, 7).setValue(status);
+    if (password) accSheet.getRange(existingRow, 3).setValue(createHashedPassword_(password));
+    if (fullName) accSheet.getRange(existingRow, 4).setValue(sanitizeSheetCell_(fullName));
+    if (teamRole) accSheet.getRange(existingRow, 5).setValue(sanitizeSheetCell_(teamRole));
+    if (assignedZone) accSheet.getRange(existingRow, 6).setValue(sanitizeSheetCell_(assignedZone));
+    if (status) accSheet.getRange(existingRow, 7).setValue(sanitizeSheetCell_(status));
     return { success: true, message: 'อัปเดตบัญชีผู้ใช้ ' + username + ' เรียบร้อยแล้ว' };
   } else {
+    if (!password) throw new Error('กรุณากำหนดรหัสผ่านสำหรับบัญชีใหม่');
     const newId = 'USR-' + Math.floor(100 + Math.random() * 900);
     accSheet.appendRow([
       newId,
-      username,
-      password || '1234',
-      fullName || username,
-      teamRole || 'TEAM_A_MEMBER',
-      assignedZone || 'ALL',
-      status || 'ACTIVE',
+      sanitizeSheetCell_(username),
+      createHashedPassword_(password),
+      sanitizeSheetCell_(fullName || username),
+      sanitizeSheetCell_(teamRole || 'TEAM_A_MEMBER'),
+      sanitizeSheetCell_(assignedZone || 'ALL'),
+      sanitizeSheetCell_(status || 'ACTIVE'),
       new Date().toISOString(),
       ''
     ]);
@@ -359,11 +709,11 @@ function handleUpdateRegistration(payload) {
   for (let r = 1; r < data.length; r++) {
     if (String(data[r][0]).trim() === String(regId).trim()) {
       const rowIdx = r + 1;
-      if (nameTh !== undefined) sheet.getRange(rowIdx, 4).setValue(nameTh);
-      if (nameEn !== undefined) sheet.getRange(rowIdx, 5).setValue(nameEn);
-      if (school !== undefined) sheet.getRange(rowIdx, 6).setValue(school);
-      if (email !== undefined) sheet.getRange(rowIdx, 7).setValue(email);
-      if (phone !== undefined) sheet.getRange(rowIdx, 8).setValue(phone);
+      if (nameTh !== undefined) sheet.getRange(rowIdx, 4).setValue(sanitizeSheetCell_(nameTh));
+      if (nameEn !== undefined) sheet.getRange(rowIdx, 5).setValue(sanitizeSheetCell_(nameEn));
+      if (school !== undefined) sheet.getRange(rowIdx, 6).setValue(sanitizeSheetCell_(school));
+      if (email !== undefined) sheet.getRange(rowIdx, 7).setValue(sanitizeSheetCell_(email));
+      if (phone !== undefined) sheet.getRange(rowIdx, 8).setValue(sanitizeSheetCell_(phone));
 
       handleLogAuditTrail({
         eventId: String(data[r][1] || ''),
@@ -393,7 +743,20 @@ function doPost(e) {
 
   const action = request.action;
   const payload = request.payload || {};
+  const sessionToken = request.sessionToken || (payload && payload.sessionToken) || '';
+  const session = getSessionFromToken_(sessionToken);
   let result = {};
+
+  if (isSystemLocked_() && action !== 'PING' && action !== 'ADMIN_LOGIN' && action !== 'ADMIN_TOGGLE_LOCKDOWN' && action !== 'LOGOUT_SESSION') {
+    return createJsonResponse({ status: 'ERROR', code: 'ERR_SYSTEM_LOCKDOWN', message: 'ERR_SYSTEM_LOCKDOWN: ระบบอยู่ระหว่างการปิดปรับปรุงฉุกเฉินโดยผู้ดูแลระบบ', version: SYSTEM_VERSION });
+  }
+
+  try {
+    authorizeAction_(action, session);
+  } catch (authErr) {
+    logSecurityEvent_('UNAUTHORIZED_ACCESS', session ? session.username : 'anon', action, 'DENIED', authErr.message || String(authErr));
+    return createJsonResponse({ status: 'ERROR', message: authErr.message || String(authErr), version: SYSTEM_VERSION });
+  }
 
   // แยกคำสั่งอ่านข้อมูล (Read-Only Actions): ทำงานพร้อมกันได้ทันที ไม่ต้องแย่งคิว ScriptLock
   const isReadOnly = (
@@ -410,8 +773,21 @@ function doPost(e) {
     action === 'LIST_EVENT_BACKUP' ||
     action === 'GET_CARD_ORDER' ||
     action === 'GET_SIGNATURES_VAULT' ||
-    action === 'GET_ECERT_RESEND_PREVIEW'
+    action === 'GET_ECERT_RESEND_PREVIEW' ||
+    action === 'GET_TEAM_ACCOUNTS' ||
+    action === 'GET_TEAM_MEMBERS' ||
+    action === 'VERIFY_USER_LOGIN' ||
+    action === 'ADMIN_LOGIN' ||
+    action === 'LOGOUT_SESSION'
   );
+
+  if (!isReadOnly) {
+    const rlActor = (session && session.username) || (payload && payload.eventId) || 'public';
+    if (!checkRateLimit_(rlActor + '_' + action, WRITE_RATE_LIMIT_MAX, 60)) {
+      logSecurityEvent_('RATE_LIMIT_HIT', rlActor, action, 'THROTTLED', 'Exceeded ' + WRITE_RATE_LIMIT_MAX + ' writes/min');
+      return createJsonResponse({ status: 'ERROR', code: 'ERR_RATE_LIMIT', message: 'ERR_RATE_LIMIT: ส่งคำขอถี่เกินไป กรุณารอสักครู่แล้วลองใหม่', version: SYSTEM_VERSION });
+    }
+  }
 
   let lock = null;
   if (!isReadOnly) {
@@ -517,7 +893,7 @@ function doPost(e) {
         result = handleResendEventECertificates(payload);
         break;
       case 'GET_EVENT_REGISTRATIONS':
-        result = handleGetEventRegistrations(payload);
+        result = handleGetEventRegistrations(payload, session);
         break;
       case 'CONSOLIDATE_5111':
         result = consolidateOnsite5111(ss);
@@ -525,6 +901,18 @@ function doPost(e) {
       case 'CONFIRM_RSVP':
       case 'CHECKIN_PARTICIPANT':
         result = handleCheckinParticipant(payload);
+        break;
+      case 'VERIFY_USER_LOGIN':
+        result = handleVerifyUserLogin(payload);
+        break;
+      case 'LOGOUT_SESSION':
+        result = revokeSessionToken_(sessionToken);
+        break;
+      case 'ADMIN_RESET_LOCKOUT':
+        result = resetAuthLockout(payload && payload.username);
+        break;
+      case 'ADMIN_TOGGLE_LOCKDOWN':
+        result = (payload && payload.lock === true) ? activateEmergencyLockdown(payload.reason) : deactivateEmergencyLockdown();
         break;
       case 'GET_TEAM_ACCOUNTS':
         result = handleGetTeamAccounts();
@@ -588,7 +976,7 @@ function doPost(e) {
         result = handleToggleSkipECert(payload);
         break;
       case 'DELETE_EVENT_REQUEST':
-        result = handleDeleteEventRequest(payload);
+        result = handleDeleteEventRequest(payload, session);
         break;
       case 'GET_SIGNATURES_VAULT':
         result = handleGetSignaturesVault(payload);
@@ -625,13 +1013,19 @@ function doPost(e) {
     }
 
     let syncMeta = null;
-    if (!isReadOnly && action !== 'ADMIN_LOGIN') {
+    if (!isReadOnly && action !== 'ADMIN_LOGIN' && action !== 'VERIFY_USER_LOGIN') {
+      invalidateInitialDataCache_();
       syncMeta = bumpSyncRevision_(action, payload, result);
     } else if (action === 'PING' || action === 'GET_INITIAL_DATA') {
       syncMeta = getSyncState_();
     }
 
-    const respObj = { status: 'SUCCESS', data: result, version: SYSTEM_VERSION };
+    const respObj = {
+      status: 'SUCCESS',
+      data: result,
+      version: SYSTEM_VERSION,
+      meta: { appVersion: SYSTEM_VERSION, releaseDate: SYSTEM_RELEASE_DATE, entityId: ENTITY_ID }
+    };
     if (syncMeta) {
       respObj.syncRev = syncMeta.syncRev;
       respObj.lastChange = syncMeta.lastChange;
@@ -667,13 +1061,70 @@ function handlePing() {
   };
 }
 
-// ------------------- INITIAL DATA FETCH -------------------
+// ------------------- INITIAL DATA FETCH (WITH 60s CHUNKED CACHE) -------------------
+
+const INITIAL_DATA_CACHE_PREFIX = 'twp_init_v1_';
+const INITIAL_DATA_CACHE_TTL = 60; // seconds; auto-invalidated on any write
+
+function getCachedInitialData_() {
+  try {
+    const cache = CacheService.getScriptCache();
+    const metaRaw = cache.get(INITIAL_DATA_CACHE_PREFIX + 'meta');
+    if (!metaRaw) return null;
+    const meta = JSON.parse(metaRaw);
+    if (!meta || !meta.chunks || meta.ver !== SYSTEM_VERSION) return null;
+    const keys = [];
+    for (let i = 0; i < meta.chunks; i++) keys.push(INITIAL_DATA_CACHE_PREFIX + 'c_' + i);
+    const map = cache.getAll(keys);
+    let joined = '';
+    for (let i = 0; i < meta.chunks; i++) {
+      const part = map[INITIAL_DATA_CACHE_PREFIX + 'c_' + i];
+      if (part == null) return null;
+      joined += part;
+    }
+    return JSON.parse(joined);
+  } catch (err) {
+    Logger.log('[CacheReadSkip] ' + err);
+    return null;
+  }
+}
+
+function setCachedInitialData_(obj) {
+  try {
+    const str = JSON.stringify(obj);
+    const CHUNK_SIZE = 90000;
+    const chunks = Math.ceil(str.length / CHUNK_SIZE);
+    if (chunks > 12) return; // safety cap (~1MB)
+    const cache = CacheService.getScriptCache();
+    const putObj = {};
+    for (let i = 0; i < chunks; i++) {
+      putObj[INITIAL_DATA_CACHE_PREFIX + 'c_' + i] = str.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+    }
+    putObj[INITIAL_DATA_CACHE_PREFIX + 'meta'] = JSON.stringify({ chunks: chunks, ver: SYSTEM_VERSION, ts: Date.now() });
+    cache.putAll(putObj, INITIAL_DATA_CACHE_TTL);
+  } catch (err) {
+    Logger.log('[CacheWriteSkip] ' + err);
+  }
+}
+
+function invalidateInitialDataCache_() {
+  try {
+    CacheService.getScriptCache().remove(INITIAL_DATA_CACHE_PREFIX + 'meta');
+  } catch (err) {
+    Logger.log('[CacheInvalidateSkip] ' + err);
+  }
+}
 
 function getInitialData() {
+  const cached = getCachedInitialData_();
+  if (cached) return cached;
+
   const ss = getSpreadsheet();
   
-  // ตรวจสอบและสร้างชีตอัตโนมัติหากยังไม่มี
-  ensureRequiredSheets(ss);
+  // ตรวจสอบและสร้างชีตอัตโนมัติเฉพาะเมื่อยังไม่มีชีตหลัก (ลดหน่วงจาก ~19s เหลือ ~2s)
+  if (!ss.getSheetByName('Event_Requests') || !ss.getSheetByName('PPC_Master')) {
+    ensureRequiredSheets(ss);
+  }
 
   // ดึง PPC Master Data
   const ppcSheet = ss.getSheetByName('PPC_Master');
@@ -729,6 +1180,7 @@ function getInitialData() {
 
   for (let i = 1; i < reqRows.length; i++) {
     const r = reqRows[i];
+    if (String(r[2] || '').trim().toUpperCase() === 'CANCELLED_DELETED') continue;
     const hasData = !!(r[3] || r[4] || r[6] || r[7] || r[8] || r[10] || r[14] || r[15]);
     if (!r[0] && !hasData) continue;
 
@@ -977,7 +1429,13 @@ function getInitialData() {
     }
   }
 
-  return {
+  const fy2569Data = (function() {
+    try { return handleGetFy2569TuData() || { projects: [], ledger: [] }; }
+    catch(e) { Logger.log('[FY2569ReadSkip] ' + e); return { projects: [], ledger: [] }; }
+  })();
+  const syncStateNow = getSyncState_();
+
+  const initialDataResult = {
     masterData: masterData,
     requests: requests.reverse(), // คำขอล่าสุดขึ้นก่อน
     autoOptions: autoOptions,
@@ -1016,7 +1474,7 @@ function getInitialData() {
           accounts.push({
             userId: String(r[0]),
             username: String(r[1]),
-            password: String(r[2]),
+            hasPassword: Boolean(r[2]),
             fullName: String(r[3]),
             teamRole: String(r[4]),
             assignedZone: String(r[5] || 'ALL'),
@@ -1034,28 +1492,18 @@ function getInitialData() {
         return [];
       }
     })(),
-    fy2569Projects: (function() {
-      try {
-        return handleGetFy2569TuData().projects;
-      } catch(e) {
-        return [];
-      }
-    })(),
-    fy2569TuLedger: (function() {
-      try {
-        return handleGetFy2569TuData().ledger;
-      } catch(e) {
-        return [];
-      }
-    })(),
+    fy2569Projects: fy2569Data.projects || [],
+    fy2569TuLedger: fy2569Data.ledger || [],
     rosterFilesByEvent: getActiveRosterFilesMap_(ss),
     globalBranding: getGlobalBranding_(ss),
     cardOrderConfig: getCardOrderConfig_(ss),
-    syncRev: getSyncState_().syncRev,
-    lastChange: getSyncState_().lastChange,
-    recentChanges: getSyncState_().recentChanges,
+    syncRev: syncStateNow.syncRev,
+    lastChange: syncStateNow.lastChange,
+    recentChanges: syncStateNow.recentChanges,
     activeDevices: getActiveDevicesFromCache_()
   };
+  setCachedInitialData_(initialDataResult);
+  return initialDataResult;
 }
 
 // ------------------- TEAM A: CREATE / EDIT REQUEST -------------------
@@ -1093,18 +1541,18 @@ function createRequestTeamA(payload) {
         throw new Error('คำขอนี้อยู่ระหว่างการพิจารณาอนุมัติของผู้บริหาร ไม่สามารถแก้ไขได้โดยตรง');
       }
 
-      const operator = payload.operatorName || payload.saleName || 'ทีม A (Sales)';
-      sheet.getRange(targetRowIndex, 4).setValue(payload.activityType || '');
-      sheet.getRange(targetRowIndex, 5).setValue(payload.courseTopic || '');
-      sheet.getRange(targetRowIndex, 6).setValue(payload.customTopic || '');
-      sheet.getRange(targetRowIndex, 7).setValue(payload.eventDate || '');
-      sheet.getRange(targetRowIndex, 8).setValue(payload.province || '');
-      sheet.getRange(targetRowIndex, 9).setValue(payload.saleName || '');
-      sheet.getRange(targetRowIndex, 10).setValue(payload.schoolId || '');
-      sheet.getRange(targetRowIndex, 11).setValue(payload.schoolName || '');
-      sheet.getRange(targetRowIndex, 12).setValue(payload.speakerType || '');
-      sheet.getRange(targetRowIndex, 13).setValue(payload.venueType || '');
-      sheet.getRange(targetRowIndex, 14).setValue(payload.objective || '');
+      const operator = sanitizeSheetCell_(payload.operatorName || payload.saleName || 'ทีม A (Sales)');
+      sheet.getRange(targetRowIndex, 4).setValue(sanitizeSheetCell_(payload.activityType || ''));
+      sheet.getRange(targetRowIndex, 5).setValue(sanitizeSheetCell_(payload.courseTopic || ''));
+      sheet.getRange(targetRowIndex, 6).setValue(sanitizeSheetCell_(payload.customTopic || ''));
+      sheet.getRange(targetRowIndex, 7).setValue(sanitizeSheetCell_(payload.eventDate || ''));
+      sheet.getRange(targetRowIndex, 8).setValue(sanitizeSheetCell_(payload.province || ''));
+      sheet.getRange(targetRowIndex, 9).setValue(sanitizeSheetCell_(payload.saleName || ''));
+      sheet.getRange(targetRowIndex, 10).setValue(sanitizeSheetCell_(payload.schoolId || ''));
+      sheet.getRange(targetRowIndex, 11).setValue(sanitizeSheetCell_(payload.schoolName || ''));
+      sheet.getRange(targetRowIndex, 12).setValue(sanitizeSheetCell_(payload.speakerType || ''));
+      sheet.getRange(targetRowIndex, 13).setValue(sanitizeSheetCell_(payload.venueType || ''));
+      sheet.getRange(targetRowIndex, 14).setValue(sanitizeSheetCell_(payload.objective || ''));
       sheet.getRange(targetRowIndex, 15).setValue(Number(payload.targetSales) || 0);
       sheet.getRange(targetRowIndex, 16).setValue(Number(payload.estBudget) || 0);
       sheet.getRange(targetRowIndex, 23).setValue(operator); // Last_Modified_By
@@ -1160,17 +1608,17 @@ function createRequestTeamA(payload) {
     eventId,
     now,
     'WAITING_B',
-    payload.activityType || '',
-    payload.courseTopic || '',
-    payload.customTopic || '',
-    payload.eventDate || '',
-    payload.province || '',
-    payload.saleName || '',
-    payload.schoolId || '',
-    payload.schoolName || '',
-    payload.speakerType || '',
-    payload.venueType || '',
-    payload.objective || '',
+    sanitizeSheetCell_(payload.activityType || ''),
+    sanitizeSheetCell_(payload.courseTopic || ''),
+    sanitizeSheetCell_(payload.customTopic || ''),
+    sanitizeSheetCell_(payload.eventDate || ''),
+    sanitizeSheetCell_(payload.province || ''),
+    sanitizeSheetCell_(payload.saleName || ''),
+    sanitizeSheetCell_(payload.schoolId || ''),
+    sanitizeSheetCell_(payload.schoolName || ''),
+    sanitizeSheetCell_(payload.speakerType || ''),
+    sanitizeSheetCell_(payload.venueType || ''),
+    sanitizeSheetCell_(payload.objective || ''),
     Number(payload.targetSales) || 0,
     Number(payload.estBudget) || 0,
     '', // TeamB_Speaker
@@ -1587,6 +2035,7 @@ function handleUploadBrandImage(payload) {
     throw new Error('รูปแบบข้อมูลรูปภาพไม่รองรับ (รองรับเฉพาะ PNG / JPEG / WebP)');
   }
   const mimeType = m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase();
+  validateUploadPayload_(mimeType, p.fileName || (scope + '_' + slot + '.png'), Math.ceil(m[2].length * 0.75));
   const base64Body = m[2];
   // Enforce client-side compression limit (~600 KB binary max = ~820 KB base64)
   if (base64Body.length > 850000) {
@@ -2150,8 +2599,16 @@ function verifyAdmin(password) {
 }
 
 function handleAdminLogin(payload) {
-  verifyAdmin(payload.password);
-  return { authorized: true, message: 'เข้าสู่ระบบ Admin สำเร็จ' };
+  checkLoginLockout_('admin');
+  try {
+    verifyAdmin(payload && payload.password);
+  } catch (err) {
+    recordLoginFailure_('admin');
+    throw err;
+  }
+  clearLoginFailures_('admin');
+  const token = createSessionToken_({ userId: 'USR-001', username: 'admin', fullName: 'ผู้ดูแลระบบส่วนกลาง (Admin)', teamRole: 'ADMIN', assignedZone: 'ALL' });
+  return { authorized: true, sessionToken: token, message: 'เข้าสู่ระบบ Admin สำเร็จ' };
 }
 
 function handleAdminInitSheets(payload) {
@@ -3110,8 +3567,9 @@ function handleResendEventECertificates(payload) {
 // ONSITE REGISTRATION & HYBRID ATTENDANCE CHECK-IN ENGINE (v1.19.1)
 // ============================================================================
 
-function handleGetEventRegistrations(payload) {
+function handleGetEventRegistrations(payload, session) {
   const eventId = payload ? String(payload.eventId || '').trim().toUpperCase() : '';
+  const isStaff = Boolean(session && session.teamRole);
   const ss = getSpreadsheet();
   ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Onsite_Registrations');
@@ -3147,8 +3605,8 @@ function handleGetEventRegistrations(payload) {
         nameTh: String(r[3] || ''),
         nameEn: String(r[4] || ''),
         schoolName: String(r[5] || ''),
-        email: String(r[6] || ''),
-        phone: String(r[7] || ''),
+        email: isStaff ? String(r[6] || '') : maskEmailForPublic_(r[6]),
+        phone: isStaff ? String(r[7] || '') : maskPhoneForPublic_(r[7]),
         checkinStatus: String(r[8] || 'PENDING'),
         checkinTime: String(r[9] || ''),
         regType: isWalkIn ? 'WALKIN' : String(r[10] || 'PRE_REGISTERED'),
@@ -3775,20 +4233,36 @@ function handleToggleSkipECert(payload) {
   throw new Error('ไม่พบรหัสคำขอ: ' + eventId);
 }
 
-function handleDeleteEventRequest(payload) {
+function handleDeleteEventRequest(payload, session) {
   const eventId = payload ? payload.eventId : '';
-  if (!eventId) throw new Error('กรุณาระบุ eventId ที่ต้องการลบ');
+  if (!eventId) throw new Error('กรุณาระบุ eventId ที่ต้องการยกเลิก');
 
   const ss = getSpreadsheet();
-  ensureRequiredSheets(ss);
   const sheet = ss.getSheetByName('Event_Requests');
   if (!sheet) return { success: true };
 
+  const actor = (session && session.fullName) || (payload && payload.operatorName) || 'Staff';
+  const role = String((session && session.teamRole) || '').toUpperCase();
   const rows = sheet.getDataRange().getValues();
   for (let i = 1; i < rows.length; i++) {
     if (String(rows[i][0]).trim() === String(eventId).trim()) {
-      sheet.deleteRow(i + 1);
-      return { success: true, deletedEventId: eventId };
+      const curStatus = String(rows[i][2] || '').trim().toUpperCase();
+      if (role !== 'ADMIN' && role !== 'EXEC' && curStatus !== 'WAITING_B' && curStatus !== 'REJECTED' && curStatus !== 'UNLOCKED_FOR_EDIT') {
+        throw new Error('ERR_FORBIDDEN: ไม่สามารถยกเลิกโครงการที่เข้าสู่ขั้นตอนอนุมัติแล้ว (' + curStatus + ') กรุณาติดต่อ Admin');
+      }
+      // DATA-SOFT-DELETE: never physically deleteRow() business records — preserve full audit trail
+      const rowIdx = i + 1;
+      sheet.getRange(rowIdx, 3).setValue('CANCELLED_DELETED');
+      sheet.getRange(rowIdx, 23).setValue(sanitizeSheetCell_(actor + ' [SOFT_DELETED]'));
+      try {
+        handleLogAuditTrail({
+          eventId: eventId,
+          operatorName: actor,
+          actionType: 'SOFT_DELETE_EVENT_REQUEST',
+          details: 'ยกเลิกคำขอแบบ Soft-Delete (เก็บประวัติในชีตครบถ้วน, สถานะเดิม: ' + curStatus + ')'
+        });
+      } catch (logErr) { Logger.log('[SoftDeleteLogSkip] ' + logErr); }
+      return { success: true, softDeleted: true, deletedEventId: eventId };
     }
   }
 
@@ -3874,6 +4348,7 @@ function uploadSignatureToDrive_(sigData, prefix, labelName) {
 
   const mimeType = m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase();
   const base64Body = m[2];
+  validateUploadPayload_(mimeType, (labelName || prefix || 'signature') + '.png', Math.ceil(base64Body.length * 0.75));
   const ext = mimeType === 'image/png' ? 'png' : (mimeType === 'image/webp' ? 'webp' : 'jpg');
 
   const folderName = 'TWP_Signatures_Vault';
@@ -3896,7 +4371,7 @@ function uploadSignatureToDrive_(sigData, prefix, labelName) {
 }
 
 /**
- * Save Speaker and Executive Digital Signatures permanently in Event_Requests (v1.22.88)
+ * Save Speaker and Executive Digital Signatures permanently in Event_Requests (v1.22.91)
  * Supports BOTH full Signature Studio payload ({ speakerSignature, speakerName, speakerRole,
  * approverSignature, approvedBy, approverRole, speakers }) AND single-signatory payload
  * ({ signatoryType, signatureData, signatoryName, signatoryRole, speakerIndex }).
@@ -5538,7 +6013,7 @@ function getActiveRosterFilesMap_(ss) {
 }
 
 // ============================================================================
-// PPC A4 REPORT PDF & WORD DUAL-DESTINATION EXPORT ENGINE (v1.22.88)
+// PPC A4 REPORT PDF & WORD DUAL-DESTINATION EXPORT ENGINE (v1.22.91)
 // Zero-Destruction: Only creates folders/files under TWP_Exported_Documents > YYYY > MM
 // ============================================================================
 

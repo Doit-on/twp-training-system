@@ -1,5 +1,5 @@
 /**
- * TWP Sales Request Portal Engine (v1.22.88)
+ * TWP Sales Request Portal Engine (v1.22.91)
  * Strict Module-First & Zero-Blast-Radius Isolation (<= 500 lines):
  *  - Dedicated Team A portal authenticating against Cloud Team_Accounts (Option A)
  *  - Zero destructive operations (no DELETE), strict owner-only edit on WAITING_B / REJECTED
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.88';
+  const VERSION = '1.22.91';
   const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby-D2AvgHXO_y4tVxg8wgkDP9ARBnRpiVp47-vnF7AiA1TA4AqwKGbelJTyI68tKfmx6g/exec';
   const SESSION_KEY = 'twp_sales_portal_session_v1';
   const isAllowedRole = role => role.indexOf('TEAM_A') === 0 || role === 'SALE' || role === 'SALES' || role === 'ADMIN';
@@ -62,13 +62,21 @@
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
     try {
+      const activeToken = global.TWPSecurityGuard ? global.TWPSecurityGuard.getSessionToken() : '';
       const resp = await fetch(GAS_ENDPOINT, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(Object.assign({ action }, payload || {})), signal: ctrl ? ctrl.signal : undefined
+        body: JSON.stringify(Object.assign({ action, sessionToken: activeToken }, payload || {})), signal: ctrl ? ctrl.signal : undefined
       });
       if (!resp.ok) throw new Error('ERR_HTTP_' + resp.status);
       const json = await resp.json();
-      if (json && (json.status === 'ERROR' || json.error)) throw new Error(json.message || json.error || 'ERR_GAS_REJECTED');
+      if (json && (json.status === 'ERROR' || json.error)) {
+        const msg = json.message || json.error || 'ERR_GAS_REJECTED';
+        if (msg.indexOf('ERR_AUTH_REQUIRED') !== -1 && state.user) {
+          confirmLogout();
+          throw new Error('เซสชันหมดอายุ (ครบ 6 ชม.) กรุณาเข้าสู่ระบบใหม่อีกครั้ง (ฉบับร่างยังถูกเก็บไว้ปลอดภัย)');
+        }
+        throw new Error(msg);
+      }
       return json;
     } catch (err) {
       if (err && err.name === 'AbortError') throw new Error('ERR_TIMEOUT: การเชื่อมต่อ Cloud เกิน 30 วินาที กรุณาลองใหม่อีกครั้ง');
@@ -93,14 +101,17 @@
 
   async function checkLatestVersion() {
     try {
-      const r = await fetch('VERSION?ts=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) return;
-      const latest = (await r.text()).trim().replace(/^v/i, '');
-      if (latest && latest !== VERSION) {
-        if ($('latestVersionSpan')) $('latestVersionSpan').innerText = 'v' + latest;
+      const r = await fetch('version.json?ts=' + Date.now(), { cache: 'no-store' });
+      const data = r.ok ? await r.json() : null;
+      const latest = data && data.appVersion ? String(data.appVersion).trim().replace(/^v/i, '') : '';
+      const isNewer = global.TWPSecurityGuard && typeof global.TWPSecurityGuard.isRemoteVersionNewer === 'function'
+        ? global.TWPSecurityGuard.isRemoteVersionNewer(latest, VERSION)
+        : false;
+      if (latest && isNewer) {
+        if ($('latestVersionSpan')) $('latestVersionSpan').innerText = 'v' + latest + (data.releaseDate ? ' (' + data.releaseDate + ')' : '');
         if ($('versionUpdateBar')) $('versionUpdateBar').classList.remove('hidden');
       }
-    } catch (_e) {}
+    } catch (err) { console.warn('[SalesPortal] version check skipped:', err && err.message); }
   }
 
   // ------------------- MASTER DATA & 2026 LEDGER -------------------
@@ -172,15 +183,27 @@
     if (errBox) errBox.classList.add('hidden');
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังตรวจสอบบัญชี...</span>'; }
     try {
-      const res = await postGas('GET_TEAM_ACCOUNTS', {});
-      const list = Array.isArray(res && res.data && res.data.accounts) ? res.data.accounts : (Array.isArray(res && res.accounts) ? res.accounts : (Array.isArray(res && res.data) ? res.data : []));
-      const matched = list.find(a => String(a.username || '').trim().toLowerCase() === username && String(a.password || '').trim() === password);
+      let matched = null;
+      try {
+        const authRes = await postGas('VERIFY_USER_LOGIN', { username, password });
+        if (authRes && authRes.data && authRes.data.sessionToken && global.TWPSecurityGuard) {
+          global.TWPSecurityGuard.setSessionToken(authRes.data.sessionToken);
+        }
+        if (authRes && authRes.data && authRes.data.user) matched = authRes.data.user;
+      } catch (verifyErr) {
+        const msg = String((verifyErr && verifyErr.message) || verifyErr || '');
+        if (msg.indexOf('ไม่พบ Action ที่ระบุ') === -1) throw verifyErr;
+        // Graceful fallback only during transition window before GAS v1.22.91 deploy
+        const res = await postGas('GET_TEAM_ACCOUNTS', {});
+        const list = Array.isArray(res && res.data && res.data.accounts) ? res.data.accounts : (Array.isArray(res && res.accounts) ? res.accounts : (Array.isArray(res && res.data) ? res.data : []));
+        matched = list.find(a => String(a.username || '').trim().toLowerCase() === username && String(a.password || '').trim() === password);
+      }
       if (!matched) throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบกับ Admin');
       const role = String(matched.teamRole || '').trim().toUpperCase();
       if (!isAllowedRole(role)) throw new Error('บัญชีนี้เป็นสิทธิ์ "' + role + '" — พอร์ทัลนี้สงวนสิทธิ์เฉพาะฝ่ายขาย (Team A) และ Admin เท่านั้น');
       const sessionUser = { userId: matched.userId, username: matched.username, fullName: matched.fullName || matched.username, saleDisplayName: cleanDisplayName(matched.fullName || matched.username), teamRole: role, assignedZone: matched.assignedZone || 'ALL' };
       state.user = sessionUser;
-      try { localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser)); } catch (_e) {}
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser)); } catch (err) { console.warn('[SalesPortal] session save skipped:', err && err.message); }
       if (pIn) pIn.value = '';
       await enterWorkspace();
       showToast('ยินดีต้อนรับคุณ ' + sessionUser.saleDisplayName, 'success');
@@ -343,7 +366,8 @@
     state.isDirty = true;
     const pill = $('draftStatusPill');
     if (pill) { pill.className = 'text-[11px] bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full font-bold'; pill.innerText = 'บันทึกฉบับร่างแล้ว (ยังไม่ส่ง)'; }
-    try { localStorage.setItem(draftKey(), JSON.stringify({ data: collectFormData(), pendingEventId: state.pendingEventId, editingEventId: state.editingEventId })); } catch (_e) {}
+    if (global.TWPSyncReminder) global.TWPSyncReminder.setDirtyState(true, 1, () => { const f = $('salesRequestForm'); if (f) f.requestSubmit(); });
+    try { localStorage.setItem(draftKey(), JSON.stringify({ data: collectFormData(), pendingEventId: state.pendingEventId, editingEventId: state.editingEventId })); } catch (err) { console.warn('[SalesPortal] draft save skipped:', err && err.message); }
   }
 
   function restoreDraft() {
@@ -354,7 +378,7 @@
       state.pendingEventId = saved.pendingEventId || '';
       if (saved.editingEventId) { state.editingEventId = saved.editingEventId; $('editModeBanner').classList.remove('hidden'); $('editingEventIdLbl').innerText = saved.editingEventId; }
       $('draftStatusPill').innerText = 'กู้คืนฉบับร่างล่าสุดแล้ว';
-    } catch (_e) {}
+    } catch (err) { console.warn('[SalesPortal] version check skipped:', err && err.message); }
   }
 
   function fillForm(d) {
@@ -391,7 +415,8 @@
     toggleSupportFields(); updateRoi();
     $('draftStatusPill').className = 'text-[11px] bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-medium';
     $('draftStatusPill').innerText = 'พร้อมกรอกข้อมูล';
-    try { localStorage.removeItem(draftKey()); } catch (_e) {}
+    if (global.TWPSyncReminder) global.TWPSyncReminder.setDirtyState(false, 0);
+    try { localStorage.removeItem(draftKey()); } catch (err) { console.warn('[SalesPortal] draft clear skipped:', err && err.message); }
   }
 
   // ------------------- IDEMPOTENT SUBMIT (CREATE_REQUEST_A) -------------------
@@ -413,7 +438,9 @@
       await pullLatestData(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      showToast('บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : 'กรุณาลองกดส่งใหม่อีกครั้ง (รหัสเดิมกันซ้ำแล้ว)'), 'error');
+      const errMsg = err && err.message ? err.message : 'กรุณาลองกดส่งใหม่อีกครั้ง (รหัสเดิมกันซ้ำแล้ว)';
+      showToast('บันทึกไม่สำเร็จ: ' + errMsg, 'error');
+      if (global.TWPSyncReminder) global.TWPSyncReminder.showSyncReminder('ส่งคำขอไม่สำเร็จ (' + errMsg + ') — ฉบับร่างถูกสำรองไว้ในเครื่องชั่วคราว กรุณากดซิงค์ใหม่อีกครั้ง');
     } finally {
       state.isSubmitting = false;
       if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>ส่งคำขอให้ฝ่ายวิชาการ (ทีม B)</span>'; }
@@ -427,8 +454,13 @@
     $('logoutConfirmModal').classList.remove('hidden');
   }
   function confirmLogout() {
-    closeLogoutModal(); state.user = null; state.isDirty = false;
-    try { localStorage.removeItem(SESSION_KEY); } catch (_e) {}
+    closeLogoutModal();
+    if (global.TWPSecurityGuard && global.TWPSecurityGuard.getSessionToken()) {
+      postGas('LOGOUT_SESSION', {}).catch(err => console.warn('[SalesPortal] logout revoke skipped:', err && err.message));
+      global.TWPSecurityGuard.clearSessionToken();
+    }
+    state.user = null; state.isDirty = false;
+    try { localStorage.removeItem(SESSION_KEY); } catch (err) { console.warn('[SalesPortal] session clear skipped:', err && err.message); }
     $('salesWorkspaceSection').classList.add('hidden'); $('btnHeaderLogout').classList.add('hidden'); $('salesLoginSection').classList.remove('hidden');
     showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
   }
@@ -439,7 +471,7 @@
     if (form) form.addEventListener('input', markDirty);
     global.addEventListener('beforeunload', e => { if (state.isDirty) { e.preventDefault(); e.returnValue = ''; } });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkLatestVersion(); });
-    try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); if (s && s.username) { state.user = s; enterWorkspace(); } } catch (_e) {}
+    try { const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); if (s && s.username) { state.user = s; enterWorkspace(); } } catch (err) { console.warn('[SalesPortal] session restore skipped:', err && err.message); }
   }
 
   global.TWPSalesRequestPortal = {

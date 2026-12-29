@@ -20,3 +20,7 @@ desktop.ini
 
 # Google Apps Script Clasp (if used)
 .clasp.json
+
+# Temporary Scratch & Verification Scripts
+scratch/
+FOR_GITHUB_UPLOAD/

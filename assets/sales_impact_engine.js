@@ -1,5 +1,5 @@
 /**
- * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.88)
+ * TWP Sales Impact, Correlation & Churn Intelligence Engine (v1.22.91)
  * Strict Module-First & Strangler Rule (<= 500 lines):
  *  1. Ultra-fast pre-indexed JSON ledger (data/TWP_Sales_Ledger_2026.json, < 50ms) + fast SheetJS array parser
  *  2. Strict customer-code + region (พื้นที่) + school-only (กลุ่ม ลค/ลค = โรงเรียน) grouping (0 false substrings)
@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.88';
+  const VERSION = '1.22.91';
   const IDB_NAME = 'twp_sales_analytics_db', IDB_STORE = 'ledger_cache', IDB_KEY = 'sales_ledger_v2';
   const DEFAULT_LEDGER_JSON_URL = 'data/TWP_Sales_Ledger_2026.json?v=' + VERSION;
   const DEFAULT_LEDGER_URL = 'data/TWP_Sales_Ledger_2026.xlsx';
@@ -241,7 +241,7 @@
   function getLocalAttendees(eventId) {
     const raw = localStorage.getItem('twp_onsite_attendees_' + eventId);
     if (raw) {
-      try { const p = JSON.parse(raw); if (Array.isArray(p) && p.length > 0) return p; } catch (_e) {}
+      try { const p = JSON.parse(raw); if (Array.isArray(p) && p.length > 0) return p; } catch (err) { console.warn('[SalesImpact] local cache parse error:', err && err.message); }
     }
     if (eventId === 'EVT-20261116-5111' && typeof global.TWP_OFFICIAL_ROSTER_5111 !== 'undefined') {
       return JSON.parse(JSON.stringify(global.TWP_OFFICIAL_ROSTER_5111));
@@ -264,7 +264,7 @@
       state.fetchedEventIds.add(eventId);
       if (rows.length > 0) {
         const normalized = rows.map(r => Object.assign({}, r, { school: r.school || r.schoolName || '', schoolName: r.schoolName || r.school || '' }));
-        try { localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(normalized)); } catch (_e) {}
+        try { localStorage.setItem('twp_onsite_attendees_' + eventId, JSON.stringify(normalized)); } catch (err) { console.warn('[SalesImpact] local cache write skipped:', err && err.message); }
         return normalized;
       }
       if (res && res.status === 'SUCCESS' && eventId !== 'EVT-20261116-5111') {
