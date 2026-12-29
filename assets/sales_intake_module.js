@@ -1,5 +1,5 @@
 /**
- * TWP Sales Intake & Shared Calendar Module (v1.22.95)
+ * TWP Sales Intake & Shared Calendar Module (v1.22.96)
  * Isolated Module (<= 450 lines): Unified "พนักงานขายขอจัดอบรม" + 5 Checkbox Types (no duplicate dropdown)
  *  - Hooks TWPSalesIntakeModals for: Date Conflict Popup, Full Report Preview Popup (A4), & Role-Based Action Stepper Card
  *  - TEAM_A_MEMBER: sees ONLY own requests + shared calendar (WAITING_B/WAITING_EXEC/APPROVED/COMPLETED)
@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.95';
+  const MODULE_VERSION = 'v1.22.96';
   const TRAINING_TYPES = ['อบรมใหญ่', 'อบรมย่อย', 'อบรมที่โรงเรียน', 'อบรมนักเรียน', 'อบรมอื่นๆ'];
   const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   const TH_DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
@@ -78,7 +78,7 @@
     if (!uiState.ledgerMap) {
       uiState.ledgerMap = new Map();
       try {
-        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.95');
+        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.96');
         const json = res.ok ? await res.json() : null;
         if (json && Array.isArray(json.records)) {
           json.records.forEach(rec => {
