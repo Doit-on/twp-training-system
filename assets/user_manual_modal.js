@@ -1,5 +1,5 @@
 /**
- * TWP Training System — In-App Thai User Manual Modal & A4 Print Engine (v1.22.91)
+ * TWP Training System — In-App Thai User Manual Modal & A4 Print Engine (v1.22.92)
  * Complies with Master Standard [USER-MANUAL-REQUIRED] (<= 260 lines):
  *  - Accessible Modal (role="dialog", Esc to close, >= 44px touch targets, >= 14px mobile text)
  *  - 7-Part User-Friendly Thai Manual + A4 Print (TH Sarabun New, break-inside: avoid)
@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.91';
+  const VERSION = '1.22.92';
   const RELEASE_DATE = '2026-12-29';
 
   function buildManualBodyHtml() {
@@ -19,7 +19,8 @@
           '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-slate-200">' +
             '<thead><tr class="bg-blue-50 text-[#08539E]"><th class="border border-slate-200 p-2 text-left">บทบาท (Role)</th><th class="border border-slate-200 p-2 text-left">ทางเข้าใช้งาน</th><th class="border border-slate-200 p-2 text-left">สิทธิ์หลักที่ทำได้</th></tr></thead>' +
             '<tbody>' +
-              '<tr><td class="border border-slate-200 p-2 font-bold">พนักงานขาย (Team A)</td><td class="border border-slate-200 p-2">หน้าพอร์ทัลฝ่ายขาย (sales_request.html)</td><td class="border border-slate-200 p-2">สร้างคำขอจัดอบรม ดูยอดซื้อปี 2026 ของโรงเรียน แก้ไขและติดตามสถานะงานของตนเอง</td></tr>' +
+              '<tr><td class="border border-slate-200 p-2 font-bold">พนักงานขาย (Team A)</td><td class="border border-slate-200 p-2">ระบบงานอบรม (index.html) → เมนู พนักงานขายขอจัดอบรม</td><td class="border border-slate-200 p-2">สร้างคำขอจัดอบรม 5 ประเภท + รายละเอียด ดูปฏิทินคิวงานกลางกันวันชนกัน และติดตามเฉพาะคำขอของตนเอง</td></tr>' +
+              '<tr><td class="border border-slate-200 p-2 font-bold">ผจก.ธุรการขาย (Team A Lead)</td><td class="border border-slate-200 p-2">ระบบงานอบรม (index.html)</td><td class="border border-slate-200 p-2">พิจารณาคำขอจากพนักงานขาย (เห็นชอบส่งต่อทีม B / ส่งกลับแก้ไข / ไม่อนุมัติ)</td></tr>' +
               '<tr><td class="border border-slate-200 p-2 font-bold">ฝ่ายวิชาการ (Team B)</td><td class="border border-slate-200 p-2">พอร์ทัลหลัก (index.html)</td><td class="border border-slate-200 p-2">รับงาน ระบุวิทยากร บันทึกค่าใช้จ่ายจริง จัดการลายเซ็น/โลโก้ ส่งออก PDF/Word A4 ส่ง e-Cert ซ้ำ</td></tr>' +
               '<tr><td class="border border-slate-200 p-2 font-bold">ผู้บริหาร (Executive)</td><td class="border border-slate-200 p-2">พอร์ทัลหลัก (index.html)</td><td class="border border-slate-200 p-2">อนุมัติ/ส่งกลับงบประมาณ ดูรายงานประเมินผล วิเคราะห์ยอดขายแท็บ 7 และปลดล็อกแก้ไขหลังอนุมัติ</td></tr>' +
               '<tr><td class="border border-slate-200 p-2 font-bold">ผู้ดูแลระบบ (Admin)</td><td class="border border-slate-200 p-2">พอร์ทัลหลัก (index.html)</td><td class="border border-slate-200 p-2">จัดการบัญชีผู้ใช้ (Team Accounts) ปลดล็อกบัญชีที่ถูกล็อก และดูแลความปลอดภัย/Backup</td></tr>' +
@@ -38,7 +39,7 @@
         '<section class="space-y-2">' +
           '<h4 class="text-base font-bold text-[#08539E] border-b border-blue-100 pb-1">3. ขั้นตอนการใช้งานหลัก (Step-by-Step)</h4>' +
           '<ol class="list-decimal pl-5 space-y-1.5">' +
-            '<li><strong>พนักงานขายแจ้งขอจัดอบรม (Team A):</strong> เข้า <strong>sales_request.html</strong> → เลือกโครงการประจำปีหรือนอกแผน → เลือก <strong>จังหวัด</strong> และ <strong>โรงเรียน</strong> (ระบบจะแสดงยอดซื้อปี 2026 อัตโนมัติ) → กรอกหัวข้อ วันที่ งบที่ขอ เป้ายอดขาย และความต้องการสนับสนุน → กดปุ่ม <strong>[ส่งคำขอให้ฝ่ายวิชาการ (ทีม B)]</strong></li>' +
+            '<li><strong>พนักงานขายแจ้งขอจัดอบรม → ผจก.ธุรการขายพิจารณา:</strong> เข้าหน้าหลัก <strong>ระบบงานอบรม</strong> → ระบบเปิดเมนู <strong>พนักงานขายขอจัดอบรม</strong> อัตโนมัติ → เช็ก <strong>ปฏิทินคิวงานอบรมกลาง</strong> เพื่อกันวันชนกัน → เลือกประเภทอบรม (5 แบบ) และกรอกรายละเอียด → กดส่งให้ <strong>ผจก.ธุรการขาย</strong> พิจารณาส่งต่อเข้ากระบวนการปกติ (ทีม B)</li>' +
             '<li><strong>ฝ่ายวิชาการตรวจสอบ & ผู้บริหารอนุมัติ:</strong> ทีม B กดรับเรื่อง ตรวจสอบวิทยากร/ค่าใช้จ่าย → ส่งต่อผู้บริหารกด <strong>[อนุมัติ]</strong></li>' +
             '<li><strong>ลงทะเบียน & เช็กชื่อหน้างาน:</strong> แชร์ QR หน้าลงทะเบียน (<strong>register.html</strong>) ให้ครูเช็กชื่อหน้างานจริง (ระบบใช้ยอดเช็กชื่อจริงเป็นฐานมาตรฐานเดียวทั้งรายงานประเมินและวิเคราะห์ยอดขาย)</li>' +
             '<li><strong>ประเมิน 10 ข้อ & รับวุฒิบัตร e-Certificate:</strong> ครูสแกน QR หน้าประเมิน (<strong>survey.html</strong>) กรอกคะแนน 10 ข้อและรับวุฒิบัตรพร้อมลายเซ็นจริงทางอีเมลทันที</li>' +

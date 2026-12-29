@@ -1,5 +1,5 @@
 # TWP Training System — Project Status & Handover (SSOT)
-> **Entity:** `ENT-TWP` (บริษัท พีดูเอ็ด จำกัด / สำนักพิมพ์ไทยวัฒนาพานิช) | **Version:** **`v1.22.91 (2026-12-29)`** | **Master Standard:** `v2.2.8`
+> **Entity:** `ENT-TWP` (บริษัท พีดูเอ็ด จำกัด / สำนักพิมพ์ไทยวัฒนาพานิช) | **Version:** **`v1.22.92 (2026-12-29)`** | **Master Standard:** `v2.2.8`
 
 ---
 
@@ -16,9 +16,9 @@
 ---
 
 ## 🧯 2-Minute Rollback Playbook (`[ROLLBACK-PLAYBOOK]`)
-* **Prior Known-Good Live GAS Version:** `v1.22.82` (`syncRev: 184`, 8 โครงการจริงสมบูรณ์ 100%)
-* **Prior Known-Good Live Frontend Version:** `v1.22.88` (GitHub Pages)
-* **Target New Bundled Release:** **`v1.22.91 (2026-12-29)`** (รวม `v1.22.89` + `v1.22.90` + `v1.22.91` — Deploy ครั้งเดียวจบ!)
+* **Prior Known-Good Live GAS Version:** `v1.22.91` (`deee4db`, verified ONLINE `HTTP 200`)
+* **Prior Known-Good Live Frontend Version:** `v1.22.91` (GitHub Tag `v1.22.91` @ `deee4db`)
+* **Target New Bundled Release:** **`v1.22.92 (2026-12-29)`** (Unified Entrance + Sales Intake + Team A Lead Gate + Shared Calendar)
 * **ขั้นตอนย้อนกลับภายใน 2 นาที (หากพบปัญหาหลัง Deploy):**
   1. **GAS:** เปิด Apps Script Editor → `Deploy > Manage deployments > Edit (ดินสอ)` → เลือก Version ก่อนหน้า (`v1.22.82`) → กด `Deploy`
   2. **Frontend:** `git revert` หรืออัปโหลดไฟล์ชุดก่อนหน้ากลับ GitHub Pages
@@ -27,6 +27,10 @@
 ---
 
 ## ✅ [DONE] สถานะงานที่เสร็จสมบูรณ์ล่าสุด
+* **`v1.22.92 (2026-12-29)` — Phase 1: Unified Entrance + Sales Intake + ผจก.ธุรการขาย Gate + Shared Calendar:**
+  * **Unified Landing Gate (`index.html`):** เปลี่ยนหน้าเข้าสู่ระบบเป็นประตูกลางเดียว **"เข้าสู่ระบบงานอบรม"** กรอก Username/Password ตรงๆ (ตัดการ์ด 1-Click เก่าออก และไม่ขึ้นหน้าแยก "เข้าสู่ระบบฝ่ายขาย")
+  * **Role-Based Workspace (`assets/sales_intake_module.js`, `<= 450` lines):** พนักงานขาย (`TEAM_A_MEMBER`) ล็อกอินเข้าเมนู **"พนักงานขายขอจัดอบรม"** ทันที เห็นเฉพาะคำขอตนเอง + **ปฏิทินคิวงานอบรมกลาง** (Read-Only, Server-Side Privacy Scoped แสดงเฉพาะวันที่/จังหวัด/ประเภท/สถานะของงานที่ลงคิวแล้วเพื่อกันวันชนกัน ไม่เห็นงบของคนอื่น)
+  * **5 Training Types + Detail Brief + Team A Lead Screening (`backend_code.gs`):** รองรับ Dropdown + ช่องติ๊ก 5 แบบ (`อบรมใหญ่`, `อบรมย่อย`, `อบรมที่โรงเรียน`, `อบรมนักเรียน`, `อบรมอื่นๆ`) + คำอธิบายรายละเอียด ส่งเข้าสถานะ **`WAITING_A_LEAD`** ให้ **ผจก.ธุรการขาย (`TEAM_A_LEAD`)** พิจารณาผ่าน `REVIEW_SALES_INTAKE` (`APPROVE_TO_B` → เข้าคิว `WAITING_B` ปกติ / `RETURN_TO_SALE` / `REJECT`)
 * **`v1.22.91 (2026-12-29)` — Master Standard v2.2.8 Full Compliance Pack (14/14 ผ่าน 100%):**
   * **3-Step Cyber Security Shield (`backend_code.gs`):** เพิ่ม `validateUploadPayload_()` (MIME/Extension Allowlist บล็อก `.html/.svg/.js/.exe` + จำกัดขนาด 5 MB), Write Rate Limiting (`30 req/min`), Append-Only `Security_Audit_Log` + Admin Email Alert (`ADMIN_ALERT_EMAIL`), `SYSTEM_LOCKDOWN` Kill-Switch (`activateEmergencyLockdown` / `deactivateEmergencyLockdown` + หมุน `SESSION_SECRET`), `nightlyBackupSheets()` (3-2-1 Backup), และ `nightlySecurityWatchdog()` (ตรวจสิทธิ์ `PRIVATE` + Row-Drop Anomaly)
   * **In-App User Manual + `USER_MANUAL.md` (`[USER-MANUAL-REQUIRED]`):** สร้างโมดูล `assets/user_manual_modal.js` (`125 บรรทัด`) เปิดได้จากปุ่ม `❓ คู่มือการใช้งาน` บนทั้ง `index.html` และ `sales_request.html` พร้อมปุ่มพิมพ์ A4 และไฟล์ `USER_MANUAL.md` 7 หมวดครบชุด

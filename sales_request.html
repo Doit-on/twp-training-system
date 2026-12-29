@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://doit-on.github.io; object-src 'none'; base-uri 'self';">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>พอร์ทัลขอจัดอบรมสำหรับฝ่ายขาย (Team A) v1.22.91 | บริษัท พีดูเอ็ด จำกัด</title>
+  <title>ระบบงานอบรม v1.22.92 | บริษัท พีดูเอ็ด จำกัด</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +29,9 @@
       .no-print { display: none !important; }
     }
   </style>
-  <script src="assets/security_pdpa_guard.js?v=1.22.91" defer></script>
-  <script src="assets/user_manual_modal.js?v=1.22.91" defer></script>
-  <script src="assets/sales_request_portal.js?v=1.22.91" defer></script>
+  <script src="assets/security_pdpa_guard.js?v=1.22.92" defer></script>
+  <script src="assets/user_manual_modal.js?v=1.22.92" defer></script>
+  <script src="assets/sales_request_portal.js?v=1.22.92" defer></script>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
@@ -41,8 +41,8 @@
       <div class="flex items-center gap-3 min-w-0">
         <img src="assets/logo.png?v=twpnex2" alt="TWP nex Logo" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain shadow-xs shrink-0">
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">พอร์ทัลแจ้งขอจัดอบรม — ฝ่ายขาย (Team A)</h1>
-          <p class="text-[11px] text-blue-200 truncate">บริษัท พีดูเอ็ด จำกัด • เชื่อมต่อระบบกลาง v1.22.91 (2026-12-29)</p>
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">ระบบงานอบรม — บริษัท พีดูเอ็ด จำกัด</h1>
+          <p class="text-[11px] text-blue-200 truncate">เมนูพนักงานขายขอจัดอบรม • เชื่อมต่อระบบกลาง v1.22.92 (2026-12-29)</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -75,10 +75,15 @@
     <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
       <div class="bg-gradient-to-r from-[#08539E] to-blue-800 text-white p-6 text-center space-y-2">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl">
-          <i class="fa-solid fa-briefcase text-emerald-300"></i>
+          <i class="fa-solid fa-graduation-cap text-amber-300"></i>
         </div>
-        <h2 class="text-lg font-bold">เข้าสู่ระบบฝ่ายขาย (Team A)</h2>
-        <p class="text-xs text-blue-100">ลงชื่อเข้าใช้ด้วยบัญชีรายบุคคลจากระบบจัดการผู้ใช้ (Team Accounts) เพื่อส่งคำขอจัดอบรมและติดตามสถานะงานของท่าน</p>
+        <h2 class="text-lg font-bold">เข้าสู่ระบบงานอบรม</h2>
+        <p class="text-xs text-blue-100">ลงชื่อเข้าใช้ด้วยบัญชีผู้ใช้งานรายบุคคล เพื่อเข้าสู่เมนูพนักงานขายขอจัดอบรมและตรวจสอบปฏิทินคิวงานกลาง</p>
+        <div class="pt-1">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow transition">
+            <i class="fa-solid fa-door-open"></i> ไปยังหน้าประตูหลักระบบงานอบรม (แนะนำ)
+          </a>
+        </div>
       </div>
 
       <form id="salesLoginForm" onsubmit="TWPSalesRequestPortal.handleLogin(event)" class="p-6 space-y-4">
@@ -104,7 +109,7 @@
 
         <button type="submit" id="btnLoginSubmit" class="btn-touch w-full bg-[#08539E] hover:bg-blue-900 text-white font-bold text-sm rounded-xl py-3 shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-solid fa-right-to-bracket"></i>
-          <span>เข้าสู่พอร์ทัลฝ่ายขาย</span>
+          <span>เข้าสู่ระบบงานอบรม</span>
         </button>
 
         <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
@@ -358,7 +363,7 @@
   </div>
 
   <footer class="no-print text-center text-[11px] text-slate-400 py-4 border-t border-slate-200 bg-white mt-auto">
-    บริษัท พีดูเอ็ด จำกัด • พอร์ทัลฝ่ายขาย (Sales Request Portal) v1.22.91 (2026-12-29) • แยกสิทธิ์ปลอดภัยจากระบบหลัก
+    บริษัท พีดูเอ็ด จำกัด • พอร์ทัลฝ่ายขาย (Sales Request Portal) v1.22.92 (2026-12-29) • แยกสิทธิ์ปลอดภัยจากระบบหลัก
   </footer>
 </body>
 </html>

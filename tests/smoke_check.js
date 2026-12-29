@@ -16,11 +16,11 @@ const crypto = require('crypto');
 
 const EXPECTED_GAS_URL = 'https://script.google.com/macros/s/AKfycby-D2AvgHXO_y4tVxg8wgkDP9ARBnRpiVp47-vnF7AiA1TA4AqwKGbelJTyI68tKfmx6g/exec';
 const HTML_FILES = ['index.html', 'survey.html', 'register.html', 'speaker_profile.html'];
-const MODULE_JS_FILES = ['assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js'];
+const MODULE_JS_FILES = ['assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/sales_intake_module.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js'];
 const SYNC_FILES = [
   'index.html', 'survey.html', 'register.html', 'speaker_profile.html', 'sales_request.html',
   'backend_code.gs', 'VERSION', 'version.json', 'USER_MANUAL.md',
-  'assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js',
+  'assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/sales_intake_module.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js',
   'assets/logo.png', 'assets/logo.jpg', 'assets/executive_intira_bunnag_sig.jpg',
   'data/TWP_Sales_Ledger_2026.json', 'data/TWP_Sales_Ledger_2026.xlsx',
   'data/provinces_master.json', 'data/schools_master.json', 'data/sales_master.json'
