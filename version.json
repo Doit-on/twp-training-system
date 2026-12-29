@@ -1,10 +1,10 @@
 {
-  "appVersion": "v1.22.93",
+  "appVersion": "v1.22.94",
   "releaseDate": "2026-12-29",
-  "updatedAt": "2026-12-29T16:40:00+07:00",
+  "updatedAt": "2026-12-29T17:05:00+07:00",
   "entityId": "ENT-TWP",
   "appName": "TWP Training System",
   "companyName": "บริษัท พีดูเอ็ด จำกัด",
-  "backendMinVersion": "v1.22.92",
+  "backendMinVersion": "v1.22.94",
   "masterStandard": "v2.2.8"
 }

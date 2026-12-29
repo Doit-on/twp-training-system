@@ -1,5 +1,5 @@
 /**
- * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.93)
+ * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.94)
  * Strict Module-First (<= 280 lines):
  *  - SSOT Session Token helper (twp_session_token_v1) for Server-Side RBAC
  *  - Numeric Semver Comparator ([SEMVER-COMPARE]: remote > local, never !==)
@@ -10,7 +10,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.93';
+  const VERSION = '1.22.94';
   const RELEASE_DATE = '2026-12-29';
   const TOKEN_KEY = 'twp_session_token_v1';
   const PDPA_WARNING_TEXT = 'ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร กรุณาอย่ากรอกข้อมูลดังกล่าวลงในระบบ';
