@@ -1,5 +1,5 @@
 /**
- * TWP Sales Intake & Shared Calendar Module (v1.22.94)
+ * TWP Sales Intake & Shared Calendar Module (v1.22.95)
  * Isolated Module (<= 450 lines): Unified "พนักงานขายขอจัดอบรม" + 5 Checkbox Types (no duplicate dropdown)
  *  - Hooks TWPSalesIntakeModals for: Date Conflict Popup, Full Report Preview Popup (A4), & Role-Based Action Stepper Card
  *  - TEAM_A_MEMBER: sees ONLY own requests + shared calendar (WAITING_B/WAITING_EXEC/APPROVED/COMPLETED)
@@ -8,13 +8,14 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.94';
+  const MODULE_VERSION = 'v1.22.95';
   const TRAINING_TYPES = ['อบรมใหญ่', 'อบรมย่อย', 'อบรมที่โรงเรียน', 'อบรมนักเรียน', 'อบรมอื่นๆ'];
   const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   const TH_DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
 
+  const bkkInit = new Date(Date.now() + 7 * 3600000);
   const uiState = {
-    mounted: false, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
+    mounted: false, calYear: bkkInit.getUTCFullYear(), calMonth: bkkInit.getUTCMonth(),
     selectedCalDate: '', editingEventId: '', pendingEventId: '', isSubmitting: false,
     ledgerMap: null, provincesFallback: []
   };
@@ -24,6 +25,8 @@
   const fmtNum = n => (Number(n) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
   const cleanName = s => String(s || '').replace(/\s*\([^)]*\)\s*/g, '').trim();
   const normSchool = s => String(s || '').trim().toLowerCase().replace(/["'“”‘’`()\[\]{}]/g, ' ').replace(/^(โรงเรียน|โรวเรียน|ร\.ร\.|รร\.|วิทยาลัย|สถาบัน|มหาวิทยาลัย)\s*/gi, '').replace(/\s+/g, '');
+  const normDateCe = raw => (global.TWPSalesIntakeModals ? global.TWPSalesIntakeModals.normalizeDateIsoCe(raw) : String(raw || '').slice(0, 10));
+  const fmtThaiBE = raw => (global.TWPSalesIntakeModals ? global.TWPSalesIntakeModals.formatThaiDateBE(raw) : String(raw || '-'));
   const getUser = () => (global.AppState && global.AppState.currentUser) || {};
   const getRole = () => String(getUser().teamRole || '').toUpperCase();
   const isSalesMember = () => getRole() === 'TEAM_A_MEMBER';
@@ -48,10 +51,12 @@
 
   function getSchedules() {
     const app = global.AppState || {};
-    if (Array.isArray(app.calendarSchedules) && app.calendarSchedules.length) return app.calendarSchedules;
+    if (Array.isArray(app.calendarSchedules) && app.calendarSchedules.length) {
+      return app.calendarSchedules.map(s => Object.assign({}, s, { eventDate: normDateCe(s.eventDate) }));
+    }
     const valid = { WAITING_B: 1, WAITING_EXEC: 1, APPROVED: 1, COMPLETED: 1 };
     return (app.requests || []).filter(r => r && r.eventDate && valid[String(r.status || '').toUpperCase()]).map(r => ({
-      eventId: r.eventId || '', eventDate: String(r.eventDate || '').slice(0, 10), province: r.province || '',
+      eventId: r.eventId || '', eventDate: normDateCe(r.eventDate), province: r.province || '',
       schoolName: r.schoolName || '', venueType: r.venueType || '',
       location: [r.schoolName, r.venueType, r.province ? ('จ.' + r.province) : ''].filter(Boolean).join(' • '),
       requesterName: cleanName(r.saleName || r.createdBy || 'ฝ่ายขาย'),
@@ -73,7 +78,7 @@
     if (!uiState.ledgerMap) {
       uiState.ledgerMap = new Map();
       try {
-        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.94');
+        const res = await fetch('data/TWP_Sales_Ledger_2026.json?v=1.22.95');
         const json = res.ok ? await res.json() : null;
         if (json && Array.isArray(json.records)) {
           json.records.forEach(rec => {
@@ -144,7 +149,7 @@
       '    </div>',
       '    <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-xs p-5 space-y-4">',
       '      <div class="border-b border-slate-100 pb-3"><h3 class="text-base font-black text-slate-900"><i class="fa-solid fa-calendar-days text-emerald-600 mr-2"></i>ปฏิทินคิวงานอบรมกลาง</h3><p class="text-[11px] text-slate-500">แสดงงานที่ ผจก.ธุรการขาย / ทีม B ลงคิวไว้แล้ว เพื่อหลีกเลี่ยงวันชนกัน</p></div>',
-      '      <div class="flex items-center justify-between gap-2"><button type="button" onclick="TWPSalesIntake.shiftMonth(-1)" aria-label="เดือนก่อนหน้า" class="min-h-[44px] px-3 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button><strong id="siCalMonthLabel" class="text-sm font-black text-slate-900">-</strong><button type="button" onclick="TWPSalesIntake.shiftMonth(1)" aria-label="เดือนถัดไป" class="min-h-[44px] px-3 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button></div>',
+      '      <div class="flex items-center justify-between gap-1.5"><button type="button" onclick="TWPSalesIntake.shiftMonth(-1)" aria-label="เดือนก่อนหน้า" class="min-h-[44px] px-3 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button><div class="flex items-center gap-1.5"><strong id="siCalMonthLabel" class="text-sm font-black text-slate-900">-</strong><select id="siCalYearSelect" aria-label="เลือกปี พ.ศ." onchange="TWPSalesIntake.setCalYear(this.value)" class="min-h-[38px] rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-xs font-bold text-[#08539E] cursor-pointer"></select><button type="button" onclick="TWPSalesIntake.goToday()" class="min-h-[38px] px-2.5 bg-blue-50 hover:bg-blue-100 text-[#08539E] border border-blue-200 rounded-lg text-[11px] font-bold cursor-pointer">วันนี้</button></div><button type="button" onclick="TWPSalesIntake.shiftMonth(1)" aria-label="เดือนถัดไป" class="min-h-[44px] px-3 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button></div>',
       '      <div id="siCalGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>',
       '      <div id="siCalDayDetail" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs space-y-2"></div>',
       '    </div>',
@@ -209,31 +214,31 @@
 
   function onDateChange(dateStr, suppressModal) {
     const box = $('siDateConflictBox');
-    if (dateStr) {
-      const d = new Date(dateStr + 'T00:00:00');
-      if (!isNaN(d.getTime())) { uiState.calYear = d.getFullYear(); uiState.calMonth = d.getMonth(); uiState.selectedCalDate = dateStr; renderCalendar(); }
+    const ceDate = normDateCe(dateStr);
+    if (ceDate) {
+      const d = new Date(ceDate + 'T00:00:00');
+      if (!isNaN(d.getTime())) { uiState.calYear = d.getFullYear(); uiState.calMonth = d.getMonth(); uiState.selectedCalDate = ceDate; renderCalendar(); }
     }
-    const hits = dateStr ? getSchedules().filter(s => s.eventDate === dateStr && s.eventId !== uiState.editingEventId) : [];
+    const hits = ceDate ? getSchedules().filter(s => s.eventDate === ceDate && s.eventId !== uiState.editingEventId) : [];
     if (box) {
-      if (!dateStr || !hits.length) {
-        box.className = dateStr ? 'p-3 rounded-2xl border text-xs bg-emerald-50 border-emerald-200 text-emerald-900' : 'hidden';
-        if (dateStr) box.innerHTML = '<i class="fa-solid fa-calendar-check text-emerald-600 mr-1.5"></i><strong>วันที่ ' + esc(dateStr) + ' ว่าง:</strong> ยังไม่มีคิวอบรมจาก ผจก.ธุรการขาย หรือ ทีม B ในวันนี้';
+      if (!ceDate || !hits.length) {
+        box.className = ceDate ? 'p-3 rounded-2xl border text-xs bg-emerald-50 border-emerald-200 text-emerald-900' : 'hidden';
+        if (ceDate) box.innerHTML = '<i class="fa-solid fa-calendar-check text-emerald-600 mr-1.5"></i><strong>วันที่ ' + esc(fmtThaiBE(ceDate)) + ' ว่าง:</strong> ยังไม่มีคิวอบรมจาก ผจก.ธุรการขาย หรือ ทีม B ในวันนี้';
       } else {
         box.className = 'p-3 rounded-2xl border text-xs bg-rose-50 border-rose-300 text-rose-950 space-y-1.5';
-        box.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold"><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i>ไม่สามารถใช้วันที่ ' + esc(dateStr) + ' ได้ (มีผู้จองแล้ว ' + hits.length + ' งาน)</span><button type="button" onclick="TWPSalesIntake.showDateConflictPopup(\'' + esc(dateStr) + '\')" class="px-2.5 py-1 bg-white border border-rose-300 text-rose-800 rounded-lg font-bold cursor-pointer">ดูรายละเอียด</button></div>'
+        box.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold"><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i>ไม่สามารถใช้วันที่ ' + esc(fmtThaiBE(ceDate)) + ' ได้ (มีผู้จองแล้ว ' + hits.length + ' งาน)</span><button type="button" onclick="TWPSalesIntake.showDateConflictPopup(\'' + esc(ceDate) + '\')" class="px-2.5 py-1 bg-white border border-rose-300 text-rose-800 rounded-lg font-bold cursor-pointer">ดูรายละเอียด</button></div>'
           + hits.map(h => '<div class="pl-5 text-[11px]">• <strong>' + esc(h.courseTopic || h.topicSummary) + '</strong> • ผู้ขอ: ' + esc(h.requesterName || '-') + ' • สถานที่: ' + esc(h.location || h.province || '-') + '</div>').join('');
       }
     }
-    if (!suppressModal && hits.length && global.TWPSalesIntakeModals) {
-      showDateConflictPopup(dateStr);
-    }
+    if (!suppressModal && hits.length && global.TWPSalesIntakeModals) showDateConflictPopup(ceDate);
     saveDraft();
   }
 
   function showDateConflictPopup(dateStr) {
-    const hits = getSchedules().filter(s => s.eventDate === dateStr && s.eventId !== uiState.editingEventId);
+    const ceDate = normDateCe(dateStr);
+    const hits = getSchedules().filter(s => s.eventDate === ceDate && s.eventId !== uiState.editingEventId);
     if (!hits.length || !global.TWPSalesIntakeModals) return;
-    global.TWPSalesIntakeModals.openDateConflictModal(dateStr, hits, function () {
+    global.TWPSalesIntakeModals.openDateConflictModal(ceDate, hits, function () {
       const inp = $('siEventDate');
       if (inp) { inp.value = ''; inp.focus(); }
       onDateChange('', true);
@@ -241,11 +246,17 @@
   }
 
   function renderCalendar() {
-    const lbl = $('siCalMonthLabel'), grid = $('siCalGrid'), detail = $('siCalDayDetail');
+    const lbl = $('siCalMonthLabel'), ySel = $('siCalYearSelect'), grid = $('siCalGrid'), detail = $('siCalDayDetail');
     if (!lbl || !grid || !detail) return;
     const y = uiState.calYear, m = uiState.calMonth, schedules = getSchedules(), byDate = {};
-    lbl.textContent = TH_MONTHS[m] + ' ' + (y + 543);
-    schedules.forEach(s => { if (s.eventDate) { if (!byDate[s.eventDate]) byDate[s.eventDate] = []; byDate[s.eventDate].push(s); } });
+    lbl.textContent = TH_MONTHS[m];
+    const nowY = (global.TWPSalesIntakeModals ? global.TWPSalesIntakeModals.getBangkokToday().year : new Date().getFullYear());
+    const yearsSet = new Set([nowY - 1, nowY, nowY + 1, nowY + 2, y]);
+    schedules.forEach(s => { if (s.eventDate) { const sy = Number(s.eventDate.slice(0, 4)); if (sy >= 2020) yearsSet.add(sy); if (!byDate[s.eventDate]) byDate[s.eventDate] = []; byDate[s.eventDate].push(s); } });
+    if (ySel) {
+      const yrs = Array.from(yearsSet).sort((a, b) => a - b);
+      ySel.innerHTML = yrs.map(yr => '<option value="' + yr + '"' + (yr === y ? ' selected' : '') + '>พ.ศ. ' + (yr + 543) + '</option>').join('');
+    }
     const firstDow = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
     let html = TH_DOW.map(d => '<div class="py-1 font-bold text-slate-500 text-[11px]">' + d + '</div>').join('');
     for (let i = 0; i < firstDow; i++) html += '<div></div>';
@@ -259,9 +270,9 @@
     const tDate = uiState.selectedCalDate;
     const dayItems = tDate ? (byDate[tDate] || []) : schedules.filter(s => s.eventDate.startsWith(y + '-' + String(m + 1).padStart(2, '0'))).sort((a, b) => a.eventDate.localeCompare(b.eventDate));
     detail.innerHTML = !dayItems.length
-      ? '<div class="text-slate-500 text-center py-2">' + (tDate ? ('วันที่ ' + esc(tDate) + ' ยังไม่มีคิวงานอบรมที่ลงตารางไว้') : ('เดือน ' + TH_MONTHS[m] + ' ยังไม่มีคิวงานอบรมในปฏิทินกลาง')) + '</div>'
-      : '<div class="font-bold text-slate-800">' + (tDate ? ('คิวงานวันที่ ' + esc(tDate) + ' (' + dayItems.length + ' งาน)') : ('คิวงานทั้งเดือน ' + TH_MONTHS[m] + ' (' + dayItems.length + ' งาน)')) + '</div>'
-        + dayItems.map(it => '<div class="p-2.5 bg-white border border-slate-200 rounded-xl space-y-1"><div class="flex flex-wrap items-center justify-between gap-1"><span class="font-mono text-[11px] font-bold text-[#08539E]">' + esc(it.eventDate) + '</span>' + statusBadge(it.status) + '</div><div class="font-bold text-slate-900 text-xs">' + esc(it.courseTopic || it.topicSummary) + '</div><div class="text-[11px] text-slate-600"><i class="fa-solid fa-user-tie mr-1 text-[#08539E]"></i>' + esc(it.requesterName || '-') + ' • <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>' + esc(it.location || it.province || '-') + '</div></div>').join('');
+      ? '<div class="text-slate-500 text-center py-2">' + (tDate ? ('วันที่ ' + esc(fmtThaiBE(tDate)) + ' ยังไม่มีคิวงานอบรมที่ลงตารางไว้') : ('เดือน ' + TH_MONTHS[m] + ' ' + (y + 543) + ' ยังไม่มีคิวงานอบรมในปฏิทินกลาง')) + '</div>'
+      : '<div class="font-bold text-slate-800">' + (tDate ? ('คิวงานวันที่ ' + esc(fmtThaiBE(tDate)) + ' (' + dayItems.length + ' งาน)') : ('คิวงานทั้งเดือน ' + TH_MONTHS[m] + ' ' + (y + 543) + ' (' + dayItems.length + ' งาน)')) + '</div>'
+        + dayItems.map(it => '<div class="p-2.5 bg-white border border-slate-200 rounded-xl space-y-1"><div class="flex flex-wrap items-center justify-between gap-1"><span class="text-[11px] font-bold text-[#08539E]">' + esc(fmtThaiBE(it.eventDate)) + '</span>' + statusBadge(it.status) + '</div><div class="font-bold text-slate-900 text-xs">' + esc(it.courseTopic || it.topicSummary) + '</div><div class="text-[11px] text-slate-600"><i class="fa-solid fa-user-tie mr-1 text-[#08539E]"></i>' + esc(it.requesterName || '-') + ' • <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>' + esc(it.location || it.province || '-') + '</div></div>').join('');
   }
 
   function renderLeadQueue() {
@@ -279,9 +290,9 @@
       + '<div class="space-y-3">' + queue.map(r => {
         const meta = r.salesIntakeMeta || (r.operationChecklist && r.operationChecklist.salesIntakeMeta) || {};
         const types = (meta.trainingTypes && meta.trainingTypes.length) ? meta.trainingTypes.join(', ') : (r.activityType || '-');
-        const cCnt = schedules.filter(s => s.eventDate === r.eventDate && s.eventId !== r.eventId).length;
+        const cCnt = schedules.filter(s => s.eventDate === normDateCe(r.eventDate) && s.eventId !== r.eventId).length;
         return '<div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-2.5">'
-          + '<div class="flex flex-wrap items-start justify-between gap-2"><div><span class="font-mono text-xs font-bold text-[#08539E]">' + esc(r.eventId) + '</span> • <strong>' + esc(r.schoolName || '-') + '</strong> (' + esc(r.province || '-') + ')<div class="text-xs text-slate-600 mt-0.5">ผู้เสนอ: <strong>' + esc(r.saleName || r.createdBy || '-') + '</strong> • วันที่ขอจัด: <strong>' + esc(r.eventDate || '-') + '</strong>' + (cCnt ? ' <span class="text-rose-700 font-bold">(ชนปฏิทิน ' + cCnt + ' งาน)</span>' : '') + '</div></div><div class="flex items-center gap-2"><div class="text-right text-xs"><div>งบเสนอ: <strong>' + fmtNum(r.estBudget) + ' บ.</strong></div><div>เป้าขาย: <strong class="text-emerald-700">' + fmtNum(r.targetSales) + ' บ.</strong> • ' + fmtNum(r.expectedTrainees) + ' คน</div></div><button type="button" onclick="TWPSalesIntake.openPreview(\'' + esc(r.eventId) + '\')" class="min-h-[44px] px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#08539E] border border-blue-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>พรีวิวรายงาน</button></div></div>'
+          + '<div class="flex flex-wrap items-start justify-between gap-2"><div><span class="font-mono text-xs font-bold text-[#08539E]">' + esc(r.eventId) + '</span> • <strong>' + esc(r.schoolName || '-') + '</strong> (' + esc(r.province || '-') + ')<div class="text-xs text-slate-600 mt-0.5">ผู้เสนอ: <strong>' + esc(r.saleName || r.createdBy || '-') + '</strong> • วันที่ขอจัด: <strong>' + esc(fmtThaiBE(r.eventDate)) + '</strong>' + (cCnt ? ' <span class="text-rose-700 font-bold">(ชนปฏิทิน ' + cCnt + ' งาน)</span>' : '') + '</div></div><div class="flex items-center gap-2"><div class="text-right text-xs"><div>งบเสนอ: <strong>' + fmtNum(r.estBudget) + ' บ.</strong></div><div>เป้าขาย: <strong class="text-emerald-700">' + fmtNum(r.targetSales) + ' บ.</strong> • ' + fmtNum(r.expectedTrainees) + ' คน</div></div><button type="button" onclick="TWPSalesIntake.openPreview(\'' + esc(r.eventId) + '\')" class="min-h-[44px] px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#08539E] border border-blue-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>พรีวิวรายงาน</button></div></div>'
           + '<div class="text-xs bg-white border border-slate-200 rounded-xl p-3 space-y-1"><div><span class="font-bold text-slate-700">ประเภทอบรม:</span> ' + esc(types) + (meta.otherTrainingType ? (' (' + esc(meta.otherTrainingType) + ')') : '') + '</div><div><span class="font-bold text-slate-700">หัวข้อ:</span> ' + esc(r.courseTopic || r.customTopic || '-') + '</div><div><span class="font-bold text-slate-700">คำอธิบายรายละเอียด:</span> ' + esc(meta.salesBrief || r.objective || '-') + '</div></div>'
           + '<div class="flex flex-wrap items-center gap-2"><input type="text" id="siLeadNote_' + esc(r.eventId) + '" placeholder="หมายเหตุพิจารณา (จำเป็นหากส่งกลับแก้ไข/ไม่อนุมัติ)..." class="min-h-[44px] flex-1 min-w-[200px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs"><button type="button" onclick="TWPSalesIntake.reviewRequest(\'' + esc(r.eventId) + '\',\'APPROVE_TO_B\')" class="min-h-[44px] px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-check mr-1"></i>เห็นชอบส่งต่อทีม B</button><button type="button" onclick="TWPSalesIntake.reviewRequest(\'' + esc(r.eventId) + '\',\'RETURN_TO_SALE\')" class="min-h-[44px] px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i>ส่งกลับแก้ไข</button><button type="button" onclick="TWPSalesIntake.reviewRequest(\'' + esc(r.eventId) + '\',\'REJECT\')" class="min-h-[44px] px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-xmark mr-1"></i>ไม่อนุมัติ</button></div></div>';
       }).join('') + '</div>';
@@ -307,7 +318,7 @@
         + '<div class="flex flex-wrap items-start justify-between gap-2">'
         + '  <div class="space-y-0.5"><div class="flex flex-wrap items-center gap-2"><span class="font-mono text-xs font-bold text-[#08539E]">' + esc(r.eventId) + '</span>' + statusBadge(st) + '</div>'
         + '    <div class="text-sm font-black text-slate-900">' + esc(r.courseTopic || r.customTopic || '-') + '</div>'
-        + '    <div class="text-xs text-slate-600"><i class="fa-solid fa-school mr-1 text-emerald-600"></i>' + esc(r.schoolName || '-') + ' • จ.' + esc(r.province || '-') + ' • <i class="fa-solid fa-calendar mr-1 text-[#08539E]"></i><strong>' + esc(r.eventDate || '-') + '</strong> • <span class="text-emerald-700 font-semibold">' + esc(typesTxt) + '</span></div>'
+        + '    <div class="text-xs text-slate-600"><i class="fa-solid fa-school mr-1 text-emerald-600"></i>' + esc(r.schoolName || '-') + ' • จ.' + esc(r.province || '-') + ' • <i class="fa-solid fa-calendar mr-1 text-[#08539E]"></i><strong>' + esc(fmtThaiBE(r.eventDate)) + '</strong> • <span class="text-emerald-700 font-semibold">' + esc(typesTxt) + '</span></div>'
         + '  </div>'
         + '  <div class="flex flex-wrap items-center gap-2">'
         + '    <button type="button" onclick="TWPSalesIntake.openPreview(\'' + esc(r.eventId) + '\')" class="min-h-[42px] px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#08539E] border border-blue-200 rounded-xl text-xs font-bold cursor-pointer"><i class="fa-solid fa-eye mr-1"></i>พรีวิวรายงาน</button>'
@@ -362,7 +373,7 @@
     if ($('siEditIdLbl')) $('siEditIdLbl').textContent = eventId;
     const types = Array.isArray(meta.trainingTypes) && meta.trainingTypes.length ? meta.trainingTypes : (req.activityType ? [req.activityType] : []);
     document.querySelectorAll('input[name="siTypeCheck"]').forEach(cb => { cb.checked = types.indexOf(cb.value) !== -1; });
-    setV('siOtherTypeText', meta.otherTrainingType || ''); setV('siProvince', req.province || ''); setV('siEventDate', req.eventDate || '');
+    setV('siOtherTypeText', meta.otherTrainingType || ''); setV('siProvince', req.province || ''); setV('siEventDate', normDateCe(req.eventDate));
     setV('siSchoolName', req.schoolName || ''); setV('siCourseTopic', req.courseTopic || ''); setV('siTrainees', req.expectedTrainees || 50);
     setV('siEstBudget', req.estBudget || 0); setV('siTargetSales', req.targetSales || 0); setV('siSalesBrief', meta.salesBrief || req.objective || '');
     onTypeCheckChange(); onDateChange(req.eventDate || '', true); scrollToForm();
@@ -454,12 +465,14 @@
     uiState.selectedCalDate = ''; renderCalendar();
   }
 
+  function setCalYear(yr) { const n = Number(yr); if (n >= 2020 && n <= 2100) { uiState.calYear = n; uiState.selectedCalDate = ''; renderCalendar(); } }
+  function goToday() { const t = global.TWPSalesIntakeModals ? global.TWPSalesIntakeModals.getBangkokToday() : { year: new Date().getFullYear(), month: new Date().getMonth() }; uiState.calYear = t.year; uiState.calMonth = t.month; uiState.selectedCalDate = ''; renderCalendar(); }
   function selectCalDate(iso) { uiState.selectedCalDate = (uiState.selectedCalDate === iso) ? '' : iso; renderCalendar(); }
   function scrollToForm() { const el = $('siFormCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   global.TWPSalesIntake = {
     VERSION: MODULE_VERSION, render, refreshData, updateLeadBadge, onTypeCheckChange, onProvinceChange,
-    onSchoolInput, onDateChange, showDateConflictPopup, openPreview, shiftMonth, selectCalDate, scrollToForm,
+    onSchoolInput, onDateChange, showDateConflictPopup, openPreview, shiftMonth, setCalYear, goToday, selectCalDate, scrollToForm,
     saveDraft, startEdit, cancelEdit: resetForm, resetForm, handleSubmit, reviewRequest
   };
 })(window);

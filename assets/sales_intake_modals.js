@@ -8,9 +8,40 @@
 (function (global) {
   'use strict';
 
-  const VERSION = 'v1.22.94';
+  const VERSION = 'v1.22.95';
+  const TH_SHORT_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fmtNum = n => (Number(n) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+  function getBangkokToday() {
+    const bkk = new Date(Date.now() + 7 * 3600000);
+    const y = bkk.getUTCFullYear(), m = bkk.getUTCMonth(), d = bkk.getUTCDate();
+    return {
+      year: y, month: m, day: d, yearBE: y + 543,
+      isoCe: y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0')
+    };
+  }
+
+  function normalizeDateIsoCe(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    let y = 0, m = 0, d = 0;
+    const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    const dmy = !iso ? s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/) : null;
+    if (iso) { y = Number(iso[1]); m = Number(iso[2]); d = Number(iso[3]); }
+    else if (dmy) { d = Number(dmy[1]); m = Number(dmy[2]); y = Number(dmy[3]); }
+    else { return s.slice(0, 10); }
+    if (y >= 2400) y -= 543; // Convert Thai Buddhist Era (2568/2569/2570...) to CE (2025/2026/2027...)
+    if (y < 1900 || m < 1 || m > 12 || d < 1 || d > 31) return s.slice(0, 10);
+    return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+
+  function formatThaiDateBE(raw) {
+    const ce = normalizeDateIsoCe(raw);
+    const m = ce.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(raw || '-');
+    return Number(m[3]) + ' ' + TH_SHORT_MONTHS[Number(m[2]) - 1] + ' ' + (Number(m[1]) + 543);
+  }
 
   function getWorkflowProgress(status) {
     const s = String(status || '').toUpperCase();
@@ -91,6 +122,7 @@
 
   function openDateConflictModal(dateStr, hits, onPickAnother) {
     const modal = ensureModalRoot('twpDateConflictModal');
+    const dateLabel = formatThaiDateBE(dateStr);
     const itemsHtml = (hits || []).map(h => {
       const topic = h.courseTopic || h.topicSummary || h.activityType || 'กิจกรรมอบรม';
       const requester = h.requesterName || 'ฝ่ายขาย / ทีมงานระบบ';
@@ -114,13 +146,13 @@
       + '<div class="bg-gradient-to-r from-rose-700 to-amber-700 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">'
       + '  <div class="flex items-center gap-3">'
       + '    <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-calendar-xmark"></i></div>'
-      + '    <div><h3 class="text-base font-black">ไม่สามารถใช้วันที่ ' + esc(dateStr) + ' ได้</h3><p class="text-xs text-rose-100">มีผู้เลือกจองคิวจัดอบรมในวันดังกล่าวไปแล้ว ' + (hits ? hits.length : 0) + ' รายการ</p></div>'
+      + '    <div><h3 class="text-base font-black">ไม่สามารถใช้วันที่ ' + esc(dateLabel) + ' ได้</h3><p class="text-xs text-rose-100">มีผู้เลือกจองคิวจัดอบรมในวันดังกล่าวไปแล้ว ' + (hits ? hits.length : 0) + ' รายการ</p></div>'
       + '  </div>'
       + '  <button type="button" aria-label="ปิดหน้าต่างแจ้งเตือนวันชนกัน" onclick="TWPSalesIntakeModals.closeConflict()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>'
       + '</div>'
       + '<div class="p-5 overflow-y-auto space-y-3">'
       + '  <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 font-semibold leading-relaxed">'
-      + '    <i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i>วันที่ <strong>' + esc(dateStr) + '</strong> มีผู้จองคิวจัดอบรมไว้ในปฏิทินกลางแล้ว กรุณาเปลี่ยนไปเลือกวันที่ว่างอื่น หรือประสานงานกับ <strong>ผจก.ธุรการขาย</strong> หากต้องการจัดร่วมกัน'
+      + '    <i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i>วันที่ <strong>' + esc(dateLabel) + '</strong> มีผู้จองคิวจัดอบรมไว้ในปฏิทินกลางแล้ว กรุณาเปลี่ยนไปเลือกวันที่ว่างอื่น หรือประสานงานกับ <strong>ผจก.ธุรการขาย</strong> หากต้องการจัดร่วมกัน'
       + '  </div>'
       + '  <div class="space-y-2.5">' + itemsHtml + '</div>'
       + '</div>'
@@ -183,7 +215,7 @@
       + '      <div class="text-[11px] font-bold text-slate-400 uppercase">ข้อมูลโครงการและสถานที่</div>'
       + '      <div><strong>โรงเรียน / หน่วยงาน:</strong> ' + esc(req.schoolName || '-') + '</div>'
       + '      <div><strong>จังหวัด:</strong> ' + esc(req.province || '-') + '</div>'
-      + '      <div><strong>วันที่ขอจัดอบรม:</strong> <span class="font-bold text-[#08539E]">' + esc(req.eventDate || '-') + '</span></div>'
+      + '      <div><strong>วันที่ขอจัดอบรม:</strong> <span class="font-bold text-[#08539E]">' + esc(formatThaiDateBE(req.eventDate)) + '</span></div>'
       + '      <div><strong>พนักงานขายผู้ขอ:</strong> ' + esc(req.saleName || req.createdBy || '-') + '</div>'
       + '    </div>'
       + '    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-1.5">'
@@ -229,7 +261,7 @@
       + '<tr><th>หัวข้อ / หลักสูตร</th><td>' + esc(r.courseTopic || r.customTopic || '-') + '</td></tr>'
       + '<tr><th>ประเภทการอบรม</th><td>' + esc(types) + (meta.otherTrainingType ? (' (' + esc(meta.otherTrainingType) + ')') : '') + '</td></tr>'
       + '<tr><th>โรงเรียน / หน่วยงาน / จังหวัด</th><td>' + esc(r.schoolName || '-') + ' • จ.' + esc(r.province || '-') + '</td></tr>'
-      + '<tr><th>วันที่ขอจัดอบรม</th><td>' + esc(r.eventDate || '-') + '</td></tr>'
+      + '<tr><th>วันที่ขอจัดอบรม</th><td>' + esc(formatThaiDateBE(r.eventDate)) + '</td></tr>'
       + '<tr><th>พนักงานขายผู้เสนอ</th><td>' + esc(r.saleName || r.createdBy || '-') + '</td></tr>'
       + '<tr><th>จำนวนผู้เข้าอบรม / งบ / เป้าขาย</th><td>' + fmtNum(r.expectedTrainees) + ' คน • งบ ' + fmtNum(r.estBudget) + ' บาท • เป้ายอดขาย ' + fmtNum(r.targetSales) + ' บาท</td></tr>'
       + '<tr><th>คำอธิบายรายละเอียดที่จำเป็น</th><td style="white-space:pre-wrap;">' + esc(meta.salesBrief || r.objective || '-') + '</td></tr>'
@@ -245,7 +277,8 @@
   });
 
   global.TWPSalesIntakeModals = {
-    VERSION, renderWorkflowStepper, getWorkflowProgress, openPreviewModal, openDateConflictModal, printPreviewA4,
+    VERSION, getBangkokToday, normalizeDateIsoCe, formatThaiDateBE,
+    renderWorkflowStepper, getWorkflowProgress, openPreviewModal, openDateConflictModal, printPreviewA4,
     closePreview: function () { closeModal('twpIntakePreviewModal'); },
     closeConflict: function () { closeModal('twpDateConflictModal'); }
   };
