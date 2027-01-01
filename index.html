@@ -9357,6 +9357,13 @@ function normalizeAndDeduplicateAttendees(rawList, eventId) {
       if (modal) modal.classList.add('hidden');
     }
 
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        const wn = document.getElementById('whatsNewModal');
+        if (wn && !wn.classList.contains('hidden')) closeWhatsNewModal();
+      }
+    });
+
     function acknowledgeAndOpenLoginGate() {
       localStorage.setItem('twp_acknowledged_version', '1.22.34');
       closeWhatsNewModal();
@@ -16915,6 +16922,9 @@ function renderA4EvalReportHtmlClient(d) {
 
     function sendCloudSyncPulse(manual) {
       if (!AppState.gasEndpoint) return;
+      const activeTok = (window.TWPSecurityGuard && typeof window.TWPSecurityGuard.getSessionToken === 'function')
+        ? window.TWPSecurityGuard.getSessionToken() : '';
+      if (!activeTok) return;
       const user = (typeof getLoggedInTeamUser === 'function') ? getLoggedInTeamUser() : null;
       const teamLabel = (user && (user.teamRole || user.team)) || 'STAFF';
 
@@ -17316,10 +17326,15 @@ function renderA4EvalReportHtmlClient(d) {
             updateSyncStatusUI('synced');
           }
         } else if (parsed && parsed.status === 'ERROR' && String(parsed.message || '').indexOf('ERR_AUTH_REQUIRED') !== -1) {
+          const hadToken = Boolean(window.TWPSecurityGuard && window.TWPSecurityGuard.getSessionToken && window.TWPSecurityGuard.getSessionToken());
+          const lp = document.getElementById('landingPageView');
+          const alreadyOnLanding = Boolean(lp && !lp.classList.contains('hidden'));
           if (window.TWPSecurityGuard) window.TWPSecurityGuard.clearSessionToken();
           if (typeof showLandingPage === 'function' && action !== 'VERIFY_USER_LOGIN' && action !== 'ADMIN_LOGIN') {
-            showLandingPage();
-            showAlert('🔒 เซสชันหมดอายุหรือยังไม่ได้ยืนยันตัวตน กรุณาเข้าสู่ระบบใหม่อีกครั้ง', 'warning');
+            if (!alreadyOnLanding) showLandingPage();
+            if (hadToken || !alreadyOnLanding) {
+              showAlert('🔒 เซสชันหมดอายุหรือยังไม่ได้ยืนยันตัวตน กรุณาเข้าสู่ระบบใหม่อีกครั้ง', 'warning');
+            }
           }
         }
         return parsed;
