@@ -1,5 +1,5 @@
 /**
- * TWP Training System — In-App Thai User Manual Modal & A4 Print Engine (v1.22.96)
+ * TWP Training System — In-App Thai User Manual Modal & A4 Print Engine (v1.22.97)
  * Complies with Master Standard [USER-MANUAL-REQUIRED] (<= 260 lines):
  *  - Accessible Modal (role="dialog", Esc to close, >= 44px touch targets, >= 14px mobile text)
  *  - 7-Part User-Friendly Thai Manual + A4 Print (TH Sarabun New, break-inside: avoid)
@@ -7,8 +7,8 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.96';
-  const RELEASE_DATE = '2026-12-29';
+  const VERSION = '1.22.97';
+  const RELEASE_DATE = '2027-01-01';
 
   function buildManualBodyHtml() {
     return (
@@ -106,7 +106,7 @@
 
   function printA4() {
     const win = global.open('', '_blank', 'width=860,height=900');
-    if (!win) { global.alert('เบราว์เซอร์บล็อกหน้าต่างพิมพ์ กรุณาอนุญาต Pop-up แล้วกดใหม่อีกครั้ง'); return; }
+    if (!win) { if (typeof global.showToast === 'function') global.showToast({ variant: 'warning', title: 'หน้าต่างพิมพ์ถูกบล็อก', message: 'กรุณาอนุญาต Pop-up แล้วกดใหม่อีกครั้ง' }); return; }
     win.document.write(
       '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>คู่มือการใช้งาน TWP Training System v' + VERSION + '</title>' +
       '<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">' +

@@ -1,0 +1,15 @@
+# Cloudflare Pages Assets Ignore (Master Standard v2.2.11 — [HOSTING-PRIVATE-CF] & [EXCEL-IMPORT-CORE])
+# Exclude raw spreadsheets, reference folders, backend scripts, tests, and local staging from web deploy
+REF/
+*.xlsx
+*.xls
+*.csv
+scratch/
+tests/
+FOR_GITHUB_UPLOAD/
+backend_code.gs
+*.ps1
+AGENTS.md
+PROJECT_STATUS.md
+.git/
+.gitignore

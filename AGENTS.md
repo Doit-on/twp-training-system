@@ -1,7 +1,7 @@
 # ==============================================================================
-# PROJECT SYSTEM RULES & ENGINEERING STANDARDS (AGENTS.md — Synced to Master Standard v2.2.8)
+# PROJECT SYSTEM RULES & ENGINEERING STANDARDS (AGENTS.md — Synced to Master Standard v2.2.11)
 # ==============================================================================
-> **Global Standard Sync:** สอดคล้องกับ Antigravity WebApp Master Standard `v2.2.8` (`cyber-security-shield`, `user-manual-writer`, `release-version`, `nipon-devhub-ui`, `thai-a4-document-export`, `gas-webapp-architect`, `webapp-pre-deploy-qa`)
+> **Global Standard Sync:** สอดคล้องกับ Antigravity WebApp Master Standard `v2.2.11` (`cyber-security-shield`, `user-manual-writer`, `release-version`, `nipon-devhub-ui`, `bento-grid-ui`, `neumorphism-soft-ui`, `frontend-design-review`, `data-analytics-reporting`, `thai-a4-document-export`, `gas-webapp-architect`, `webapp-pre-deploy-qa`)
 > **Project SSOT:** `PROJECT_STATUS.md`, `USER_MANUAL.md`, `version.json`, `VERSION`, `tests/smoke_check.js`
 
 ## 1. ROLE & CORE OBJECTIVE
@@ -106,3 +106,7 @@ Whenever an unexpected bug, platform quirk, or edge case outside these rules is 
 - **[USER-MANUAL-REQUIRED]** Maintain both In-App Help (`assets/user_manual_modal.js`, A4 print) and root `USER_MANUAL.md` synced with `version.json` and `vX.Y.Z (YYYY-MM-DD)` on every release.
 - **[SEMVER-COMPARE & SYNC-REMINDER]** Compare versions numerically (`remote > local`, never `!==`), and surface `TWPSyncReminder` popup whenever unsynced/failed data exists (zero popups when synced).
 - **[XLSX-FAST-INDEX & SSOT-ATTENDANCE]** Pre-index bloated multi-MB Excel ledgers into compact JSON (`data/TWP_Sales_Ledger_2026.json`) and resolve attendee/cost-per-head metrics through one SSOT (`TWPSalesImpactEngine.getAttendanceSummary`).
+- **[GAS-CONFIG-ADMIN-ONLY]** NEVER expose GAS Script URL / API endpoint inputs on Landing Page / Login Gate; keep all script config strictly inside authenticated Admin Settings.
+- **[HOSTING-PRIVATE-CF]** Ship `_headers` (CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`) and `.assetsignore` so internal PDPA apps are ready for GitHub Private Repo + Cloudflare Pages hosting.
+- **[PASSWORD-EYE-TOGGLE & EXCEL-IMPORT-CORE]** Every `<input type="password">` MUST render a `>= 44x44px` accessible Show/Hide toggle (`👁️`/`🙈`); Excel/CSV imports must strip thousand commas and exclude `REF/` & raw `*.csv`/`*.xlsx` via `.gitignore`/`.assetsignore`.
+- **[CORE-BEFORE-SHELL & CORPORATE-SLATE-UI]** Prioritize operational workflow accuracy before decoration; follow 1 App = 1 Layout Style (`Corporate Slate` + Dark Mode + XSS-safe RD Toast Stack via `assets/ui_theme_polish.css` & `assets/ui_theme_toast.js`) while preserving `TH Sarabun` A4 print 100%.

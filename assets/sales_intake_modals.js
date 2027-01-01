@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = 'v1.22.96';
+  const VERSION = 'v1.22.97';
   const TH_SHORT_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const esc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fmtNum = n => (Number(n) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 });
@@ -250,7 +250,7 @@
     const meta = r.salesIntakeMeta || (r.operationChecklist && r.operationChecklist.salesIntakeMeta) || {};
     const types = (Array.isArray(meta.trainingTypes) && meta.trainingTypes.length) ? meta.trainingTypes.join(', ') : (r.activityType || '-');
     const win = global.open('', '_blank', 'width=860,height=900');
-    if (!win) { global.alert('กรุณาอนุญาต Pop-up เพื่อพิมพ์เอกสาร A4'); return; }
+    if (!win) { if (typeof global.showToast === 'function') global.showToast({ variant: 'warning', title: 'หน้าต่างพิมพ์ถูกบล็อก', message: 'กรุณาอนุญาต Pop-up เพื่อพิมพ์เอกสาร A4' }); return; }
     win.document.write(
       '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>รายงานคำขอจัดอบรม ' + esc(r.eventId) + '</title>'
       + '<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">'

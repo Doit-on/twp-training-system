@@ -1,5 +1,5 @@
 /**
- * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.96)
+ * TWP Shared Security, Session Token, Semver Compare, Sync Reminder & PDPA Guard (v1.22.97)
  * Strict Module-First (<= 280 lines):
  *  - SSOT Session Token helper (twp_session_token_v1) for Server-Side RBAC
  *  - Numeric Semver Comparator ([SEMVER-COMPARE]: remote > local, never !==)
@@ -10,8 +10,8 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.22.96';
-  const RELEASE_DATE = '2026-12-29';
+  const VERSION = '1.22.97';
+  const RELEASE_DATE = '2027-01-01';
   const TOKEN_KEY = 'twp_session_token_v1';
   const PDPA_WARNING_TEXT = 'ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร กรุณาอย่ากรอกข้อมูลดังกล่าวลงในระบบ';
 
@@ -173,8 +173,8 @@
       const digitsOnly = String(el.value || '').replace(/[\s-]/g, '');
       if (/^\d{13}$/.test(digitsOnly) && !/event|evt|reg|tel|phone/i.test(el.id + ' ' + el.name)) {
         el.value = '';
-        if (typeof global.showAlert === 'function') global.showAlert(PDPA_WARNING_TEXT, 'warning');
-        else global.alert(PDPA_WARNING_TEXT);
+        if (typeof global.showToast === 'function') global.showToast({ variant: 'warning', title: 'แจ้งเตือน PDPA', message: PDPA_WARNING_TEXT, duration: 5500 });
+        else if (typeof global.showAlert === 'function') global.showAlert(PDPA_WARNING_TEXT, 'warning');
       }
     }, true);
   }

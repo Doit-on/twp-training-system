@@ -1,0 +1,378 @@
+/* ============================================================================
+ * TWP Training System — Corporate Slate Enterprise UI Polish & RD Toast Stack
+ * Master Standard v2.2.11 | Theme Preset: corporate-slate + TWP Brand Blue
+ * Preserves 100% of @media print, .a4-memo-container & e-Cert (TH Sarabun)
+ * ============================================================================ */
+
+:root,
+[data-theme="corporate-slate"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #F8FAFC;
+
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent: #08539E;
+  --accent-hover: #063B72;
+  --accent-soft: #EFF6FF;
+  --accent-ring: rgba(8, 83, 158, 0.16);
+
+  --success-bg: #ECFDF5;
+  --success-text: #065F46;
+  --success-border: #A7F3D0;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92400E;
+  --warning-border: #FDE68A;
+  --danger-bg: #FEF2F2;
+  --danger-text: #991B1B;
+  --danger-border: #FECACA;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+.dark,
+.dark[data-theme="corporate-slate"] {
+  --bg-page: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-subtle: #162033;
+  --bg-hover: #27354A;
+
+  --border-color: #334155;
+  --border-strong: #475569;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-ring: rgba(96, 165, 250, 0.28);
+
+  --success-bg: rgba(16, 185, 129, 0.16);
+  --success-text: #A7F3D0;
+  --success-border: rgba(167, 243, 208, 0.35);
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --warning-text: #FDE68A;
+  --warning-border: rgba(253, 230, 138, 0.35);
+  --danger-bg: rgba(239, 68, 68, 0.18);
+  --danger-text: #FECACA;
+  --danger-border: rgba(254, 202, 202, 0.4);
+
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.3);
+  --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.42);
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. Anti-AI-Slop: Crisp Layered 1px Surfaces & Functional Motion (150ms)
+ *    Replaces jumpy 3D scale/lift animations with calm enterprise elevation
+ * ---------------------------------------------------------------------------- */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.btn-tactile {
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.btn-tactile:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.btn-tactile:active {
+  transform: translateY(0) scale(0.99) !important;
+}
+
+.reading-row {
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+.reading-row:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background-color: var(--accent-soft) !important;
+  border-left: 3px solid var(--accent) !important;
+}
+.reading-row.is-active-reading {
+  transform: none !important;
+  box-shadow: inset 0 0 0 1px var(--accent-ring) !important;
+  background: var(--accent-soft) !important;
+  border-left: 4px solid var(--accent) !important;
+}
+
+.reading-card {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+.reading-card:hover {
+  transform: none !important;
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--border-strong) !important;
+}
+.reading-card.is-active-reading {
+  transform: none !important;
+  box-shadow: 0 0 0 2px var(--accent) !important;
+}
+
+/* Clean Enterprise Data Tables (Horizontal 1px hairlines, tabular numbers) */
+table {
+  font-variant-numeric: tabular-nums;
+}
+table thead th {
+  letter-spacing: 0.01em;
+}
+
+/* Uniform Accessible Focus Ring */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Dark Mode Surface Mapping (Shields A4 Print & e-Certificate strictly)
+ * ---------------------------------------------------------------------------- */
+.dark body,
+.dark #mainPortalView,
+.dark #appMainWrapper {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark #appSidebar {
+  background-color: #0B192C !important;
+  border-right-color: var(--border-color) !important;
+}
+
+.dark #appMainWrapper > header,
+.dark .bg-white:not(.a4-memo-container):not([data-force-light="true"]) {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary);
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-gray-50 {
+  background-color: var(--bg-subtle) !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-gray-200 {
+  border-color: var(--border-color) !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-gray-900 {
+  color: var(--text-primary) !important;
+}
+
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: var(--text-secondary) !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.dark select,
+.dark textarea {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.dark table thead {
+  background-color: var(--bg-subtle) !important;
+}
+.dark table tbody tr {
+  border-color: var(--border-color) !important;
+}
+.dark table tbody tr:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Preserve A4 Memo / Official Reports / Brand Logo Cards in Light Ink always */
+.dark .a4-memo-container,
+.dark .a4-memo-container *,
+.dark [data-force-light="true"] {
+  color: #0F172A;
+}
+.dark .a4-memo-container {
+  background-color: #FFFFFF !important;
+}
+.dark img[src*="assets/logo"] {
+  background-color: #FFFFFF !important;
+}
+
+/* Dark Mode Toggle Pill */
+.twp-theme-toggle-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Standard RD XSS-Safe Toast Alert Stack (references/toast-alerts.md)
+ * ---------------------------------------------------------------------------- */
+.rd-toast-host {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 999998;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(390px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.rd-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: rdToastIn 0.18s ease-out both;
+}
+
+.rd-toast.is-leaving {
+  animation: rdToastOut 0.16s ease-in forwards;
+}
+
+.rd-toast--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+.rd-toast--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+.rd-toast--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+.rd-toast--info {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-left: 4px solid var(--accent);
+}
+
+.rd-toast__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+.rd-toast__body strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rd-toast__body p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.rd-toast__undo,
+.rd-toast__close {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.rd-toast__undo {
+  padding: 0 12px;
+  font-size: 13px;
+  border-color: currentColor;
+}
+.rd-toast__close {
+  font-size: 20px;
+  line-height: 1;
+}
+.rd-toast__undo:hover,
+.rd-toast__close:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+.dark .rd-toast__undo:hover,
+.dark .rd-toast__close:hover {
+  background: rgba(248, 250, 252, 0.12);
+}
+
+@keyframes rdToastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rdToastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-toast,
+  .rd-toast.is-leaving,
+  .btn-tactile,
+  .reading-row,
+  .reading-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .rd-toast-host,
+  .twp-theme-toggle-btn {
+    display: none !important;
+  }
+  html.dark,
+  html.dark body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+}

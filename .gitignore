@@ -21,6 +21,8 @@ desktop.ini
 # Google Apps Script Clasp (if used)
 .clasp.json
 
-# Temporary Scratch & Verification Scripts
+# Temporary Scratch, Reference Data & Verification Scripts ([EXCEL-IMPORT-CORE])
+REF/
+*.csv
 scratch/
 FOR_GITHUB_UPLOAD/
