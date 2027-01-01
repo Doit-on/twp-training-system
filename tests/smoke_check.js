@@ -16,11 +16,11 @@ const crypto = require('crypto');
 
 const EXPECTED_GAS_URL = 'https://script.google.com/macros/s/AKfycby-D2AvgHXO_y4tVxg8wgkDP9ARBnRpiVp47-vnF7AiA1TA4AqwKGbelJTyI68tKfmx6g/exec';
 const HTML_FILES = ['index.html', 'survey.html', 'register.html', 'speaker_profile.html'];
-const MODULE_JS_FILES = ['assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/sales_intake_modals.js', 'assets/sales_intake_module.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ui_theme_toast.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js'];
+const MODULE_JS_FILES = ['assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/sales_intake_modals.js', 'assets/sales_intake_module.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ui_theme_toast.js', 'assets/ecert_preflight_guard.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js'];
 const SYNC_FILES = [
   'index.html', 'survey.html', 'register.html', 'speaker_profile.html', 'sales_request.html',
-  'backend_code.gs', 'VERSION', 'version.json', 'USER_MANUAL.md', '_headers', '.assetsignore',
-  'assets/ui_theme_polish.css', 'assets/ui_theme_toast.js',
+  'backend_code.gs', 'VERSION', 'version.json', 'USER_MANUAL.md', 'GO_LIVE_OPERATIONS_CHECKLIST.md', '_headers', '.assetsignore',
+  'assets/ui_theme_polish.css', 'assets/ui_theme_toast.js', 'assets/ecert_preflight_guard.js',
   'assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/sales_intake_modals.js', 'assets/sales_intake_module.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js',
   'assets/logo.png', 'assets/logo.jpg', 'assets/executive_intira_bunnag_sig.jpg',
   'data/TWP_Sales_Ledger_2026.json', 'data/TWP_Sales_Ledger_2026.xlsx',
@@ -257,11 +257,13 @@ check('Master v2.2.11 [HOSTING-PRIVATE-CF & EXCEL-IMPORT-CORE]: _headers + .asse
   fs.existsSync('_headers') && fs.readFileSync('_headers', 'utf8').includes('X-Frame-Options: DENY') && fs.existsSync('.assetsignore') && fs.readFileSync('.assetsignore', 'utf8').includes('REF/') && Boolean(vJson && vJson.masterStandard === 'v2.2.11'));
 check('Master v2.2.11 [CORPORATE-SLATE-UI & RD-TOAST]: assets/ui_theme_polish.css + assets/ui_theme_toast.js loaded in index & sales_request',
   fs.existsSync('assets/ui_theme_polish.css') && idxSrc.includes('assets/ui_theme_polish.css') && idxSrc.includes('assets/ui_theme_toast.js') && srHtml.includes('assets/ui_theme_polish.css') && srHtml.includes('assets/ui_theme_toast.js') && fs.readFileSync('assets/ui_theme_toast.js', 'utf8').includes('TWPThemeManager'));
+check('Operational Completeness (v1.22.98): e-Cert Pre-Flight Guard + Full Workflow Emails + 1-Click Trigger Setup + Go-Live Checklist',
+  fs.existsSync('assets/ecert_preflight_guard.js') && idxSrc.includes('assets/ecert_preflight_guard.js') && idxSrc.includes('qrModalPreflightBanner') && idxSrc.includes('sideBtn-ecertPreflight') && gsSrc.includes('function setupProductionSecurityAndTriggersOnce(') && gsSrc.includes('SALES_INTAKE_WAITING_A_LEAD') && gsSrc.includes('EXEC_APPROVED') && fs.existsSync('GO_LIVE_OPERATIONS_CHECKLIST.md'));
 
 // -------------------------------------------------------------------------
 // GATE 5: Version & Production Endpoint Alignment
 // -------------------------------------------------------------------------
-for (const f of ['index.html', 'survey.html', 'register.html', 'sales_request.html', 'backend_code.gs', 'assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ui_theme_toast.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js']) {
+for (const f of ['index.html', 'survey.html', 'register.html', 'sales_request.html', 'backend_code.gs', 'assets/brand_manager.js', 'assets/card_order_manager.js', 'assets/signature_manager.js', 'assets/sales_impact_engine.js', 'assets/sales_request_portal.js', 'assets/security_pdpa_guard.js', 'assets/user_manual_modal.js', 'assets/ui_theme_toast.js', 'assets/ecert_preflight_guard.js', 'assets/ecert_resend_manager.js', 'assets/document_export_manager.js', 'assets/report_templates_a4.js']) {
   const txt = fs.readFileSync(f, 'utf8');
   check(`Version Aligned (${versionNum}): ${f}`, txt.includes(versionNum), `Missing ${versionNum}`);
   if (f !== 'backend_code.gs' && !f.startsWith('assets/') && f !== 'sales_request.html') {

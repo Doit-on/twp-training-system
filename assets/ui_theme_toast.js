@@ -1,6 +1,6 @@
 /**
  * TWP Training System — Corporate Slate Theme Manager & XSS-Safe RD Toast Stack
- * Master Standard v2.2.11 | Version: v1.22.97 (2027-01-01)
+ * Master Standard v2.2.11 | Version: v1.22.98 (2027-01-01)
  * - Light/Dark Mode persistence (`twp_ui_theme_mode`) with `data-theme="corporate-slate"`
  * - Standard XSS-safe `window.showToast(opts)` (.textContent only, max 4 cards, Esc close, >= 44px touch)
  * - Seamless drop-in upgrade for legacy `window.showAlert(msg, type)` across all views
@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const MODULE_VERSION = 'v1.22.97';
+  const MODULE_VERSION = 'v1.22.98';
   const THEME_STORAGE_KEY = 'twp_ui_theme_mode';
   const THEME_PRESET = 'corporate-slate';
   const MAX_TOASTS = 4;

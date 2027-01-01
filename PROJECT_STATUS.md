@@ -1,5 +1,5 @@
 # TWP Training System — Project Status & Handover (SSOT)
-> **Entity:** `ENT-TWP` (บริษัท พีดูเอ็ด จำกัด / สำนักพิมพ์ไทยวัฒนาพานิช) | **Version:** **`v1.22.97 (2027-01-01)`** | **Master Standard:** `v2.2.11`
+> **Entity:** `ENT-TWP` (บริษัท พีดูเอ็ด จำกัด / สำนักพิมพ์ไทยวัฒนาพานิช) | **Version:** **`v1.22.98 (2027-01-01)`** | **Master Standard:** `v2.2.11`
 
 ---
 
@@ -18,8 +18,8 @@
 
 ## 🧯 2-Minute Rollback Playbook (`[ROLLBACK-PLAYBOOK]`)
 * **Prior Known-Good Live GAS Version:** `v1.22.94` (LIVE & Verified `ONLINE HTTP 200`, `HAS_REQ_LOC: true`, `BUDGET_LEAKED: false`)
-* **Prior Known-Good Live Frontend Version:** `v1.22.96` (GitHub Commit `ff043ed`, Tag `v1.22.96`)
-* **Current Bundled Release:** **`v1.22.97 (2027-01-01)`** (Master Standard `v2.2.11` Upgrade + Corporate Slate UI Polish + Dark Mode + XSS-Safe RD Toast Stack)
+* **Prior Known-Good Live Frontend Version:** `v1.22.97` (GitHub Commit `e112902`, Tag `v1.22.97`)
+* **Current Bundled Release:** **`v1.22.98 (2027-01-01)`** (e-Cert Pre-Flight Readiness Guard + Full 5-Stage Workflow Email Handoffs + 1-Click Security/Trigger Setup + Go-Live Dry-Run & Cloudflare Playbook)
 * **ขั้นตอนย้อนกลับภายใน 2 นาที (หากพบปัญหาหลัง Deploy):**
   1. **GAS:** เปิด Apps Script Editor → `Deploy > Manage deployments > Edit (ดินสอ)` → เลือก Version ก่อนหน้า (`v1.22.94`) → กด `Deploy` *(หมายเหตุ: `v1.22.97` ไม่ได้เปลี่ยน GAS API จึงไม่ต้อง Deploy GAS ใหม่)*
   2. **Frontend:** `git revert HEAD && git push origin main` หรือกลับไปที่ Tag `v1.22.96` (`ff043ed`)
@@ -28,7 +28,12 @@
 ---
 
 ## ✅ [DONE] สถานะงานที่เสร็จสมบูรณ์ล่าสุด
-* **`v1.22.97 (2027-01-01)` — Master Standard `v2.2.11` Compliance + Corporate Slate Enterprise UI Polish:**
+* **`v1.22.98 (2027-01-01)` — Operational Completeness Pack (Pre-Flight e-Cert + Workflow Email Handoff + 1-Click Trigger Setup + Go-Live Playbook):**
+  * **e-Certificate Pre-Flight Readiness Guard (`assets/ecert_preflight_guard.js`, `<= 250` lines):** ตรวจ 5 เกณฑ์จริงก่อนแจก QR (`ชื่อหลักสูตร`, `วันที่/โรงเรียน`, `ลายเซ็นวิทยากรจริง`, `ลายเซ็นผู้บริหารจริง`, `ยอดเช็กชื่อ vs แบบประเมิน`) แสดงป้าย Traffic-Light ใน `#qrModal` และปุ่มเมนู `🛡️ ตรวจความพร้อม E-Cer` พร้อมทางลัดเปิด Signature Studio / ทดสอบส่ง E-Cer
+  * **Full Workflow Email Handoffs (`backend_code.gs`):** ขยาย `sendWorkflowEmailNotification()` + `resolveWorkflowRecipients_()` รองรับครบทุกไม้ต่อ (`SALES_INTAKE_WAITING_A_LEAD` → ผจก.ธุรการขาย, `SALES_INTAKE_RETURN_TO_SALE`/`REJECT` → พนักงานขาย, `TEAM_A_CREATED` → ทีม B, `TEAM_B_APPROVED` → ผู้บริหาร, `EXEC_APPROVED`/`REJECTED` → ทีม B & ผจก.) พร้อม `escapeHtmlEmail_()` กัน XSS ในอีเมล
+  * **1-Click Production Security & Daily Trigger Setup (`setupProductionSecurityAndTriggersOnce()`):** ติดตั้ง Trigger รายวัน `nightlyBackupSheets` (02:00 น.) & `nightlySecurityWatchdog` (03:00 น.) แบบ Idempotent + ตรวจความพร้อม `SESSION_SECRET`, `Team_Accounts` SHA-256 และอีเมล Script Properties
+  * **Go-Live Playbook (`GO_LIVE_OPERATIONS_CHECKLIST.md`):** คู่มือตั้งค่า GAS, เช็กลิสต์ซ้อมเดินงานจริง 7 ขั้น (Dry Run), และคู่มือย้ายจาก GitHub Pages → GitHub Private + Cloudflare Pages
+* **`v1.22.97 (2027-01-01)` (Commits `8fa9964` + `e112902`) — Master Standard `v2.2.11` Compliance + Corporate Slate Enterprise UI Polish:**
   * **RD `v2.2.11` Governance & Hosting Security:** เพิ่ม `_headers` (Cloudflare Pages Security Headers: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS`), `.assetsignore` (กัน `REF/`, `*.xlsx`, `*.csv`, `tests/`, `backend_code.gs` หลุดขึ้นเว็บ), อัปเดต `.gitignore` + `AGENTS.md` + `version.json` เป็น `v2.2.11` และเพิ่มเกตตรวจอัตโนมัติใน `tests/smoke_check.js`
   * **Corporate Slate UI & Anti-AI-Slop (`assets/ui_theme_polish.css`):** ปรับพื้นผิวเป็น Layered 1px Surfaces เรียบคม ลดเงา 3D/แถวตารางกระเด้ง (`scale`) ลบแสงฟุ้ง `blur-3xl` และเอฟเฟกต์กระพริบ `animate-pulse` บน Landing Page พร้อมปรับโทนปุ่มเป็น Corporate Slate + TWP Blue (`#08539E`)
   * **Dark Mode + XSS-Safe RD Toast Stack (`assets/ui_theme_toast.js`):** เพิ่มปุ่มสลับโหมดสว่าง/มืด (`light`/`dark`, จำค่าใน `localStorage`, คง A4 Print & e-Cert ขาว-ดำ `TH Sarabun` 100%) และอัปเกรด `showAlert()` ทั้งแอปให้แสดงผ่าน Stacked RD Toast (`.textContent` 100%, ปุ่มปิด `>= 44px`, กด `Esc` ปิดได้, รองรับ `safe-area-inset-bottom`)
